@@ -27,11 +27,6 @@ Looking only at the raw scanner output makes it difficult to answer questions li
 Overwatch adds a management layer on top of Nessus. It takes the scanner data and turns it into a structured security report.
 
 ---
-## Live Dashboard
-
-[**Launch Overwatch Dashboard**](https://dhruveshbawane.github.io/VulnPulse/)
-
----
 
 # Overwatch Workflow
 
