@@ -1,8 +1,8 @@
-# VulnPulse
+# Overwatch
 
-**VulnPulse is a Python-based vulnerability management pipeline that collects Nessus findings, organizes them by asset, prioritizes them using severity and asset criticality, and generates an interactive HTML security dashboard.**
+**Overwatch is a Python-based vulnerability management platform that collects Nessus findings, organizes them by asset, prioritizes them using severity and asset criticality, and generates an interactive HTML security dashboard.**
 
-I built VulnPulse as a hands-on cybersecurity lab project to understand how vulnerability management works beyond simply running a vulnerability scanner.
+I built Overwatch as a hands-on cybersecurity lab project to understand how vulnerability management works beyond simply running a vulnerability scanner.
 
 The main idea is simple:
 
@@ -10,7 +10,7 @@ The main idea is simple:
 
 ---
 
-# What Problem Does VulnPulse Solve?
+# What Problem Does Overwatch Solve?
 
 A vulnerability scanner can generate a large amount of security data.
 
@@ -24,16 +24,16 @@ Looking only at the raw scanner output makes it difficult to answer questions li
 - Which vulnerabilities should be reviewed first?
 - How can the results be presented in a way that is easy to understand?
 
-VulnPulse adds a small management layer on top of Nessus. It takes the scanner data and turns it into a structured security report.
+Overwatch adds a management layer on top of Nessus. It takes the scanner data and turns it into a structured security report.
 
 ---
 ## Live Dashboard
 
-[**Launch VulnPulse Dashboard**](https://dhruveshbawane.github.io/VulnPulse/)
+[**Launch Overwatch Dashboard**](https://dhruveshbawane.github.io/VulnPulse/)
 
 ---
 
-# VulnPulse Workflow
+# Overwatch Workflow
 
 The complete workflow is:
 
@@ -65,10 +65,10 @@ The complete workflow is:
           Interactive security dashboard
 ```
 
-For the consolidated dashboard, VulnPulse combines the data from the lab scans into one view.
+For the consolidated dashboard, Overwatch combines the data from the lab scans into one view.
 
 ```text
-VulnPulse - Lab Baseline
+Overwatch - Lab Baseline
         |
         +---- m2-legacy Linux findings
         |
@@ -78,7 +78,7 @@ VulnPulse - Lab Baseline
                          |
                          X  replaced by credentialed results
 
-VulnPulse - Windows 10 Credentialed
+Overwatch - Windows 10 Credentialed
         |
         +---- win10-nova Windows findings
                          |
@@ -86,7 +86,7 @@ VulnPulse - Windows 10 Credentialed
                 Consolidated dataset
                          |
                          v
-                VulnPulse dashboard
+                Overwatch dashboard
 ```
 The Windows baseline findings are replaced by the credentialed Windows results in the consolidated dataset so that the same Windows findings are not counted twice.
 
@@ -96,7 +96,7 @@ The Windows baseline findings are replaced by the credentialed Windows results i
 
 ## Nessus API Integration
 
-VulnPulse connects to a local Nessus instance using the Nessus REST API.
+Overwatch connects to a local Nessus instance using the Nessus REST API.
 
 The pipeline can:
 
@@ -114,14 +114,14 @@ This removes the need to manually export and process vulnerability data every ti
 
 ### Nessus Scan
 
-The vulnerability data used by VulnPulse comes from Nessus.
+The vulnerability data used by Overwatch comes from Nessus.
 
 ![Nessus vulnerability scan](docs/images/nessus-scan.png)
 ---
 
 # Host-Specific Vulnerability Processing
 
-VulnPulse processes vulnerability information per host.
+Overwatch processes vulnerability information per host.
 
 This is important because a vulnerability without asset context is less useful.
 
@@ -155,7 +155,7 @@ This makes the result easier to investigate.
 
 The raw Nessus data is converted into a common structure before it is used by the rest of the pipeline.
 
-VulnPulse extracts information such as:
+Overwatch extracts information such as:
 
 - Hostname
 - IP Address
@@ -185,7 +185,7 @@ This makes the scanner output easier to process, sort and report.
 
 # Risk Prioritization
 
-VulnPulse uses a simple risk-prioritization model.
+Overwatch uses a simple risk-prioritization model.
 
 ```text
 Priority Score =
@@ -273,35 +273,34 @@ The purpose of the credentialed scan in this project is to demonstrate how authe
 
 # Lab Environment
 
-VulnPulse was built and tested in an isolated VMware lab.
+Overwatch was built and tested in an isolated VMware lab.
 
 ```text
                          Windows Host
                               |
-                       Host-only VMnet2
-                       192.168.84.0/24
+                       Isolated Host-only Network
                               |
           +-------------------+-------------------+
           |                   |                   |
           v                   v                   v
    Metasploitable2         Windows 10             VPLE
-   192.168.84.128        192.168.84.129      192.168.84.130
+                 
      m2-legacy              win10-nova           vple-web
 ```
 
 ## Lab Assets
 
-| Hostname | IP Address | Platform | Asset Criticality | Findings |
-|---|---|---|---:|---:|
-| m2-legacy | 192.168.84.128 | Linux (Ubuntu 8.04) | 3 | 109 |
-| win10-nova | 192.168.84.129 | Windows 10 | 2 | 226 |
-| vple-web | 192.168.84.130 | Linux (Ubuntu 14.04) | 1 | 26 |
+| Hostname | Platform | Asset Criticality | Findings |
+|---|---|---:|---:|
+| m2-legacy | Linux (Ubuntu 8.04) | 3 | 109 |
+| win10-nova | Windows 10 | 2 | 226 |
+| vple-web | Linux (Ubuntu 14.04) | 1 | 26 |
 
 ---
 
 # Consolidated Results
 
-The main VulnPulse dashboard uses the consolidated dataset.
+The main Overwatch dashboard uses the consolidated dataset.
 
 The Linux findings come from the baseline scan.
 
@@ -331,9 +330,9 @@ Info     : 221
 
 # Security Dashboard
 
-VulnPulse generates an interactive HTML dashboard.
+Overwatch generates an interactive HTML dashboard.
 
-![VulnPulse security dashboard](docs/images/vulnpulse-dashboard.png)
+![VulnPulse security dashboard](docs/images/overwatch-dashboard.png)
 
 
 The dashboard contains:
@@ -356,10 +355,11 @@ The top of the dashboard shows:
 The asset table shows:
 
 - Hostname
-- IP Address
 - Platform
 - Findings
 - Asset Criticality
+
+IP addresses remain in the underlying vulnerability data for internal host correlation, but are not displayed in the public dashboard.
 
 This gives a quick view of which systems are part of the assessment.
 
@@ -369,7 +369,7 @@ This gives a quick view of which systems are part of the assessment.
 
 The dashboard shows the highest-priority findings first.
 
-The sorting is based on the priority score generated by VulnPulse.
+The sorting is based on the priority score generated by Overwatch.
 
 This gives an analyst a quick starting point instead of asking them to read the complete raw scan output.
 
@@ -412,7 +412,6 @@ Each finding can be opened from the dashboard to view additional technical infor
 The details view provides information such as:
 
 - Hostname
-- IP Address
 - Platform
 - Plugin ID
 - Severity
@@ -560,7 +559,7 @@ Converts raw Nessus results into normalized vulnerability data.
 
 ### `risk.py`
 
-Calculates the VulnPulse priority score.
+Calculates the Overwatch priority score.
 
 ### `report.py`
 
@@ -581,7 +580,7 @@ HTML dashboard generation
 
 ---
 
-# Running VulnPulse
+# Running Overwatch
 
 ## 1. Create / activate the virtual environment
 
@@ -604,7 +603,7 @@ pip install -r requirements.txt
 # Run the Baseline Scan
 
 ```powershell
-python pipeline.py --scan "VulnPulse - Lab Baseline"
+python pipeline.py --scan "Overwatch - Lab Baseline"
 ```
 
 This generates:
@@ -625,7 +624,7 @@ vulnerability_report.html
 # Run the Credentialed Windows Scan
 
 ```powershell
-python pipeline.py --scan "VulnPulse - Windows 10 Credentialed"
+python pipeline.py --scan "Overwatch - Windows 10 Credentialed"
 ```
 
 This generates:
@@ -643,7 +642,7 @@ vulnerability_report.html
 
 ---
 
-# Build the Main VulnPulse Dashboard
+# Build the Main Overwatch Dashboard
 
 The consolidated dashboard uses the saved baseline and credentialed datasets.
 
@@ -669,7 +668,7 @@ start .\Outputs\consolidated\vulnerability_report.html
 
 # Testing
 
-VulnPulse uses Pytest for automated testing.
+Overwatch uses Pytest for automated testing.
 
 Run:
 
@@ -743,7 +742,7 @@ Only perform vulnerability scanning where you have authorization.
 
 # What I Learned
 
-Building VulnPulse helped me understand that vulnerability management is bigger than just running a scanner.
+Building Overwatch helped me understand that vulnerability management is bigger than just running a scanner.
 
 The overall process is:
 
@@ -777,15 +776,22 @@ Some of the main lessons from this project:
 
 ---
 
-# Why the Project Is Called VulnPulse
+# Why the Project Is Called Overwatch
 
-The name comes from two simple ideas:
+The name **Overwatch** comes from the idea of keeping a watchful eye over an environment.
 
-**Vuln** → Vulnerability
+In cybersecurity, organisations have hundreds or thousands of assets, and each can have vulnerabilities that need attention.
 
-**Pulse** → A regular view of the security condition of an environment
+Overwatch acts like an extra set of eyes. It collects vulnerability findings from Nessus, understands which assets are affected, evaluates how important those findings are, and helps security teams decide what needs attention first.
 
-The idea is that VulnPulse provides a quick security "pulse" of the lab environment by showing what vulnerabilities exist and how they are prioritized.
+The thinking behind the name:
+
+- **Over** — Looking across the entire IT environment.
+- **Watch** — Keeping track of vulnerabilities and identifying risks that need attention.
+
+It's not about automatically fixing everything. It's about giving security teams better visibility and helping them make informed decisions.
+
+**Overwatch: Visibility, awareness and control over vulnerability exposure.**
 
 ---
 
