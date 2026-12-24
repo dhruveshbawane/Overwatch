@@ -1,0 +1,8 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.woff2 binary
+
+# Generated files must be byte-identical on every platform.
+data/*.csv text eol=lf
+docs/index.html text eol=lf

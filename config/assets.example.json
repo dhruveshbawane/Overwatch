@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "192.0.2.10": {
+      "hostname": "m2-legacy",
+      "platform": "Linux (Ubuntu 8.04)",
+      "criticality": 3
+    },
+    "192.0.2.11": {
+      "hostname": "win10-nova",
+      "platform": "Windows 10",
+      "criticality": 2
+    },
+    "192.0.2.12": {
+      "hostname": "vple-web",
+      "platform": "Linux (Ubuntu 14.04)",
+      "criticality": 1
+    }
+  },
+  "scan_outputs": {
+    "Overwatch - Lab Baseline": "baseline_3host",
+    "Overwatch - Windows 10 Credentialed": "windows10_credentialed"
+  }
+}

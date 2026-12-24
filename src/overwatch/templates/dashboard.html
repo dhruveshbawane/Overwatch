@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; script-src SCRIPT_HASHES; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'"
+    >
+
+    <title>
+        Overwatch | Vulnerability Management Dashboard
+    </title>
+
+    <meta
+        name="description"
+        content="Overwatch ranks Nessus vulnerability findings by severity and asset criticality."
+    >
+
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,{{ icons.png }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{ icons.svg }}">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <style>
+{% include "dashboard.css" %}
+    </style>
+
+</head>
+
+
+<body data-theme="light">
+
+<script>
+    // Apply the saved theme before the page is drawn. Light is the default.
+    try {
+        const saved = localStorage.getItem("overwatch-theme");
+
+        if (["light", "dark", "midnight", "graphite"].includes(saved)) {
+            document.body.dataset.theme = saved;
+        }
+    } catch (error) {
+        // Storage is blocked, so keep Light.
+    }
+</script>
+
+<div class="container">
+
+
+    <!-- ==========================================================
+         HEADER
+    ========================================================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <h1>
+                Overwatch
+            </h1>
+
+            <p>
+                Vulnerability Management Dashboard
+            </p>
+
+        </div>
+
+
+        <div class="header-meta">
+
+            <a
+                class="meta-chip"
+                href="#assets-scanned"
+
+                aria-label="Jump to Assets Scanned"
+            >
+                {{ total_assets }} Assets
+            </a>
+
+            <a
+                class="meta-chip"
+                href="#finding-explorer"
+                aria-label="Jump to Finding Explorer"
+            >
+                {{ total_findings }} Findings
+            </a>
+
+
+            <div class="theme-wrap">
+
+                <button class="theme-button" id="themeButton" type="button" aria-label="Change theme" title="Change theme" aria-expanded="false" aria-controls="themeMenu">
+                    Theme
+                </button>
+
+
+                <div class="theme-menu" id="themeMenu">
+
+                    <button class="theme-option" data-theme-choice="light" type="button">
+                        Light
+                    </button>
+
+
+                    <button class="theme-option" data-theme-choice="dark" type="button">
+                        Dark
+                    </button>
+
+
+                    <button class="theme-option" data-theme-choice="midnight" type="button">
+                        Midnight
+                    </button>
+
+
+                    <button class="theme-option" data-theme-choice="graphite" type="button">
+                        Graphite
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================================
+         SUMMARY
+    ========================================================== -->
+
+    <section class="summary">
+
+
+        <a
+            class="card summary-card"
+            href="#finding-explorer"
+            data-summary-filter=""
+            aria-label="View all findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                Total Findings
+            </div>
+
+            <div class="card-value">
+                {{ total_findings }}
+            </div>
+
+        </a>
+
+
+        <a
+            class="card critical summary-card"
+            href="#finding-explorer"
+            data-summary-filter="Critical"
+            aria-label="View Critical findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                Critical
+            </div>
+
+            <div class="card-value">
+                {{ severity_counts["Critical"] }}
+            </div>
+
+        </a>
+
+
+        <a
+            class="card high summary-card"
+            href="#finding-explorer"
+            data-summary-filter="High"
+            aria-label="View High findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                High
+            </div>
+
+            <div class="card-value">
+                {{ severity_counts["High"] }}
+            </div>
+
+        </a>
+
+
+        <a
+            class="card medium summary-card"
+            href="#finding-explorer"
+            data-summary-filter="Medium"
+            aria-label="View Medium findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                Medium
+            </div>
+
+            <div class="card-value">
+                {{ severity_counts["Medium"] }}
+            </div>
+
+        </a>
+
+
+        <a
+            class="card low summary-card"
+            href="#finding-explorer"
+            data-summary-filter="Low"
+            aria-label="View Low findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                Low
+            </div>
+
+            <div class="card-value">
+                {{ severity_counts["Low"] }}
+            </div>
+
+        </a>
+
+
+        <a
+            class="card info summary-card"
+            href="#finding-explorer"
+            data-summary-filter="Info"
+            aria-label="View Informational findings in Finding Explorer"
+        >
+
+            <div class="card-label">
+                Informational
+            </div>
+
+            <div class="card-value">
+                {{ severity_counts["Info"] }}
+            </div>
+
+        </a>
+
+
+    </section>
+
+
+    <!-- ==========================================================
+         ASSETS
+    ========================================================== -->
+
+    <section
+        class="section"
+        id="assets-scanned"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Assets Scanned
+                </h2>
+
+                <p class="section-description">
+                    Lab assets mapped to hostname,
+                    platform and asset criticality.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="asset-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Hostname
+                        </th>
+
+                        <th>
+                            Platform
+                        </th>
+
+                        <th>
+                            Findings
+                        </th>
+
+                        <th>
+                            Criticality
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for asset in asset_summary %}
+
+                    <tr>
+
+                        <td>
+
+                            <a
+                                class="asset-host-link"
+                                href="#finding-explorer"
+                                data-host-target="{{ asset["Hostname"] }}"
+                                aria-label="View findings for {{ asset["Hostname"] }}"
+                            >
+                                {{ asset["Hostname"] }}
+                            </a>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="platform">
+                                {{ asset["Platform"] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            {{ asset["Findings"] }}
+                        </td>
+
+
+                        <td class="priority">
+                            {{ asset["Asset Criticality"] }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================================
+         TOP PRIORITY FINDINGS
+    ========================================================== -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Top Priority Findings
+                </h2>
+
+                <p class="section-description">
+                    Highest-ranked findings using Severity &times; Asset Criticality.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="finding-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Host
+                        </th>
+
+                        <th>
+                            Severity
+                        </th>
+
+                        <th>
+                            CVSS
+                        </th>
+
+                        <th>
+                            VPR
+                        </th>
+
+                        <th>
+                            EPSS
+                        </th>
+
+                        <th>
+                            Vulnerability
+                        </th>
+
+                        <th>
+                            Criticality
+                        </th>
+
+                        <th>
+                            Priority
+                        </th>
+
+                        <th>
+                            Details
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for finding in top_findings %}
+
+                    <tr>
+
+                        <td class="cell-host">
+                            {{ finding["Hostname"] }}
+                        </td>
+
+
+                        <td class="cell-severity">
+
+                            <span
+                                class="
+                                    severity
+                                    severity-{{ finding["Severity"] | lower }}
+                                "
+                            >
+
+                                {{ finding["Severity"] }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td data-label="CVSS">
+                            {{ finding["CVSS"] }}
+                        </td>
+
+
+                        <td data-label="VPR">
+                            {{ finding["VPR"] }}
+                        </td>
+
+
+                        <td data-label="EPSS">
+                            {{ finding["EPSS"] }}
+                        </td>
+
+
+                        <td class="cell-name">
+                            {{ finding["Vulnerability"] }}
+                        </td>
+
+
+                        <td data-label="Criticality">
+                            {{ finding["Asset Criticality"] }}
+                        </td>
+
+
+                        <td class="priority" data-label="Priority">
+                            {{ finding["Priority Score"] }}
+                        </td>
+
+
+                        <td class="cell-details">
+
+                            <button
+                                class="view-button"
+                                type="button"
+                                data-finding-index="{{ loop.index0 }}"
+                                aria-label="View details: {{ finding["Vulnerability"] }}"
+                            >
+                                View details
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         FINDING EXPLORER
+    ========================================================== -->
+
+    <section
+        class="section"
+        id="finding-explorer"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Finding Explorer
+                </h2>
+
+                <p class="section-description">
+                    Search, filter, sort and inspect
+                    the complete vulnerability dataset.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search / filters -->
+
+        <div class="finder-controls">
+
+            <input
+                id="searchInput"
+                class="control"
+                type="search"
+                placeholder="Search..."
+                aria-label="Search findings"
+            >
+
+
+            <select
+                id="hostFilter"
+                class="control"
+                aria-label="Filter by host"
+            >
+
+                <option value="">
+                    All Hosts
+                </option>
+
+            </select>
+
+
+            <select
+                id="severityFilter"
+                class="control"
+                aria-label="Filter by severity"
+            >
+
+                <option value="">
+                    All Severities
+                </option>
+
+                <option value="Critical">
+                    Critical
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+                <option value="Medium">
+                    Medium
+                </option>
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Info">
+                    Informational
+                </option>
+
+            </select>
+
+
+            <div class="finder-actions">
+
+                <button
+                    id="resetButton"
+                    class="reset-button"
+                >
+                    Reset
+                </button>
+
+
+                <div class="page-size-control">
+
+                    <label for="pageSizeSelect">
+                        Show
+                    </label>
+
+
+                    <select
+                        id="pageSizeSelect"
+                        class="control page-size-select"
+                        aria-label="Number of findings per page"
+                    >
+
+                        <option
+                            value="25"
+                            selected
+                        >
+                            25
+                        </option>
+
+                        <option value="50">
+                            50
+                        </option>
+
+                        <option value="75">
+                            75
+                        </option>
+
+                        <option value="100">
+                            100
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Finding table -->
+
+        <div class="table-wrapper">
+
+            <table class="finding-table sortable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="Hostname"
+                            >
+                                Hostname
+                            </button>
+
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="Plugin ID"
+                            >
+                                Plugin
+                            </button>
+
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="Severity"
+                            >
+                                Severity
+                            </button>
+
+                        </th>
+
+
+                        <th>
+                            Platform
+                        </th>
+
+
+                        <th>
+                            Vulnerability
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="CVSS"
+                            >
+                                CVSS
+                            </button>
+
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="VPR"
+                            >
+                                VPR
+                            </button>
+
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="EPSS"
+                            >
+                                EPSS
+                            </button>
+
+                        </th>
+
+
+                        <th>
+
+                            <button
+                                class="sort-button"
+                                data-sort="Priority Score"
+                            >
+                                Priority
+                            </button>
+
+                        </th>
+
+
+                        <th>
+                            Details
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="findingBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Results / page size -->
+
+        <div class="finder-status">
+
+            <span id="resultStatus">
+                Loading findings...
+            </span>
+
+        </div>
+
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+
+            <button
+                class="page-button"
+                id="previousButton"
+            >
+                Previous
+            </button>
+
+
+            <span
+                class="muted"
+                id="pageStatus"
+            >
+                Page 1 of 1
+            </span>
+
+
+            <button
+                class="page-button"
+                id="nextButton"
+            >
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+        Built by Dhruvesh Bawane
+    </footer>
+
+
+</div>
+
+
+<!-- ==============================================================
+     FINDING DETAILS MODAL
+================================================================ -->
+
+<div
+    class="details-modal"
+    id="detailsModal"
+>
+
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-header">
+
+            <h2
+                class="modal-title"
+                id="modalTitle"
+            >
+                Finding Details
+            </h2>
+
+
+            <button
+                class="close-button"
+                id="closeModal"
+                aria-label="Close finding details"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div
+            class="modal-body"
+            id="modalBody"
+        >
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==============================================================
+     SOCIAL LINKS
+================================================================ -->
+
+<div class="social-dock">
+
+    <a
+        class="social-link github"
+        href="https://github.com/dhruveshbawane/Overwatch"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tooltip="Overwatch | Source Code"
+        aria-label="Overwatch | Source Code"
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.71c-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.11-1.52-1.11-1.52-.91-.64.07-.63.07-.63 1.01.07 1.54 1.08 1.54 1.08.9 1.58 2.35 1.12 2.92.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.16 9.16 0 0112 7.04c.85 0 1.71.12 2.51.36 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.59.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"
+            />
+
+        </svg>
+
+    </a>
+
+
+    <a
+        class="social-link linkedin"
+        href="https://www.linkedin.com/in/dhruvesh-bawane"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tooltip="Dhruvesh Bawane | LinkedIn"
+        aria-label="Dhruvesh Bawane | LinkedIn"
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                d="M6.94 8.5a1.94 1.94 0 110-3.88 1.94 1.94 0 010 3.88zM5.2 9.95h3.48V21H5.2V9.95zM10.75 9.95h3.34v1.51h.05c.46-.87 1.6-1.79 3.3-1.79 3.53 0 4.18 2.32 4.18 5.34V21h-3.48v-5.31c0-1.27-.02-2.91-1.77-2.91-1.77 0-2.04 1.38-2.04 2.81V21h-3.48V9.95z"
+            />
+
+        </svg>
+
+    </a>
+
+
+    <a
+        class="social-link portfolio"
+        href="https://dhruveshbawane.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tooltip="Dhruvesh Bawane | Cybersecurity Portfolio"
+        aria-label="Dhruvesh Bawane | Cybersecurity Portfolio"
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+
+            <path
+                fill-rule="evenodd"
+                d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4.200a3.600 3.600 0 110 7.200 3.600 3.600 0 010-7.200zm0 13.600a7.800 7.800 0 01-6.100-2.950c.95-1.750 3.300-2.650 6.100-2.650s5.150.9 6.100 2.650A7.800 7.800 0 0112 19.800z"
+            />
+
+        </svg>
+
+    </a>
+
+</div>
+
+
+<!-- ==============================================================
+     DATA FOR JAVASCRIPT
+================================================================ -->
+
+<script
+    type="application/json"
+    id="findings-data"
+>{{ all_findings | tojson }}</script>
+
+
+<script>
+{% include "dashboard.js" %}
+</script>
+
+</body>
+
+</html>

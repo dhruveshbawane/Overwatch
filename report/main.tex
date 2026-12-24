@@ -1,0 +1,343 @@
+% Overwatch project report.
+% Images are read from ../docs/images. For Overleaf, upload dashboard.png and
+% finding-details.png into a folder named "figures" next to this file.
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage[autostyle=false,style=american]{csquotes}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[style=ieee,backend=bibtex]{biblatex}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}{../docs/images/}}
+\addbibresource{references.bib}
+
+% Web references: author, title, access date, address.
+\DeclareBibliographyDriver{online}{%
+    \printnames{author}\adddot\space
+    \printfield{title}\space
+    \printtext{Accessed: \thefield{urlday}~\mkbibmonth{\thefield{urlmonth}} \thefield{urlyear}}\adddot\space
+    \mkbibbrackets{Online}\adddot\space Available: \printfield{url}%
+    \finentry
+}
+\DeclareFieldFormat[online]{title}{\textquotedblleft#1,\textquotedblright}
+\DeclareFieldFormat[online]{url}{\url{#1}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Overwatch: An Automated Vulnerability Assessment and Risk Prioritisation Pipeline},
+    pdfauthor={Dhruvesh Bawane}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    columns=fixed,
+    frame=single,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    showstringspaces=false
+}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{2.9cm}
+    {\large Project Report\par}
+    \vspace{1.9cm}
+    {\huge\bfseries Overwatch:\par}
+    \vspace{0.25cm}
+    {\huge\bfseries An Automated Vulnerability Assessment and Risk Prioritisation Pipeline\par}
+    \vfill
+    {\large Dhruvesh Bawane\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+\chapter*{Abstract}
+
+Vulnerability scanners produce detailed results, but raw results can be difficult to compare across systems and use for remediation planning. Overwatch is a Python pipeline that retrieves findings from Tenable Nessus, associates them with host and asset information, computes a simple priority score, and exports CSV and interactive HTML reports. Its parser preserves host attribution and normalises fields such as severity, CVSS, VPR, EPSS, references, and remediation text. The priority score multiplies the Nessus severity score by a configured asset criticality value; CVSS, VPR, and EPSS break ties in the result ordering. The project also builds a consolidated lab view from a three-host baseline and a credentialed Windows scan, replacing baseline Windows findings with credentialed findings. A sanitisation step removes private addresses before the dataset and dashboard are published. Saved artefacts contain 140 baseline records, 226 credentialed Windows records, and 361 consolidated records. The consolidated severity distribution is 31 Critical, 71 High, 27 Medium, 11 Low, and 221 Informational. These results demonstrate data collection, transformation, prioritisation, sanitisation, and presentation in a small lab workflow.
+
+\tableofcontents
+
+\chapter{Introduction}
+\pagenumbering{arabic}
+
+Vulnerability management requires more than running a scanner. An analyst must connect each result to an affected system, understand its severity, and decide what to review first. A scanner export contains useful technical fields, but the analyst still needs to organise and present them in a form that supports triage.
+
+Overwatch was built as a small, reproducible pipeline around Nessus scan data. Its name reflects keeping a watchful view across an IT environment: \enquote{Over} refers to looking across the environment, and \enquote{Watch} refers to monitoring vulnerabilities and identifying risks that need attention. Overwatch provides visibility, awareness, and control over vulnerability exposure through collected findings and prioritised reporting; it does not automatically fix vulnerabilities. It combines API access, parsing, asset context, scoring, sanitisation, and report generation. The work focuses on data handling and prioritisation mechanics rather than on building a scanner or replacing an enterprise vulnerability management platform. Nessus exposes scan data through a REST API that is accessed with API keys \cite{tenable-api}, \cite{nessus-api-key}. The project calls it from Python with the Requests library \cite{requests}, \cite{python}.
+
+The implementation demonstrates how vulnerability assessment data can be transformed into structured, asset-aware information that supports more informed vulnerability triage.
+
+The source code, project documentation, and implementation of Overwatch are publicly available through its GitHub repository \cite{overwatch}. An interactive version of the security dashboard is also hosted through GitHub Pages, allowing readers to explore the generated vulnerability assessment results.
+
+\begin{itemize}
+    \item \textbf{GitHub Repository:} \url{https://github.com/dhruveshbawane/Overwatch}
+    \item \textbf{Live Dashboard:} \url{https://dhruveshbawane.github.io/Overwatch/}
+\end{itemize}
+
+\chapter{Problem Statement and Motivation}
+
+Nessus can report many plugin findings across several hosts. Scan-level records may aggregate hosts, and plugin details can be returned separately from host information. If the records are treated as a flat list, an analyst can lose the relationship between a finding and its asset. The same flat list also gives limited support for ranking work according to asset importance.
+
+Vulnerability severity alone does not always reflect the operational importance of a finding. A high-severity vulnerability on a less critical system may require a different response priority than the same finding on a business-critical asset. Therefore, asset context is important when deciding which findings should receive attention first.
+
+The project addresses this operational problem by converting Nessus results into host-specific rows, applying a lab inventory, and generating a sorted dataset and dashboard. This creates a consistent view for review. The output remains dependent on the input scan, the configured inventory, and the deliberately simple scoring rule.
+
+\chapter{Objectives and Scope}
+
+The objectives are to retrieve scan data through the Nessus REST API, normalise vulnerability records, preserve host attribution, attach platform and criticality context, calculate and sort a priority score, and create CSV and HTML outputs. A further objective is to compare and consolidate the saved baseline and credentialed Windows datasets.
+
+The implementation targets a controlled VMware lab with three configured assets. It does not scan arbitrary networks as a general service, decide whether a finding is exploitable, validate vendor severity, apply patches, or verify remediation. The severity and exploit-related metadata are taken from Nessus output.
+
+Another objective is to provide an interactive reporting interface where findings can be explored using severity filters, host-based filtering, sorting, and pagination. The dashboard also presents technical details and remediation guidance, where Nessus supplies them, to support vulnerability review and investigation.
+
+The project also demonstrates basic security practices for handling vulnerability assessment data. Nessus credentials are managed through environment variables. Raw scan results, the asset inventory with real addresses, and the private CSV reports are excluded from the public source repository. Only a sanitised dataset and the dashboard built from it are published, with private IP addresses removed.
+
+\chapter{System Architecture}
+
+Figure~\ref{fig:architecture} shows the implemented processing path. For a live scan, the client contacts Nessus and retrieves scan metadata, scan-level data, and per-host details. The pipeline then replaces aggregate vulnerability entries with the host-specific records it collected. The saved-data consolidation path reads existing JSON files and does not contact Nessus. Publishing is a separate step: it sanitises the private consolidated dataset, writes the public CSV, and builds the public dashboard from that CSV only.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        font=\footnotesize,
+        box/.style={
+            draw=blue!55!black, fill=blue!5, rounded corners=2pt,
+            line width=0.36pt, align=center, inner sep=2.5pt,
+            text width=2.02cm, minimum height=1.25cm
+        },
+        public/.style={box, draw=green!40!black, fill=green!6},
+        flow/.style={-{Stealth[length=4pt]}, draw=black!62, line width=0.7pt},
+        support/.style={flow, dashed}
+    ]
+        \node[box] (api) {Tenable\\Nessus\\REST API};
+        \node[box, right=0.5cm of api] (nessus) {\texttt{nessus.py}\\scan and\\host requests};
+        \node[box, right=0.5cm of nessus] (json) {Saved scan\\JSON\\\texttt{Scans/}};
+        \node[box, right=0.5cm of json] (parser) {\texttt{parser.py}\\attribute and\\normalise};
+        \node[box, right=0.5cm of parser] (risk) {\texttt{risk.py}\\score and\\sort};
+        \node[box, right=0.5cm of risk] (private) {Private CSV\\\texttt{Outputs/}};
+
+        \node[box, text width=4.4cm, minimum height=0.95cm]
+            (inventory) at ($(parser)!0.5!(risk)+(0,-1.55)$)
+            {\texttt{inventory.py}: private asset\\names, platforms, criticality};
+
+        \node[box] (sanitize) at ($(private)+(0,-3.1)$) {\texttt{sanitize.py}\\redact\\and check};
+        \node[public, left=0.5cm of sanitize] (csv) {Public CSV\\\texttt{data/}};
+        \node[box, left=0.5cm of csv] (report) {\texttt{report.py}\\Jinja2\\template};
+        \node[public, left=0.5cm of report] (html) {Dashboard\\\texttt{docs/}\\\texttt{index.html}};
+
+        \node[box, text width=4.4cm, minimum height=0.95cm]
+            (audit) at ($(html)!0.5!(csv)+(0,-1.5)$)
+            {\texttt{audit.py}: check publishable\\files for private values};
+
+        \draw[flow] (api) -- (nessus);
+        \draw[flow] (nessus) -- (json);
+        \draw[flow] (json) -- (parser);
+        \draw[flow] (parser) -- (risk);
+        \draw[flow] (risk) -- (private);
+        \draw[flow] (private) -- (sanitize);
+        \draw[flow] (sanitize) -- (csv);
+        \draw[flow] (csv) -- (report);
+        \draw[flow] (report) -- (html);
+        \draw[support] (inventory.north -| parser) -- (parser.south);
+        \draw[support] (inventory.north -| risk) -- (risk.south);
+        \draw[support] (audit.west) -| (html.south);
+        \draw[support] (audit.east) -| (csv.south);
+    \end{tikzpicture}
+    \caption{Overwatch architecture. Green boxes are the published outputs.}
+    \label{fig:architecture}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{@{\hspace{6pt}}p{2.3cm}X@{\hspace{6pt}}}
+        \toprule
+        Module & Responsibility \\
+        \midrule
+        \texttt{nessus.py} & Reads connection settings, calls Nessus endpoints, and saves raw JSON. \\
+        \texttt{parser.py} & Resolves host records and maps Nessus fields into a pandas DataFrame. \\
+        \texttt{inventory.py} & Loads the private map of scan addresses to names, platforms, and criticality. \\
+        \texttt{risk.py} & Adds asset criticality and priority score, then sorts findings. \\
+        \texttt{sanitize.py} & Removes IP addresses, redacts private text, and stops if any remain. \\
+        \texttt{report.py} & Prepares report fields, creates summaries, and renders the HTML template. \\
+        \texttt{pipeline.py} & Coordinates live scans, saved-dataset consolidation, and publishing. \\
+        \texttt{audit.py} & Checks publishable files for private values, file names, and API keys. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Core Python modules and their responsibilities.}
+    \label{tab:modules}
+\end{table}
+
+\chapter{Technology Stack}
+
+Overwatch is built using Python and several supporting libraries for vulnerability data collection, processing, reporting, and testing.
+
+\begin{itemize}
+    \item \textbf{Python} - Core programming language used to build the vulnerability management pipeline.
+    \item \textbf{Requests} - Handles HTTP communication with the Nessus REST API to retrieve scan results.
+    \item \textbf{pandas} - Supports tabular data processing, transformation, prioritisation, and CSV export.
+    \item \textbf{python-dotenv} - Loads Nessus API credentials and configuration from environment variables.
+    \item \textbf{Jinja2} - Renders HTML security reports using templates, including the interactive dashboard.
+    \item \textbf{pytest} - Used for automated testing of individual modules and core functionality.
+    \item \textbf{HTML, CSS, JavaScript} - Used to build and style the interactive security dashboard.
+    \item \textbf{Git \& GitHub} - Used for version control, source-code management, and dashboard hosting through GitHub Pages.
+    \item \textbf{GitHub Actions} - Configured to run the tests, confirm that the published dashboard matches the public dataset, and run the privacy audit.
+    \item \textbf{LaTeX, Overleaf \& BibLaTeX} - Used to prepare and format the technical project report, with BibLaTeX handling reference management and bibliography generation.
+\end{itemize}
+
+\chapter{System Design and Methodology}
+
+The live pipeline first creates a Nessus client and selects a scan by exact name. It downloads the scan record and iterates over its hosts. For each host with an ID, it requests host-specific vulnerability details and copies the host ID onto each returned vulnerability record. Hosts without an ID are skipped. The resulting JSON is saved under a scan-specific name before parsing.
+
+The parser builds lookups for plugin details and hosts. It prefers a host ID on a finding to associate it with the corresponding host record. For older or test data without a host ID, it falls back to plugin-level host records and, for a single-host scan, the scan host list. It resolves a display name using the configured inventory first, then Nessus hostname, then IP address. Asset inventory information is also used to associate platform and criticality context with the affected system. This makes the chosen source of identity explicit while retaining the IP address as a separate field in the private dataset.
+
+The normalised row includes plugin ID and name, severity, CVSS and version, VPR, EPSS, plugin family, description, solution, CVE/CWE references, port, protocol, exploit flags, and finding count. Numeric risk metrics are converted to numeric values where possible. Missing values are handled later by report defaults. These normalised records provide the input for prioritisation, CSV export, and HTML report generation.
+
+For consolidation, the pipeline parses the saved baseline and credentialed Windows JSON files. It removes baseline rows whose resolved asset name is \texttt{win10-nova}, then appends all rows from the credentialed Windows dataset. This is a replacement operation at the dataset level, not a finding-by-finding deduplication algorithm. The final dataset is re-enriched and re-prioritised before the consolidated report is generated.
+
+Sanitisation takes place in the data, not in the dashboard's appearance. The IP address column is dropped, a hostname that is not a configured asset name is replaced with a generic one, and private IP addresses, MAC addresses, and user folder paths inside text fields are redacted. Severity, scores, and vulnerability references are left unchanged.
+
+\chapter{Implementation}
+
+The Nessus client loads environment configuration at runtime. It requires both API keys and raises a clear runtime error if either is absent. It uses the configured base URL, a configurable TLS verification flag, request timeouts, and \texttt{raise\_for\_status} so unsuccessful HTTP responses become exceptions. By default, certificate verification is disabled only when Nessus runs on localhost, where it normally uses a self-signed certificate. For any other server it is enabled, unless it is deliberately switched off through the \texttt{NESSUS\_VERIFY\_TLS} setting.
+
+Host-specific association is central to the pipeline. The scan-level vulnerability list is replaced by the list gathered from host detail endpoints. This avoids assigning a multi-host aggregate finding to every host merely because the plugin appears in a scan summary. The parser still includes fallback logic for fixtures and older data formats.
+
+The reporting module fills absent fields with safe display values and removes private IP addresses before any HTML is rendered. It then groups rows by asset name, platform, and criticality, and passes summary counts and finding records to the HTML template. Rendering stops with an error if a private value is still present. The report includes summary metrics, an asset list, top findings, and a finding explorer. The pipeline also writes the prioritised rows to a private CSV for analysis outside the dashboard, and publishing creates a separate sanitised CSV.
+
+The dashboard is a single static page. It escapes scan text before displaying it, loads no external resources, and uses a content security policy that only allows its own scripts to run.
+
+\begin{lstlisting}[caption={Priority calculation implemented in risk.py},label={lst:priority}]
+df["Priority Score"] = (
+    df["Severity Score"] * df["Asset Criticality"]
+)
+df = df.sort_values(
+    by=["Priority Score", "CVSS", "VPR", "EPSS"],
+    ascending=[False, False, False, False],
+    na_position="last"
+)
+\end{lstlisting}
+
+\section*{Project Repository}
+
+\textbf{Overwatch - Vulnerability Management Dashboard}
+
+GitHub Repository: \url{https://github.com/dhruveshbawane/Overwatch}
+
+Live Dashboard: \url{https://dhruveshbawane.github.io/Overwatch/}
+
+\chapter{Vulnerability Risk Prioritisation}
+
+The score is a transparent ranking aid: severity score multiplied by asset criticality. In the lab inventory, the assets use criticality values 3, 2, and 1. A severity score of 4 on a criticality-3 asset produces a priority score of 12. The same severity on criticality 1 produces 4. This exposes the influence of asset context without hiding the arithmetic.
+
+CVSS, VPR, and EPSS do not alter the computed priority score. They are secondary sort keys in that order when scores tie. CVSS is a standardised measure of vulnerability severity. The dataset uses CVSS v3 values \cite{cvss31} and falls back to CVSS v2 \cite{cvss2} where Nessus provides no v3 score. Of the 139 consolidated records that have a CVSS score, 114 use v3 and 25 use v2. VPR is Tenable's vulnerability priority rating \cite{vpr}, and EPSS estimates the probability of exploitation activity in the near term \cite{epss}. Their values are imported from scan records; Overwatch does not calculate them. This rule is not a calibrated probability or a complete enterprise risk model. The project follows the broader operational goal of planned, risk-informed patch management, but does not implement the full guidance in NIST SP 800-40 \cite{nist80040}.
+
+\chapter{Testing and Validation}
+
+The test suite contains 23 test functions across four files. Nessus tests cover missing API keys, scan listing and selection, missing scans, downloads, host details, saving raw JSON, and the default certificate verification behaviour. Parser tests cover target handling, field parsing, multi-host attribution, inventory name overrides, CVSS v2 fallback, and empty results. Risk tests cover score multiplication, custom criticality, ordering, and preservation of the input DataFrame. Report tests check HTML generation, severity labels, and that the asset address does not appear in the output.
+
+The project test suite was executed in a new Python 3.14 virtual environment. The result was 23 passed and 0 failed.
+
+A GitHub Actions workflow is configured to run the same tests on Python 3.13 for each push and pull request to the main branch. It then rebuilds the dashboard to confirm that it matches the public dataset, and runs \texttt{audit.py} to check that no publishable file contains private values.
+
+\chapter{Results and Discussion}
+
+The saved project files were inspected to validate the generated datasets. The baseline raw JSON contains three hosts and 140 host-specific vulnerability records. Its generated CSV also contains 140 rows, distributed as 109 for m2-legacy, 26 for vple-web, and 5 for win10-nova. The credentialed Windows JSON and CSV each contain 226 records for win10-nova.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        Dataset & Records \\
+        \midrule
+        Baseline scan & 140 \\
+        Credentialed Windows & 226 \\
+        Consolidated & 361 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Record counts from saved project artefacts.}
+    \label{tab:records}
+\end{table}
+
+The consolidated CSV contains 361 rows: 109 findings from m2-legacy and 26 from vple-web in the baseline dataset, together with all 226 credentialed Windows findings. The 5 baseline Windows records are excluded during consolidation. The severity counts in the consolidated CSV sum to 361, providing an internal consistency check. The public CSV contains the same 361 records without the IP address column.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        Severity & Consolidated records \\
+        \midrule
+        Critical & 31 \\
+        High & 71 \\
+        Medium & 27 \\
+        Low & 11 \\
+        Informational & 221 \\
+        \midrule
+        Total & 361 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Severity distribution in the consolidated CSV.}
+    \label{tab:severity}
+\end{table}
+
+The Windows credentialed dataset has 23 Critical, 67 High, 10 Medium, 3 Low, and 123 Informational rows. The baseline dataset has 8 Critical, 4 High, 17 Medium, 8 Low, and 103 Informational rows. The consolidated severity values are consistent with keeping only the baseline Linux portion and using all credentialed Windows rows. These counts describe scanner records and do not establish unique underlying vulnerabilities across plugin versions or prove remediation outcomes.
+
+\clearpage
+
+Figure~\ref{fig:dashboard} shows the consolidated dashboard generated by Overwatch. It presents the total number of findings, severity distribution, asset inventory, and ranked findings in a single view.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{dashboard.png}
+    \caption{Consolidated Overwatch dashboard output.}
+    \label{fig:dashboard}
+\end{figure}
+
+The dashboard's finding detail view provides host context, scanner metrics, plugin references, vulnerability descriptions, and remediation information for individual records. Figure~\ref{fig:detail} shows an example of this view. It supports analyst investigation by bringing relevant technical information together; however, the displayed information is sourced from Nessus and does not independently confirm that a vulnerability is exploitable in the assessed environment. Nessus supplied a description and remediation text for 20 of the 361 records; the dashboard shows N/A for the others.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{finding-details.png}
+    \caption{Example finding detail in the Overwatch dashboard.}
+    \label{fig:detail}
+\end{figure}
+
+\chapter{Limitations and Future Improvements}
+
+The prioritisation model has only two direct inputs and uses manually configured asset criticality. It does not account for exposure, business service dependencies, remediation effort, age, compensating controls, or uncertainty in inventory. Missing inventory entries receive criticality 1, which can understate importance if the inventory is incomplete. The current pipeline also treats severity labels and metrics as supplied by Nessus.
+
+The consolidation logic replaces every baseline record for \texttt{win10-nova}, the configured Windows asset. This is appropriate for the stated lab comparison but assumes the credentialed dataset is the desired source for that asset and that the inventory maps its address to the correct name. It does not reconcile records by plugin ID or compare scan dates. The report's summaries are descriptive; no remediation workflow or rescanning evidence is implemented.
+
+Sanitisation and auditing rely on known patterns, so they reduce the risk of exposing private data but do not guarantee it. The audit does not read text inside images, fonts, or compressed PDF content, which still need a manual check before publication.
+
+Useful next steps include adding schema validation for imported JSON, recording scan timestamps and provenance, reconciling findings by stable identifiers, and adding dedicated unit tests for the sanitisation and audit modules. The prioritisation model could be evaluated with analysts and expanded only when reliable business-impact data is available. Integration tests against a controlled Nessus instance and tests for malformed API responses would strengthen operational confidence.
+
+\chapter{Conclusion}
+
+Overwatch demonstrates an end-to-end workflow from Nessus data collection to host-aware, prioritised reporting. The implementation separates API access, parsing, scoring, sanitisation, and presentation so that each stage has a clear responsibility. The saved artefacts show how replacing the baseline Windows subset with credentialed results produces a consolidated dataset containing 361 records, which can be published without the private addresses of the lab. The project is a practical lab implementation and provides a foundation for future improvements. Its scoring model is intentionally simple, and its reports are designed to support analyst review rather than act as an independent risk verdict.
+
+\printbibliography[title={References}]
+
+\end{document}

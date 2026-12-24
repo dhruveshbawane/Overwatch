@@ -1,0 +1,506 @@
+Hostname,Plugin ID,Vulnerability,Severity,Severity Score,CVSS,CVSS Version,VPR,EPSS,Plugin Family,Description,Solution,CVEs,CWE,Port,Protocol,Exploit Available,Exploited By Malware,CISA Known Exploited,Exploit Maturity,Count,Platform,Asset Criticality,Priority Score
+m2-legacy,32314,Debian OpenSSH/OpenSSL Package Random Number Generator Weakness,Critical,4,10.0,CVSS v2,5.8,0.7072,Gain a shell remotely,"The remote SSH host key has been generated on a Debian or Ubuntu system which contains a bug in the random number generator of its OpenSSL library.
+
+The problem is due to a Debian packager removing nearly all sources of entropy in the remote version of OpenSSL.
+
+An attacker can easily obtain the private part of the remote key and use this to set up decipher the remote session  or set up a man in the middle attack.","Consider all cryptographic material generated on the remote host to be guessable. In particuliar, all SSH, SSL and OpenVPN key material should be re-generated.",CVE-2008-0166,310,22,,True,,,Functional,1,Linux (Ubuntu 8.04),3,12
+m2-legacy,32321,Debian OpenSSH/OpenSSL Package Random Number Generator Weakness (SSL check),Critical,4,10.0,CVSS v2,5.8,0.7072,Gain a shell remotely,"The remote x509 certificate on the remote SSL server has been generated on a Debian or Ubuntu system which contains a bug in the random number generator of its OpenSSL library. 
+
+The problem is due to a Debian packager removing nearly all sources of entropy in the remote version of OpenSSL. 
+
+An attacker can easily obtain the private part of the remote key and use this to decipher the remote session or set up a man in the middle attack.","Consider all cryptographic material generated on the remote host to be guessable.  In particuliar, all SSH, SSL and OpenVPN key material should be re-generated.",CVE-2008-0166,310,,,True,,,Functional,2,Linux (Ubuntu 8.04),3,12
+m2-legacy,61708,VNC Server 'password' Password,Critical,4,10.0,CVSS v2,,,Gain a shell remotely,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,12
+m2-legacy,201352,Canonical Ubuntu Linux SEoL (8.04.x),Critical,4,10.0,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,12
+m2-legacy,134862,Apache Tomcat AJP Connector Request Injection (Ghostcat),Critical,4,9.8,CVSS v3,7.9,0.9927,Web Servers,"A file read/inclusion vulnerability was found in AJP connector. A  remote, unauthenticated attacker could exploit this vulnerability to read web application files from a vulnerable server. In instances where the vulnerable server allows file uploads, an attacker could upload malicious JavaServer Pages (JSP) code within a variety of file types and gain remote code execution (RCE).","Update the AJP configuration to require authorization and/or upgrade the Tomcat server to 7.0.100, 8.5.51, 9.0.31 or later.","CVE-2020-1745, CVE-2020-1938",,8009,,True,True,2022/03/17,High,1,Linux (Ubuntu 8.04),3,12
+m2-legacy,51988,Bind Shell Backdoor Detection,Critical,4,9.8,CVSS v3,,,Backdoors,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,12
+m2-legacy,20007,SSL Version 2 and 3 Protocol Detection,Critical,4,9.8,CVSS v3,,,Service detection,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,12
+m2-legacy,136769,ISC BIND Service Downgrade / Reflected DoS,High,3,8.6,CVSS v3,3.3,0.1988,DNS,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,9
+m2-legacy,42873,SSL Medium Strength Cipher Suites Supported (SWEET32),High,3,7.5,CVSS v3,5.0,0.9571,General,"The remote host supports the use of SSL ciphers that offer medium strength encryption. Nessus regards medium strength as any encryption that uses key lengths at least 64 bits and less than 112 bits, or else that uses the 3DES encryption suite.
+
+Note that it is considerably easier to circumvent medium strength encryption if the attacker is on the same physical network.",Reconfigure the affected application if possible to avoid use of medium strength ciphers.,CVE-2016-2183,,DTLS/Supported,,,,,PoC,2,Linux (Ubuntu 8.04),3,9
+m2-legacy,90509,Samba Badlock Vulnerability,High,3,7.5,CVSS v3,4.9,0.3693,General,"The version of Samba, a CIFS/SMB server for Linux and Unix, running on the remote host is affected by a flaw, known as Badlock, that exists in the Security Account Manager (SAM) and Local Security Authority (Domain Policy) (LSAD) protocols due to improper authentication level negotiation over Remote Procedure Call (RPC) channels. A man-in-the-middle attacker who is able to able to intercept the traffic between a client and a server hosting a SAM database can exploit this flaw to force a downgrade of the authentication level, which allows the execution of arbitrary Samba network calls in the context of the intercepted user, such as viewing or modifying sensitive security data in the Active Directory (AD) database or disabling critical services.",Upgrade to Samba version 4.2.11 / 4.3.8 / 4.4.2 or later.,CVE-2016-2118,,445,,False,,,Unproven,1,Linux (Ubuntu 8.04),3,9
+m2-legacy,42256,NFS Shares World Readable,High,3,7.5,CVSS v3,,,RPC,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,9
+win10-nova,43875,Adobe Acrobat < 9.3 / 8.2  Multiple Vulnerabilities (APSB10-02),Critical,4,10.0,CVSS v2,9.6,0.8386,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 9.3 / 8.2.  Such versions are reportedly affected by multiple vulnerabilities :
+
+  - A use-after-free vulnerability in 'Multimedia.api' can     lead to code execution. (CVE-2009-4324)
+
+  - An array boundary issue in 'U3D' support can lead to     code execution. (CVE-2009-3953)
+
+  - A DLL-loading vulnerability in '3D' can allow arbitrary     code execution. (CVE-2009-3954)
+
+  - A memory corruption vulnerability can lead to code     execution. (CVE-2009-3955)
+
+  - A script injection vulnerability. (CVE-2009-3956)
+
+  - A NULL pointer dereference vulnerability can lead to a     denial of service. (CVE-2009-3957)
+
+  - A buffer overflow vulnerability in the Download Manager     can lead to code execution. (CVE-2009-3958)
+
+  - An integer overflow vulnerability in 'U3D' support can     lead to code execution. (CVE-2009-3959)
+
+  - A buffer overflow in the 'gp.ocx' ActiveX control can     lead to code execution. (CVE-2010-1278)",Upgrade to Adobe Acrobat 9.3 / 8.2 or later.,"CVE-2009-3953, CVE-2009-3954, CVE-2009-3955, CVE-2009-3956, CVE-2009-3957, CVE-2009-3958, CVE-2009-3959, CVE-2009-4324, CVE-2010-1278","16, 94, 119, 189, 399",,,True,True,2022/06/22,High,1,Windows 10,2,8
+win10-nova,56197,"Adobe Acrobat < 10.1.1 / 9.4.6 / 8.3.1 Multiple Vulnerabilities (APSB11-21, APSB11-24)",Critical,4,10.0,CVSS v2,9.6,0.8226,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 10.1.1 / 9.4.6 / 8.3.1.  It is, therefore, potentially affected by the following vulnerabilities :
+
+  - An unspecified error exists that can allow an attacker     to bypass security leading to code execution.     (CVE-2011-2431)
+
+  - Several errors exist that allow buffer overflows     leading to code execution. (CVE-2011-2432,     CVE-2011-2435)
+
+  - Several errors exist that allow heap overflows leading     to code execution. (CVE-2011-2433, CVE-2011-2434,     CVE-2011-2436, CVE-2011-2437)
+
+  - Several errors exist that allow stack overflows leading     to code execution. (CVE-2011-2438)
+
+  - An error exists that can allow memory leaks leading to     code execution. (CVE-2011-2439)
+
+  - A use-after-free error exists that can allow code     exection. (CVE-2011-2440)
+
+  - Several errors exist in the 'CoolType.dll' library that     can allow stack overflows leading to code execution.
+    (CVE-2011-2441)
+
+  - A logic error exists that can lead to code execution.
+    (CVE-2011-2442)
+
+  - Multiple issues exist as noted in APSB11-21, a security     update for Adobe Flash Player. (CVE-2011-2130,     CVE-2011-2134, CVE-2011-2135, CVE-2011-2136,     CVE-2011-2137, CVE-2011-2138, CVE-2011-2139,     CVE-2011-2140, CVE-2011-2414, CVE-2011-2415,     CVE-2011-2416, CVE-2011-2417, CVE-2011-2425,     CVE-2011-2424)",Upgrade to Adobe Acrobat 8.3.1 / 9.4.6 / 10.1.1 or later.,"CVE-2011-2130, CVE-2011-2134, CVE-2011-2135, CVE-2011-2136, CVE-2011-2137, CVE-2011-2138, CVE-2011-2139, CVE-2011-2140, CVE-2011-2414, CVE-2011-2415, CVE-2011-2416, CVE-2011-2417, CVE-2011-2424, CVE-2011-2425, CVE-2011-2431, CVE-2011-2432, CVE-2011-2433, CVE-2011-2434, CVE-2011-2435, CVE-2011-2436, CVE-2011-2437, CVE-2011-2438, CVE-2011-2439, CVE-2011-2440, CVE-2011-2441, CVE-2011-2442",,,,True,True,,High,1,Windows 10,2,8
+win10-nova,40801,Adobe Acrobat < 7.1.0 / 8.1.2 Unspecified JavaScript Method Handling Arbitrary Code Execution,Critical,4,10.0,CVSS v2,4.9,0.2219,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,270379,KB5066791: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (October 2025),Critical,4,9.9,CVSS v3,9.5,0.0824,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,185585,KB5032189: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (November 2023),Critical,4,9.8,CVSS v3,9.7,0.882,Windows : Microsoft Bulletins,"The remote Windows host is missing security update 5032189. It is, therefore, affected by multiple vulnerabilities
+
+  - Microsoft WDAC OLE DB provider for SQL Server Remote Code Execution Vulnerability (CVE-2023-36402)
+
+  - Windows Pragmatic General Multicast (PGM) Remote Code Execution Vulnerability (CVE-2023-36397)
+
+  - Microsoft Protected Extensible Authentication Protocol (PEAP) Remote Code Execution Vulnerability     (CVE-2023-36028)
+
+Note that Nessus has not tested for these issues but has instead relied only on the application's self-reported version number.",Apply Security Update 5032189,"CVE-2023-24023, CVE-2023-36017, CVE-2023-36025, CVE-2023-36028, CVE-2023-36033, CVE-2023-36036, CVE-2023-36047, CVE-2023-36393, CVE-2023-36394, CVE-2023-36397, CVE-2023-36398, CVE-2023-36400, CVE-2023-36401, CVE-2023-36402, CVE-2023-36403, CVE-2023-36404, CVE-2023-36405, CVE-2023-36408, CVE-2023-36423, CVE-2023-36424, CVE-2023-36425, CVE-2023-36427, CVE-2023-36428, CVE-2023-36705, CVE-2023-36719, CVE-2023-38039, CVE-2023-38545, CVE-2024-21315",,Host/patch_management_checks,,True,True,2026/04/27,High,1,Windows 10,2,8
+win10-nova,179497,KB5029244: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (August 2023),Critical,4,9.8,CVSS v3,9.6,0.9893,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,178159,KB5028166: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (July 2023),Critical,4,9.8,CVSS v3,9.6,0.4341,Windows : Microsoft Bulletins,"The remote Windows host is missing security update 5028166. It is, therefore, affected by multiple vulnerabilities
+
+  - Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability (CVE-2023-35365,     CVE-2023-35366, CVE-2023-35367)
+
+  - Windows Netlogon Information Disclosure Vulnerability (CVE-2023-21526)
+
+  - Windows Win32k Elevation of Privilege Vulnerability (CVE-2023-21756)
+
+Note that Nessus has not tested for these issues but has instead relied only on the application's self-reported version number.",Apply Security Update 5028166,"CVE-2023-21526, CVE-2023-21756, CVE-2023-32034, CVE-2023-32035, CVE-2023-32037, CVE-2023-32038, CVE-2023-32039, CVE-2023-32040, CVE-2023-32041, CVE-2023-32042, CVE-2023-32043, CVE-2023-32044, CVE-2023-32045, CVE-2023-32046, CVE-2023-32049, CVE-2023-32053, CVE-2023-32054, CVE-2023-32055, CVE-2023-32056, CVE-2023-32057, CVE-2023-32085, CVE-2023-33154, CVE-2023-33155, CVE-2023-33164, CVE-2023-33166, CVE-2023-33167, CVE-2023-33168, CVE-2023-33169, CVE-2023-33172, CVE-2023-33173, CVE-2023-33174, CVE-2023-35296, CVE-2023-35297, CVE-2023-35299, CVE-2023-35300, CVE-2023-35302, CVE-2023-35303, CVE-2023-35304, CVE-2023-35305, CVE-2023-35306, CVE-2023-35308, CVE-2023-35309, CVE-2023-35312, CVE-2023-35313, CVE-2023-35314, CVE-2023-35315, CVE-2023-35316, CVE-2023-35318, CVE-2023-35319, CVE-2023-35320, CVE-2023-35324, CVE-2023-35325, CVE-2023-35326, CVE-2023-35328, CVE-2023-35329, CVE-2023-35330, CVE-2023-35332, CVE-2023-35336, CVE-2023-35337, CVE-2023-35338, CVE-2023-35339, CVE-2023-35340, CVE-2023-35341, CVE-2023-35342, CVE-2023-35343, CVE-2023-35347, CVE-2023-35353, CVE-2023-35356, CVE-2023-35357, CVE-2023-35358, CVE-2023-35360, CVE-2023-35361, CVE-2023-35362, CVE-2023-35363, CVE-2023-35364, CVE-2023-35365, CVE-2023-35366, CVE-2023-35367, CVE-2023-36871, CVE-2023-36874",,Host/patch_management_checks,,True,True,2023/08/01,High,1,Windows 10,2,8
+win10-nova,205452,KB5041580: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (August 2024),Critical,4,9.8,CVSS v3,9.5,0.7056,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,206894,KB5043064: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (September 2024),Critical,4,9.8,CVSS v3,8.9,0.5449,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,177252,KB5027215: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (June 2023),Critical,4,9.8,CVSS v3,8.9,0.1855,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,326867,KB5099539: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (July 2026),Critical,4,9.8,CVSS v3,8.0,0.0255,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,249132,KB5063709: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (August 2025),Critical,4,9.8,CVSS v3,7.9,0.3889,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,182854,KB5031356: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (October 2023),Critical,4,9.8,CVSS v3,7.3,1.0,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,329339,Security Updates for Microsoft .NET Framework (July 2026),Critical,4,9.8,CVSS v3,6.9,0.0158,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,185887,Security Updates for Microsoft .NET Framework (November 2023),Critical,4,9.8,CVSS v3,5.8,0.9862,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,187901,Security Updates for Microsoft .NET Framework (January 2024),Critical,4,9.8,CVSS v3,4.9,0.0864,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,177397,WinSCP < 5.17.10 RCE,Critical,4,9.8,CVSS v3,4.9,0.0752,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,126246,VLC < 3.0.7 Multiple Vulnerabilities,Critical,4,9.8,CVSS v3,4.9,0.0529,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,136422,VLC < 3.0.9 Multiple Vulnerabilities,Critical,4,9.8,CVSS v3,4.9,0.0237,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,128080,VLC < 3.0.8 Multiple Vulnerabilities,Critical,4,9.8,CVSS v3,4.9,0.0194,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,193339,VLC < 3.0.20 Multiple Vulnerabilities,Critical,4,9.8,CVSS v3,4.9,0.0038,Misc.,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,56212,Adobe Acrobat Unsupported Version Detection,Critical,4,9.8,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,202037,KB5040427: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (July 2024),Critical,4,9.0,CVSS v3,9.5,0.8423,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,8
+win10-nova,40802,Adobe Acrobat < 8.1.3 Multiple Vulnerabilities,High,3,9.3,CVSS v2,9.7,0.9848,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 9.0 / 8.1.3.  Such versions are reportedly affected by multiple vulnerabilities :
+
+  - There is a published denial of service issue.
+    (CVE-2008-2549)
+
+  - A stack-based buffer overflow when parsing format     strings containing a floating point specifier in the     'util.printf()' JavaScript function may allow an     attacker to execute arbitrary code. (CVE-2008-2992)
+
+  - Multiple input validation errors could lead to code     execution. (CVE-2008-4812)
+
+  - Multiple input validation issues could lead to remote     code execution. (CVE-2008-4813)
+
+  - A heap corruption vulnerability in an AcroJS function     available to scripting code inside of a PDF document     could lead to remote code execution. (CVE-2008-4817)
+
+  - An input validation issue in the Download Manager used     by Adobe Acrobat could lead to remote code execution     during the download process. (CVE-2008-5364)
+
+  - An issue in the Download Manager used by Adobe Acrobat     could lead to a user's Internet Security options being     changed during the download process. (CVE-2008-4816)
+
+  - An input validation issue in a JavaScript method could     lead to remote code execution. (CVE-2008-4814)",Upgrade to Adobe Acrobat 9.0 / 8.1.3 or later.,"CVE-2008-2549, CVE-2008-2992, CVE-2008-4812, CVE-2008-4813, CVE-2008-4814, CVE-2008-4816, CVE-2008-4817, CVE-2008-5364","20, 119, 399",,,True,True,2022/03/24,High,1,Windows 10,2,6
+win10-nova,40800,Adobe Acrobat < 8.1.2 / 7.1.0 Multiple Vulnerabilities,High,3,9.3,CVSS v2,9.7,0.9422,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 8.1.2 or 7.1.0.  Such versions are reportedly affected by multiple vulnerabilities :
+
+  - A design error vulnerability may allow an attacker to     gain control of a user's printer.
+
+  - Multiple stack-based buffer overflows may allow an     attacker to execute arbitrary code subject to the     user's privileges.
+
+  - Insecure loading of 'Security Provider' libraries may     allow for arbitrary code execution.
+
+  - An insecure method exposed by the JavaScript library     in the 'EScript.api' plug-in allows direct control     over low-level features of the object, which allows     for execution of arbitrary code as the current user.
+
+  - Two vulnerabilities in the unpublicized function     'app.checkForUpdate()' exploited through a callback     function could lead to arbitrary code execution in     Adobe Acrobat 7.",Upgrade to Adobe Acrobat 8.1.2 / 7.1.0 or later.,"CVE-2007-5659, CVE-2007-5663, CVE-2007-5666, CVE-2008-0655, CVE-2008-0667, CVE-2008-0726, CVE-2008-2042","94, 119, 189, 399",,,True,True,2022/06/22,High,1,Windows 10,2,6
+win10-nova,44643,Adobe Acrobat < 9.3.1 / 8.2.1  Multiple Vulnerabilities (APSB10-07),High,3,9.3,CVSS v2,9.6,0.8825,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 9.3.1 / 8.2.1.  Such versions are reportedly affected by multiple vulnerabilities :
+
+  - An issue that could subvert the domain sandbox and make     unauthorized cross-domain requests. (CVE-2010-0186)
+
+  - An unspecified vulnerability could cause the application     to crash or possibly lead to arbitrary code execution.
+    (CVE-2010-0188)",Upgrade to Adobe Acrobat 9.3.1 / 8.2.1 or later.,"CVE-2010-0186, CVE-2010-0188",94,,,True,True,2022/03/24,High,1,Windows 10,2,6
+win10-nova,49172,Adobe Acrobat < 9.4 / 8.2.5 Multiple Vulnerabilities (APSB10-21),High,3,9.3,CVSS v2,9.6,0.8248,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 9.4 / 8.2.5.  Such versions are affected by multiple code execution vulnerabilities.
+
+Note that there have been reports that one or more of these issues are being actively exploited in the wild.",Upgrade to Adobe Acrobat 9.4 / 8.2.5 or later.,"CVE-2010-2883, CVE-2010-2884, CVE-2010-2888, CVE-2010-2889, CVE-2010-2890, CVE-2010-3619, CVE-2010-3620, CVE-2010-3621, CVE-2010-3622, CVE-2010-3625, CVE-2010-3626, CVE-2010-3627, CVE-2010-3628, CVE-2010-3629, CVE-2010-3630, CVE-2010-3632, CVE-2010-3656, CVE-2010-3657, CVE-2010-3658",,,,True,True,2022/06/22,High,1,Windows 10,2,6
+win10-nova,47164,Adobe Acrobat < 9.3.3 / 8.2.3  Multiple Vulnerabilities (APSB10-15),High,3,9.3,CVSS v2,9.6,0.8236,Windows,"The version of Adobe Acrobat installed on the remote host is earlier than 9.3.3 / 8.2.3.  Such versions are reportedly affected by multiple vulnerabilities :
+
+  - A social engineering attack could lead to code     execution. (CVE-2010-1240)
+
+  - Handling of an invalid pointer could lead to code     execution. (CVE-2010-1285)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-1295)
+
+  - A memory corruption vulnerability could lead to code     execution. This issue is reportedly being exploited in     the wild. (CVE-2010-1297)
+
+  - Handling of an invalid pointer could lead to code     execution. (CVE-2010-2168)
+
+  - Handling of an invalid pointer could lead to code     execution. (CVE-2010-2201)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2202)
+
+  - A denial of service vulnerability could potentially lead     to code execution. (CVE-2010-2204)
+
+  - It may be possible to execute arbitrary code via     uninitialized memory locations. (CVE-2010-2205)
+
+  - An error in array-indexing could lead to code     execution. (CVE-2010-2206)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2207)   
+  - Dereferencing a deleted heap object could lead to code     execution. (CVE-2010-2208)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2209)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2210)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2211)
+
+  - A memory corruption vulnerability could lead to code     execution. (CVE-2010-2212)",Upgrade to Adobe Acrobat 9.3.3 / 8.2.3 or later.,"CVE-2010-1240, CVE-2010-1285, CVE-2010-1295, CVE-2010-1297, CVE-2010-2168, CVE-2010-2201, CVE-2010-2202, CVE-2010-2204, CVE-2010-2205, CVE-2010-2206, CVE-2010-2207, CVE-2010-2208, CVE-2010-2209, CVE-2010-2210, CVE-2010-2211, CVE-2010-2212",,,,True,True,2022/06/22,High,1,Windows 10,2,6
+win10-nova,48374,Adobe Acrobat < 9.3.4 / 8.2.4  Multiple Vulnerabilities (APSB10-17),High,3,9.3,CVSS v2,9.4,0.7362,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,55143,Adobe Acrobat < 10.1 / 9.4.5 / 8.3 Multiple Vulnerabilities (APSB11-16),High,3,9.3,CVSS v2,9.2,0.1627,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,51924,Adobe Acrobat < 10.0.1 / 9.4.2 / 8.2.5 Multiple Vulnerabilities (APSB11-03),High,3,9.3,CVSS v2,7.6,0.4954,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,40805,Adobe Acrobat < 9.1.2 / 8.1.6 / 7.1.3 Multiple Vulnerabilities,High,3,9.3,CVSS v2,7.6,0.1386,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,45504,Adobe Acrobat < 9.3.2 / 8.2.2  Multiple Vulnerabilities (APSB10-09),High,3,9.3,CVSS v2,7.6,0.1277,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,40804,Adobe Acrobat < 9.1.1 / 8.1.5 / 7.1.2 getAnnots() JavaScript Method PDF Handling Memory Corruption (APSB09-06),High,3,9.3,CVSS v2,6.9,0.2552,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,248462,RARLAB WinRAR < 7.13 Directory Traversal (CVE-2025-8088),High,3,8.8,CVSS v3,9.6,0.9455,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,210858,KB5046613: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (November 2024),High,3,8.8,CVSS v3,9.6,0.8411,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,190468,KB5034763: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (February 2024),High,3,8.8,CVSS v3,9.5,0.9544,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,238084,KB5060533: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (June 2025),High,3,8.8,CVSS v3,9.5,0.8535,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,214121,KB5049981: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (January 2025),High,3,8.8,CVSS v3,9.5,0.8091,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,200343,KB5039211: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (June 2024),High,3,8.8,CVSS v3,9.5,0.682,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,208292,KB5044273: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (October 2024),High,3,8.8,CVSS v3,9.5,0.6693,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,232615,KB5053606: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (March 2025),High,3,8.8,CVSS v3,9.5,0.5891,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,166555,WinVerifyTrust Signature Validation CVE-2013-3900 Mitigation (EnableCertPaddingCheck),High,3,8.8,CVSS v3,9.5,0.4465,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,181307,KB5030211: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (September 2023),High,3,8.8,CVSS v3,9.5,0.261,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,234050,KB5055518: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (April 2025),High,3,8.8,CVSS v3,9.5,0.1798,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,42119,Adobe Acrobat < 9.2 / 8.1.7 / 7.1.4  Multiple Vulnerabilities (APSB09-15),High,3,8.8,CVSS v3,9.4,0.8658,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,235858,KB5058379: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (May 2025),High,3,8.8,CVSS v3,9.4,0.2127,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,274787,KB5068781: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (November 2025),High,3,8.8,CVSS v3,9.4,0.0009,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,216129,KB5051974: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (February 2025),High,3,8.8,CVSS v3,9.2,0.218,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,261804,KB5065429: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (September 2025),High,3,8.8,CVSS v3,8.0,0.1883,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,186787,KB5033372: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (December 2023),High,3,8.8,CVSS v3,7.9,0.9282,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,327608,7-Zip < 26.01 NTFS Heap Buffer Overflow (GHSL-2026-140),High,3,8.8,CVSS v3,7.9,0.0004,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,187795,KB5034122: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (January 2024),High,3,8.8,CVSS v3,7.6,0.2225,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,179664,Security Updates for Microsoft .NET Framework (August 2023),High,3,8.8,CVSS v3,4.9,0.7671,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,177393,Security Updates for Microsoft .NET Framework (June 2023),High,3,8.8,CVSS v3,4.9,0.1026,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,341336,Microsoft .NET Framework (August 2026),High,3,8.8,CVSS v3,4.9,0.0054,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,214274,Security Updates for Microsoft .NET Framework (January 2025),High,3,8.8,CVSS v3,4.9,0.0035,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,212228,KB5048652: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (December 2024),High,3,8.4,CVSS v3,9.5,0.8299,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,209231,7-Zip < 24.01 Heap-based Buffer Overflow,High,3,8.4,CVSS v3,4.9,0.0039,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,191944,KB5035845: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (March 2024),High,3,8.1,CVSS v3,9.5,0.1638,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,334619,KB5120249: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (August 2026),High,3,8.1,CVSS v3,9.5,0.0331,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,208025,VLC < 3.0.21 DoS,High,3,8.0,CVSS v3,6.9,0.0033,Misc.,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,122448,RARLAB WinRAR < 5.70 Beta 1 Multiple Vulnerabilities,High,3,7.8,CVSS v3,9.7,0.9627,Windows,"The version of RARLAB WinRAR installed on the remote Windows host is prior to 5.70 Beta 1. It is, therefore, affected by the following vulnerabilities :
+
+  - An error exists in the file 'unacev2.dll' related to     the 'filename' field, that allows a specially crafted     ACE archive to overwrite files outside the destination     folder. Such files could be in the system startup     locations, and thus, lead to arbitrary code execution on     next boot. (CVE-2018-20250)
+
+  - An input-validation error exists in the file     'unacev2.dll' related to handling ACE archives and     filenames that allows path traversal pattern checking     to be bypassed. (CVE-2018-20251)
+
+  - An out-of-bounds write error exists related to handling     ACE and RAR file parsing that allows arbitrary code     execution. (CVE-2018-20252)
+
+  - An out-of-bounds write error exists related to handling     LHA and LZH file parsing that allows arbitrary code     execution. (CVE-2018-20253)",Upgrade to WinRAR version 5.70 Beta 1 or later.,"CVE-2018-20250, CVE-2018-20251, CVE-2018-20252, CVE-2018-20253",,,,True,True,2022/08/15,High,1,Windows 10,2,6
+win10-nova,180174,WinRAR < 6.23 RCE,High,3,7.8,CVSS v3,9.5,0.9789,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,193090,KB5036892: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (April 2024),High,3,7.8,CVSS v3,9.5,0.4515,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,242073,RARLAB WinRAR < 7.12 Beta 1 Directory Traversal Remote Code Execution (CVE-2025-6218),High,3,7.8,CVSS v3,9.4,0.9046,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,306450,KB5082200: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (April 2026),High,3,7.8,CVSS v3,9.4,0.7269,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,320195,KB5094127: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (June 2026),High,3,7.8,CVSS v3,9.4,0.5383,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,197014,KB5037768: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (May 2024),High,3,7.8,CVSS v3,9.4,0.1285,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,241563,KB5062554: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (July 2025),High,3,7.8,CVSS v3,8.9,0.3246,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,283473,KB5073724: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (January 2026),High,3,7.8,CVSS v3,8.9,0.1911,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,206449,VLC < 3.0.18 Multiple Vulnerabilities,High,3,7.8,CVSS v3,7.6,0.0006,Misc.,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,180360,7-Zip < 23.00 Multiple Vulnerabilities,High,3,7.8,CVSS v3,4.9,0.5714,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,211725,7-Zip < 24.07 RCE (ZDI-24-1532),High,3,7.8,CVSS v3,4.9,0.2198,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,181375,Security Updates for Microsoft .NET Framework (September 2023),High,3,7.8,CVSS v3,4.9,0.0156,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,324970,RARLAB WinRAR < 7.23 Heap-Based Buffer Overflow (CVE-2026-14191),High,3,7.8,CVSS v3,4.9,0.0029,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,146102,VLC < 3.0.12 Buffer Overflow,High,3,7.8,CVSS v3,4.9,0.0028,Misc.,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,277988,KB5071546: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (December 2025),High,3,7.5,CVSS v3,9.4,0.0821,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,181409,Curl 7.84 <= 8.2.1 Header DoS (CVE-2023-38039),High,3,7.5,CVSS v3,5.8,0.6225,Windows,,,,,,,,,,,2,Windows 10,2,6
+win10-nova,192940,WinRAR < 7.00 Multiple Vulnerabilities,High,3,7.5,CVSS v3,5.0,0.0042,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,208757,Security Updates for Microsoft .NET Framework (October 2024),High,3,7.5,CVSS v3,3.0,0.0338,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,193217,Security Updates for Microsoft .NET Framework (April 2024),High,3,7.3,CVSS v3,4.9,0.0251,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,202304,Security Updates for Microsoft .NET Framework (July 2024),High,3,7.3,CVSS v3,4.9,0.0035,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,314930,Security Updates for Microsoft .NET Framework (May 2026),High,3,7.3,CVSS v3,4.5,0.0009,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,318790,7-Zip >= 9.34 < 26.01 WIM / Ar SYMDEF OOB Read (GHSL-2026-115_GHSL-2026-122),High,3,7.1,CVSS v3,5.5,0.0003,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,318786,7-Zip >= 9.21 < 26.01 UEFI Multiple Vulnerabilities (GHSL-2026-115_GHSL-2026-122),High,3,7.1,CVSS v3,5.5,0.0003,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,298549,KB5075912: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (February 2026),High,3,7.0,CVSS v3,9.5,0.2584,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,242639,7-Zip < 25.00,High,3,7.0,CVSS v3,8.9,0.266,Windows,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,314353,KB5087544: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (May 2026),High,3,7.0,CVSS v3,8.0,0.0023,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,6
+win10-nova,214542,7-Zip < 24.09 (ZDI-25-045),High,3,7.0,CVSS v3,7.9,0.6707,Windows,,,,,,,,,,,1,Windows 10,2,6
+m2-legacy,139915,"ISC BIND 9.x < 9.11.22, 9.12.x < 9.16.6, 9.17.x < 9.17.4 DoS",Medium,2,6.5,CVSS v3,3.0,0.0067,DNS,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,104743,TLS Version 1.0 Protocol Detection,Medium,2,6.5,CVSS v3,,,Service detection,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,57582,SSL Self-Signed Certificate,Medium,2,6.5,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,51192,SSL Certificate Cannot Be Trusted,Medium,2,6.5,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,65821,SSL RC4 Cipher Suites Supported (Bar Mitzvah),Medium,2,5.9,CVSS v3,7.6,0.8442,General,"The remote host supports the use of RC4 in one or more cipher suites.
+The RC4 cipher is flawed in its generation of a pseudo-random stream of bytes so that a wide variety of small biases are introduced into the stream, decreasing its randomness.
+
+If plaintext is repeatedly encrypted (e.g., HTTP cookies), and an attacker is able to obtain many (i.e., tens of millions) ciphertexts, the attacker may be able to derive the plaintext.","Reconfigure the affected application, if possible, to avoid use of RC4 ciphers. Consider using TLS 1.2 with AES-GCM suites subject to browser and web server support.","CVE-2013-2566, CVE-2015-2808",,DTLS/Supported,,False,,,Unproven,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,89058,SSL DROWN Attack Vulnerability (Decrypting RSA with Obsolete and Weakened eNcryption),Medium,2,5.9,CVSS v3,7.0,0.8211,Misc.,"The remote host supports SSLv2 and therefore may be affected by a vulnerability that allows a cross-protocol Bleichenbacher padding oracle attack known as DROWN (Decrypting RSA with Obsolete and Weakened eNcryption). This vulnerability exists due to a flaw in the Secure Sockets Layer Version 2 (SSLv2) implementation, and it allows captured TLS traffic to be decrypted. A man-in-the-middle attacker can exploit this to decrypt the TLS connection by utilizing previously captured traffic and weak cryptography along with a series of specially crafted connections to an SSLv2 server that uses the same private key.",Disable SSLv2 and export grade cryptography cipher suites. Ensure that private keys are not used anywhere with server software that supports SSLv2 connections.,CVE-2016-0800,,,,False,,,High,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,136808,ISC BIND Denial of Service,Medium,2,5.9,CVSS v3,5.0,0.9342,DNS,"A denial of service (DoS) vulnerability exists in ISC BIND versions 9.11.18 / 9.11.18-S1 / 9.12.4-P2 / 9.13 / 9.14.11 / 9.15 / 9.16.2 / 9.17 / 9.17.1 and earlier. An unauthenticated, remote attacker can exploit this issue, via a specially-crafted message, to cause the service to stop responding.
+
+Note that Nessus has not tested for this issue but has instead relied only on the application's self-reported version number.",Upgrade to the patched release most closely related to your current version of BIND.,CVE-2020-8617,,,,True,,,PoC,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,31705,SSL Anonymous Cipher Suites Supported,Medium,2,5.9,CVSS v3,3.0,0.1825,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,11213,HTTP TRACE / TRACK Methods Allowed,Medium,2,5.3,CVSS v3,5.7,0.2506,Web Servers,The remote web server supports the TRACE and/or TRACK methods. TRACE and TRACK are HTTP methods that are used to debug web server connections.,Disable these HTTP methods. Refer to the plugin output for more information.,"CVE-2003-1567, CVE-2004-2320, CVE-2010-0386","16, 200",80,,False,,,PoC,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,26928,SSL Weak Cipher Suites Supported,Medium,2,5.3,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,57608,SMB Signing not required,Medium,2,5.3,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,45411,SSL Certificate with Wrong Hostname,Medium,2,5.3,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,15901,SSL Certificate Expiry,Medium,2,5.3,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,6
+m2-legacy,81606,SSL/TLS EXPORT_RSA <= 512-bit Cipher Suites Supported (FREAK),Medium,2,4.3,CVSS v2,1.2,0.9869,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,90317,SSH Weak Algorithms Supported,Medium,2,4.3,CVSS v2,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,6
+m2-legacy,52611,SMTP Service STARTTLS Plaintext Command Injection,Medium,2,4.0,CVSS v2,5.0,0.1633,SMTP problems,"The remote SMTP service contains a software flaw in its STARTTLS implementation that could allow a remote, unauthenticated attacker to inject commands during the plaintext protocol phase that will be executed during the ciphertext protocol phase. 
+
+Successful exploitation could allow an attacker to steal a victim's email or associated SASL (Simple Authentication and Security Layer) credentials.",Contact the vendor to see if an update is available.,"CVE-2011-0411, CVE-2011-1430, CVE-2011-1431, CVE-2011-1432, CVE-2011-1506, CVE-2011-2165",,25,,True,,,PoC,1,Linux (Ubuntu 8.04),3,6
+vple-web,201408,Canonical Ubuntu Linux SEoL (14.04.x),Critical,4,10.0,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,4
+win10-nova,234002,WinRAR < 7.11 Mark of the Web Bypass (CVE-2025-31334),Medium,2,6.8,CVSS v3,6.9,0.0007,Windows,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,302873,Windows Speculative Execution Configuration Check - Intel BHI (CVE-2022-0001),Medium,2,6.5,CVSS v3,3.3,0.0046,Windows,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,205312,WinSCP < 6.3.3 Key Recovery Attack Vulnerability,Medium,2,5.9,CVSS v3,3.0,0.0577,Windows,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,271264,Security Updates for Microsoft .NET Framework (October 2025),Medium,2,5.7,CVSS v3,3.0,0.0003,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,57608,SMB Signing not required,Medium,2,5.3,CVSS v3,,,Misc.,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,301772,KB5078885: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (March 2026),Medium,2,4.8,CVSS v3,8.9,0.006,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,283730,VLC < 3.0.22 Multiple Vulnerabilities,Medium,2,4.8,CVSS v3,4.1,0.0004,Misc.,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,77813,Adobe Acrobat Help Page XSS,Medium,2,4.3,CVSS v2,2.3,0.0057,Windows,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,318787,7-Zip >= 9.11 < 26.01 UDF OOB Read (GHSL-2026-115_GHSL-2026-122),Medium,2,4.3,CVSS v3,1.2,0.0003,Windows,,,,,,,,,,,1,Windows 10,2,4
+win10-nova,318789,7-Zip >= 9.18 < 26.01 SquashFS BlockToNode OOB Read (GHSL-2026-115_GHSL-2026-122),Medium,2,4.2,CVSS v3,2.1,0.0004,Windows,,,,,,,,,,,1,Windows 10,2,4
+m2-legacy,83738,SSL/TLS EXPORT_DHE <= 512-bit Export Cipher Suites Supported (Logjam),Low,1,3.7,CVSS v3,1.2,0.9986,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+m2-legacy,70658,SSH Server CBC Mode Ciphers Enabled,Low,1,3.7,CVSS v3,1.2,0.154,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+m2-legacy,153953,SSH Weak Key Exchange Algorithms Enabled,Low,1,3.7,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+m2-legacy,78479,SSLv3 Padding Oracle On Downgraded Legacy Encryption Vulnerability (POODLE),Low,1,3.4,CVSS v3,3.9,1.0,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,3
+m2-legacy,10407,X Server Detection,Low,1,2.6,CVSS v2,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+m2-legacy,71049,SSH Weak MAC Algorithms Enabled,Low,1,2.6,CVSS v2,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+m2-legacy,10114,ICMP Timestamp Request Remote Date Disclosure,Low,1,2.1,CVSS v2,3.2,0.3215,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,3
+vple-web,121479,web.config File Information Disclosure,Medium,2,5.3,CVSS v3,,,CGI abuses,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,2
+win10-nova,249179,7-Zip < 25.01,Low,1,3.6,CVSS v3,4.0,0.0001,Windows,,,,,,,,,,,1,Windows 10,2,2
+win10-nova,324932,7-Zip <= 26.01 Mark-of-the-Web Bypass (CVE-2026-58052),Low,1,3.3,CVSS v3,1.2,0.0012,Windows,,,,,,,,,,,1,Windows 10,2,2
+win10-nova,192814,Microsoft Windows 10 22H2 SEoL,Low,1,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,2
+vple-web,10114,ICMP Timestamp Request Remote Date Disclosure,Low,1,2.1,CVSS v2,3.2,0.3215,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,1
+m2-legacy,10150,Windows NetBIOS / SMB Remote Host Information Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,11424,WebDAV Detection,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,52703,vsftpd Detection,Info,0,,CVSS v3,,,FTP,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10342,VNC Software Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,65792,VNC Server Unencrypted Communication Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,19288,VNC Server Security Type Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,20094,VMware Virtual Machine Detection,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10287,Traceroute Information,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,11819,TFTP Daemon Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,25220,TCP/IP Timestamps Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,110723,Target Credential Status by Authentication Protocol - No Credentials Provided,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,51891,SSL Session Resume Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,153588,SSH SHA-1 HMAC Algorithms Enabled,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10267,SSH Server Type and Version Information,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10881,SSH Protocol Versions Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,149334,SSH Password Authentication Accepted,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,70657,SSH Algorithms and Languages Supported,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,42088,SMTP Service STARTTLS Command Support,Info,0,,CVSS v3,,,SMTP problems,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10263,SMTP Server Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,298387,Shor's Harvest Now Decrypt Later,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,11153,Service Detection (HELP Request),Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,17975,Service Detection (GET request),Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,96982,Server Message Block (SMB) Protocol Version 1 Enabled (uncredentialed check),Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,104887,Samba Version,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,25240,Samba Server Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10223,RPC portmapper Service Detection,Info,0,,CVSS v3,,,RPC,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,53335,RPC portmapper (TCP),Info,0,,CVSS v3,,,RPC,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,118224,PostgreSQL STARTTLS Support,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,26024,PostgreSQL Server Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,48243,PHP Version Detection,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,66334,Patch Report,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,117886,OS Security Patch Assessment Not Available,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,11936,OS Identification,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,209654,OS Fingerprints Detected,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,181418,OpenSSH Detection,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10437,NFS Share Export List,Info,0,,CVSS v3,,,RPC,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,19506,Nessus Scan Information,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,106716,Microsoft Windows SMB2 and SMB3 Dialects Supported (remote check),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,100871,Microsoft Windows SMB Versions Supported (remote check),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10785,Microsoft Windows SMB NativeLanManager Remote System Information Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10397,Microsoft Windows SMB LanMan Pipe Server Listing Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,11156,IRC Daemon Version Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,24260,HyperText Transfer Protocol (HTTP) Information,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10107,HTTP Server Type and Version,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10092,FTP Server Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,86420,Ethernet MAC Addresses,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,35716,Ethernet Card Manufacturer Detection,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,72779,DNS Server Version Detection,Info,0,,CVSS v3,,,DNS,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,35371,DNS Server hostname.bind Map Hostname Disclosure,Info,0,,CVSS v3,,,DNS,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,10028,DNS Server BIND version Directive Remote Version Detection,Info,0,,CVSS v3,,,DNS,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,54615,Device Type,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,45590,Common Platform Enumeration (CPE),Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,39521,Backported Security Patch Detection (WWW),Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,39520,Backported Security Patch Detection (SSH),Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,84574,Backported Security Patch Detection (PHP),Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,48204,Apache HTTP Server Version,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,18261,Apache Banner Linux Distribution Disclosure,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,21186,AJP Connector Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Linux (Ubuntu 8.04),3,0
+m2-legacy,156899,SSL/TLS Recommended Cipher Suites,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,57041,SSL Perfect Forward Secrecy Cipher Suites Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,62563,SSL Compression Methods Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,21643,SSL Cipher Suites Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,70544,SSL Cipher Block Chaining Cipher Suites Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,10863,SSL Certificate Information,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,45410,SSL Certificate 'commonName' Mismatch,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,56984,SSL / TLS Versions Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,22227,RMI Registry Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,50845,OpenSSL Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,11011,Microsoft Windows SMB Service Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,11002,DNS Server Detection,Info,0,,CVSS v3,,,DNS,,,,,,,,,,,2,Linux (Ubuntu 8.04),3,0
+m2-legacy,11154,Unknown Service Detection: Banner Retrieval,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,3,Linux (Ubuntu 8.04),3,0
+m2-legacy,277650,Remote Services Not Using Post-Quantum Ciphers,Info,0,,CVSS v3,,,General,,,,,,,,,,,3,Linux (Ubuntu 8.04),3,0
+m2-legacy,22964,Service Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,7,Linux (Ubuntu 8.04),3,0
+m2-legacy,11111,RPC Services Enumeration,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,10,Linux (Ubuntu 8.04),3,0
+m2-legacy,11219,Nessus SYN scanner,Info,0,,CVSS v3,,,Port scanners,,,,,,,,,,,25,Linux (Ubuntu 8.04),3,0
+vple-web,10386,Web Server No 404 Error Code Check,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,20094,VMware Virtual Machine Detection,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,10287,Traceroute Information,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,25220,TCP/IP Timestamps Supported,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,11936,OS Identification,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,209654,OS Fingerprints Detected,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,19506,Nessus Scan Information,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,43111,HTTP Methods Allowed (per directory),Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,86420,Ethernet MAC Addresses,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,35716,Ethernet Card Manufacturer Detection,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,54615,Device Type,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,45590,Common Platform Enumeration (CPE),Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,39446,Apache Tomcat Detection,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,18261,Apache Banner Linux Distribution Disclosure,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,1,Linux (Ubuntu 14.04),1,0
+vple-web,48243,PHP Version Detection,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,2,Linux (Ubuntu 14.04),1,0
+vple-web,84574,Backported Security Patch Detection (PHP),Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,2,Linux (Ubuntu 14.04),1,0
+vple-web,10302,Web Server robots.txt Information Disclosure,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,4,Linux (Ubuntu 14.04),1,0
+vple-web,39521,Backported Security Patch Detection (WWW),Info,0,,CVSS v3,,,General,,,,,,,,,,,4,Linux (Ubuntu 14.04),1,0
+vple-web,48204,Apache HTTP Server Version,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,4,Linux (Ubuntu 14.04),1,0
+vple-web,10107,HTTP Server Type and Version,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,5,Linux (Ubuntu 14.04),1,0
+vple-web,22964,Service Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,6,Linux (Ubuntu 14.04),1,0
+vple-web,11219,Nessus SYN scanner,Info,0,,CVSS v3,,,Port scanners,,,,,,,,,,,6,Linux (Ubuntu 14.04),1,0
+vple-web,24260,HyperText Transfer Protocol (HTTP) Information,Info,0,,CVSS v3,,,Web Servers,,,,,,,,,,,6,Linux (Ubuntu 14.04),1,0
+win10-nova,44871,WMI Windows Feature Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,52001,WMI QuickFixEngineering (QFE) Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,51187,WMI Encryptable Volume Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,24269,WMI Available,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,72387,WinSCP Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92436,WinRAR History,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,204960,Windows System Driver Enumeration (Windows),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,160576,Windows Services Registry ACL,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,63620,Windows Product Key Retrieval,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,155963,Windows Printer Driver Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,77668,Windows Prefetch Folder,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10150,Windows NetBIOS / SMB Remote Host Information Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,159929,Windows LSA Protection Status,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,148541,Windows Language Settings Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92423,Windows Explorer Recently Executed Programs,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,171956,Windows Enumerate Accounts,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,58181,Windows DNS Server Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,72482,Windows Display Driver Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,164690,Windows Disabled Command Prompt Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,131023,Windows Defender Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,159817,Windows Credential Guard Status,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,48337,Windows ComputerSystemProduct Enumeration (WMI),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,162174,Windows Always Installed Elevated Status,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,20094,VMware Virtual Machine Detection,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,105793,VMware Tools Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,31852,VLC Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92435,UserAssist Execution History,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92431,User Shell Folders Settings,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92434,User Download Folder Files,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10287,Traceroute Information,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,56468,Time of Last System Startup,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,161691,The Microsoft Windows Support Diagnostic Tool (MSDT) RCE Workaround Detection (CVE-2022-30190),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,141118,Target Credential Status by Authentication Protocol - Valid Credentials Provided,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,110095,Target Credential Issues by Authentication Protocol - No Issues Found,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10860,SMB Use Host SID to Enumerate Local Users,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,62042,SMB QuickFixEngineering (QFE) Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,160486,Server Message Block (SMB) Protocol Version Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92429,Recycle Bin Files,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92428,Recent File History,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,122422,RARLAB WinRAR Installed (Windows),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,66334,Patch Report,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,117887,OS Security Patch Assessment Available,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,11936,OS Identification,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,209654,OS Fingerprints Detected,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10919,Open Port Re-check,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,24272,Network Interfaces Enumeration (WMI),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,64582,Netstat Connection Information,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,19506,Nessus Scan Information,Info,0,,CVSS v3,,,Settings,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92424,MUICache Program Execution History,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92369,Microsoft Windows Time Zone Information,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,38153,Microsoft Windows Summary of Missing Patches,Info,0,,CVSS v3,,,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,58452,Microsoft Windows Startup Software Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,200493,Microsoft Windows Start Menu Software Version Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,106716,Microsoft Windows SMB2 and SMB3 Dialects Supported (remote check),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,100871,Microsoft Windows SMB Versions Supported (remote check),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10395,Microsoft Windows SMB Shares Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10396,Microsoft Windows SMB Shares Access,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92373,Microsoft Windows SMB Sessions,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10456,Microsoft Windows SMB Service Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,44401,Microsoft Windows SMB Service Config Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10400,Microsoft Windows SMB Registry Remotely Accessible,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,11457,Microsoft Windows SMB Registry : Winlogon Cached Password Weakness,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,48942,Microsoft Windows SMB Registry : OS Version and Processor Architecture,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10785,Microsoft Windows SMB NativeLanManager Remote System Information Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10859,Microsoft Windows SMB LsaQueryInformationPolicy Function SID Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10394,Microsoft Windows SMB Log In Possible,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,38689,Microsoft Windows SMB Last Logged On User Disclosure,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,17651,Microsoft Windows SMB : Obtains the Password Policy,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,342130,Microsoft Windows Security App Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92368,Microsoft Windows Scripting Host Settings,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,70331,Microsoft Windows Process Module Information,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,70329,Microsoft Windows Process Information,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,151440,Microsoft Windows Print Spooler Service Enabled,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92367,Microsoft Windows PowerShell Execution Policy,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,103871,Microsoft Windows Network Adapters,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,63080,Microsoft Windows Mounted Devices,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,161502,Microsoft Windows Logged On Users,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92366,Microsoft Windows Last Boot Time,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,178102,Microsoft Windows Installed Software Version Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,20811,Microsoft Windows Installed Software Enumeration (credentialed check),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,187318,Microsoft Windows Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92365,Microsoft Windows Hosts File,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92364,Microsoft Windows Environment Variables,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92370,Microsoft Windows ARP Table,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10915,Microsoft Windows - Local Users Information : User Has Never Logged In,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10914,Microsoft Windows - Local Users Information : Never Changed Passwords,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10913,Microsoft Windows - Local Users Information : Disabled Accounts,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,48763,Microsoft Windows 'CWDIllegalInDllSearch' Registry Setting,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,10902,Microsoft Windows 'Administrators' Group User List,Info,0,,CVSS v3,,,Windows : User management,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,93962,Microsoft Security Rollup Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,125835,Microsoft Remote Desktop Connection Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,57033,Microsoft Patch Bulletin Feasibility Check,Info,0,,CVSS v3,,,Windows : Microsoft Bulletins,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,138603,Microsoft OneDrive Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,72367,Microsoft Internet Explorer Version Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,162560,Microsoft Internet Explorer Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,136969,Microsoft Edge Chromium Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,99364,Microsoft .NET Security Rollup Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,51351,Microsoft .NET Framework Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,160301,Link-Local Multicast Name Resolution (LLMNR) Service Detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,171410,IP Assignment Method Detection,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92421,Internet Explorer Typed URLs,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,179947,Intel CPUID detection,Info,0,,CVSS v3,,,Service detection,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,86420,Ethernet MAC Addresses,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,35716,Ethernet Card Manufacturer Detection,Info,0,,CVSS v3,,,Misc.,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,72684,Enumerate Users via WMI,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,168980,Enumerate the PATH Variables,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,71246,Enumerate Local Group Memberships,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,139785,DISM Package List (Windows),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,54615,Device Type,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,55472,Device Hostname,Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,171860,Curl Installed (Windows),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,24270,Computer Manufacturer Information (WMI),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,45590,Common Platform Enumeration (CPE),Info,0,,CVSS v3,,,General,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,34096,BIOS Info (WMI),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,34097,BIOS Info (SMB),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,92415,Application Compatibility Cache,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,16193,Antivirus Software Check,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,40797,Adobe Acrobat Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,91231,7-Zip Installed,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,1,Windows 10,2,0
+win10-nova,11011,Microsoft Windows SMB Service Detection,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,2,Windows 10,2,0
+win10-nova,10736,DCE Services Enumeration,Info,0,,CVSS v3,,,Windows,,,,,,,,,,,8,Windows 10,2,0
+win10-nova,34252,Microsoft Windows Remote Listeners Enumeration (WMI),Info,0,,CVSS v3,,,Windows,,,,,,,,,,,19,Windows 10,2,0
+win10-nova,34220,Netstat Portscanner (WMI),Info,0,,CVSS v3,,,Port scanners,,,,,,,,,,,20,Windows 10,2,0
