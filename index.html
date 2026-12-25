@@ -1,0 +1,7 @@
+---
+# GitHub Pages publishes the repository root. This page serves the dashboard from
+# docs/index.html at the site address, so there is no second copy to maintain.
+layout: null
+---
+{%- capture dashboard -%}{%- include_relative docs/index.html -%}{%- endcapture -%}
+{{- dashboard | replace: 'href="apple-touch-icon.png"', 'href="docs/apple-touch-icon.png"' -}}

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 
 from src.overwatch.report import generate_report
@@ -110,3 +112,12 @@ def test_report_contains_severity_counts(tmp_path):
     assert 'Medium' in html
     assert 'Low' in html
     assert 'Info' in html
+
+
+def test_published_dashboard_has_no_liquid_markers():
+    # The root index.html includes this file through Jekyll, which would
+    # interpret these markers and change the published page.
+    dashboard = Path("docs/index.html").read_text(encoding="utf-8")
+
+    assert "{{" not in dashboard
+    assert "{%" not in dashboard
