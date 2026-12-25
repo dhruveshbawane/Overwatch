@@ -136,5 +136,6 @@ def test_author_menu_links_to_profiles():
     assert menu.count('target="_blank" rel="noopener noreferrer"') == 3
     assert "social-dock" not in page
 
-    # The credit belongs to the footer only.
+    # The credit is the heading of the menu and appears nowhere else.
+    assert ">Built by Dhruvesh Bawane</p>" in menu
     assert page.count("Built by Dhruvesh Bawane") == 1

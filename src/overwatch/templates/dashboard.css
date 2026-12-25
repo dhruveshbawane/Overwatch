@@ -1931,6 +1931,13 @@
             line-height: 1.5;
         }
 
+        .contact-title {
+            margin: 0;
+            padding: 6px 9px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
         .contact-menu a {
             display: flex;
             align-items: center;
@@ -1990,25 +1997,10 @@
         }
 
 
-        /* ==========================================================
-           FOOTER
-        ========================================================== */
+        /* The page ends just below the profile button. */
+        body { padding-bottom: 62px; }
 
-        .footer {
-
-            padding:
-                8px 0 14px;
-
-            text-align:
-                center;
-
-            color:
-                var(--text-muted);
-
-            font-size:
-                13px;
-
-        }
+        main > .section:last-child { margin-bottom: 0; }
 
 
         /* ==========================================================
@@ -2474,9 +2466,9 @@
         }
 
 
-        /* The page ends below the profile button, so nothing stays covered. */
+        /* The page ends just below the larger profile button. */
         @media (max-width: 820px) {
-            .footer { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
         }
 
 
