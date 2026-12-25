@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -121,3 +122,19 @@ def test_published_dashboard_has_no_liquid_markers():
 
     assert "{{" not in dashboard
     assert "{%" not in dashboard
+
+
+def test_author_menu_links_to_profiles():
+    page = Path("docs/index.html").read_text(encoding="utf-8")
+    menu = page[page.index('id="contactMenu"'):].split("</div>")[0]
+
+    assert re.findall(r'href="([^"]+)"', menu) == [
+        "https://dhruveshbawane.vercel.app/",
+        "https://github.com/dhruveshbawane",
+        "https://www.linkedin.com/in/dhruvesh-bawane/",
+    ]
+    assert menu.count('target="_blank" rel="noopener noreferrer"') == 3
+    assert "social-dock" not in page
+
+    # The credit belongs to the footer only.
+    assert page.count("Built by Dhruvesh Bawane") == 1

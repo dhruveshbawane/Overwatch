@@ -2066,6 +2066,218 @@
 
 
     /* ==========================================================
+       AUTHOR PROFILE
+
+       The browser opens and closes the menu, also with Escape or a
+       click outside. On wide screens it opens under the mouse pointer
+       or with keyboard focus too, and a click then keeps it open.
+    ========================================================== */
+
+    const contactButton =
+        document.getElementById("contactButton");
+
+    const contactMenu =
+        document.getElementById("contactMenu");
+
+    const pagination =
+        document.querySelector(".pagination");
+
+    const wideScreen =
+        window.matchMedia("(min-width: 821px)");
+
+    const contactParts =
+        [contactButton, contactMenu];
+
+    let contactTimer;
+    let contactPinned = false;
+    let contactClosedAt = 0;
+
+
+    function contactIsOpen() {
+
+        return contactMenu.matches(":popover-open");
+
+    }
+
+
+    function closeContact() {
+
+        if (contactIsOpen()) {
+            contactMenu.hidePopover();
+        }
+
+    }
+
+
+    contactButton.addEventListener(
+        "pointerenter",
+        function (event) {
+
+            clearTimeout(contactTimer);
+
+            if (wideScreen.matches && event.pointerType === "mouse") {
+                contactTimer = setTimeout(
+                    function () {
+                        if (!contactIsOpen()) {
+                            contactMenu.showPopover();
+                        }
+                    },
+                    90
+                );
+            }
+
+        }
+    );
+
+
+    contactMenu.addEventListener(
+        "pointerenter",
+        () => clearTimeout(contactTimer)
+    );
+
+
+    contactButton.addEventListener(
+        "focus",
+        function () {
+
+            // Closing returns the focus here, which must not open it again.
+            if (
+                wideScreen.matches &&
+                contactButton.matches(":focus-visible") &&
+                Date.now() - contactClosedAt > 300 &&
+                !contactIsOpen()
+            ) {
+                contactMenu.showPopover();
+            }
+
+        }
+    );
+
+
+    contactButton.addEventListener(
+        "click",
+        function (event) {
+
+            clearTimeout(contactTimer);
+
+            if (wideScreen.matches && contactIsOpen() && !contactPinned) {
+                event.preventDefault();
+            }
+
+            contactPinned = !contactPinned;
+
+        }
+    );
+
+
+    contactParts.forEach(
+        function (part) {
+
+            part.addEventListener(
+                "pointerleave",
+                function (event) {
+
+                    if (!wideScreen.matches || event.pointerType !== "mouse") {
+                        return;
+                    }
+
+                    clearTimeout(contactTimer);
+
+                    contactTimer = setTimeout(
+                        function () {
+                            if (!contactPinned) {
+                                closeContact();
+                            }
+                        },
+                        240
+                    );
+
+                }
+            );
+
+
+            part.addEventListener(
+                "focusout",
+                function (event) {
+
+                    const next = event.relatedTarget;
+
+                    if (
+                        wideScreen.matches &&
+                        next &&
+                        !contactParts.some(item => item.contains(next))
+                    ) {
+                        closeContact();
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    contactMenu.addEventListener(
+        "beforetoggle",
+        function (event) {
+
+            const open = event.newState === "open";
+
+            contactButton.setAttribute("aria-expanded", String(open));
+
+            if (!open) {
+                contactPinned = false;
+                contactClosedAt = Date.now();
+            }
+
+        }
+    );
+
+
+    contactMenu.addEventListener(
+        "click",
+        function (event) {
+
+            if (event.target.closest("a")) {
+                closeContact();
+            }
+
+        }
+    );
+
+
+    function keepPaginationClear() {
+
+        const button = contactButton.getBoundingClientRect();
+        const pages = pagination.getBoundingClientRect();
+
+        contactButton.classList.toggle(
+            "over-pagination",
+            pages.right > button.left &&
+            pages.bottom > button.top &&
+            pages.top < button.bottom
+        );
+
+    }
+
+
+    ["scroll", "resize"].forEach(
+        function (type) {
+
+            window.addEventListener(
+                type,
+                function () {
+                    closeContact();
+                    keepPaginationClear();
+                },
+                { passive: true }
+            );
+
+        }
+    );
+
+
+    /* ==========================================================
        INITIAL RENDER
     ========================================================== */
 
@@ -2074,3 +2286,5 @@
     updateSortIndicators();
 
     renderTable();
+
+    keepPaginationClear();

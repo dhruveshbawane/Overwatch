@@ -179,7 +179,7 @@ Raw scans are saved to `Scans/` and private reports to `Outputs/`. Git ignores b
 pytest -q
 ```
 
-The suite has 31 tests covering the Nessus client, parser, risk scoring, guidance data and report generation. GitHub Actions runs them on every push, then checks that the published dashboard matches the public dataset and that no publishable file contains private values. To run that last check yourself:
+The suite has 32 tests covering the Nessus client, parser, risk scoring, guidance data and report generation. GitHub Actions runs them on every push, then checks that the published dashboard matches the public dataset and that no publishable file contains private values. To run that last check yourself:
 
 ```powershell
 python -m src.overwatch.audit
@@ -209,6 +209,8 @@ python -m src.overwatch.audit
 Python, Requests, pandas, python-dotenv, Jinja2, Pytest, HTML, CSS, JavaScript, Tenable Nessus Essentials, VMware Workstation, GitHub Actions and GitHub Pages.
 
 The dashboard embeds [IBM Plex Sans](https://github.com/IBM/plex), used under the [SIL Open Font License 1.1](src/overwatch/templates/fonts/OFL.txt).
+
+The icons in the author menu come from [Lucide](https://lucide.dev) and [Tabler Icons](https://tabler.io/icons). Their licences are in [LICENSES.txt](src/overwatch/templates/icon/LICENSES.txt).
 
 ## About the name
 
