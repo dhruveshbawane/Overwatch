@@ -1,0 +1,1835 @@
+{
+ "about": "Descriptions and remediation written for Overwatch from the official plugin record named in 'basis'. action: fix = correct the weakness, review = check or harden, none = no fix needed.",
+ "plugins": {
+  "10028": {
+   "action": "review",
+   "description": "The DNS server returns its version in reply to a \"version.bind\" query, which makes it easier to look up known flaws.",
+   "remediation": "Set a neutral value for the \"version\" option in the options section of named.conf, and keep BIND updated.",
+   "basis": "Tenable plugin record 10028"
+  },
+  "10092": {
+   "action": "review",
+   "description": "The host runs an FTP server that shows a banner to anyone who connects. Plain FTP sends credentials without encryption.",
+   "remediation": "Disable FTP if it is not needed, or replace it with SFTP or FTP over TLS.",
+   "basis": "Tenable plugin record 10092"
+  },
+  "10107": {
+   "action": "review",
+   "description": "The web server announces its product and version in its responses. This lets an attacker look for matching flaws quickly.",
+   "remediation": "Reduce the detail in the Server header, and keep the web server updated.",
+   "basis": "Tenable plugin record 10107"
+  },
+  "10114": {
+   "action": "fix",
+   "description": "The host replies to ICMP timestamp requests and so reveals its system time. This is a small information leak that can help against protocols that depend on the time.",
+   "remediation": "Block incoming ICMP timestamp requests (type 13) and outgoing replies (type 14) in the firewall. Other ICMP types can stay enabled.",
+   "basis": "Tenable plugin record 10114"
+  },
+  "10150": {
+   "action": "review",
+   "description": "The host answers NetBIOS or SMB name requests and reveals its computer name and workgroup. This helps an attacker map the network.",
+   "remediation": "No urgent fix is needed. Block UDP port 137 and TCP port 445 at network boundaries, and turn off NetBIOS over TCP/IP if nothing depends on it.",
+   "basis": "Tenable plugin record 10150"
+  },
+  "10223": {
+   "action": "review",
+   "description": "The RPC portmapper is reachable. It tells clients which RPC services, such as NFS, are running and on which ports, which also helps an attacker explore the host.",
+   "remediation": "Block port 111 from untrusted networks, and stop the service if no RPC application needs it.",
+   "basis": "Tenable plugin record 10223"
+  },
+  "10263": {
+   "action": "review",
+   "description": "The host runs a mail (SMTP) server. Exposed mail servers attract spam and abuse, especially if they relay messages for anyone.",
+   "remediation": "Disable the service if this host does not need to handle mail. Otherwise restrict access and confirm that it is not an open relay.",
+   "basis": "Tenable plugin record 10263"
+  },
+  "10267": {
+   "action": "none",
+   "description": "The SSH server announces its software type and version when a client connects. Attackers and defenders can both use this to look up known flaws.",
+   "remediation": "No fix is needed for the announcement itself. Keep the SSH server up to date.",
+   "basis": "Tenable plugin record 10267"
+  },
+  "10287": {
+   "action": "none",
+   "description": "The scanner recorded the network path between itself and this host. The route helps to understand where the host sits in the network.",
+   "remediation": "No fix is needed. Unexpected hops can point to a routing or segmentation error.",
+   "basis": "Tenable plugin record 10287"
+  },
+  "10302": {
+   "action": "review",
+   "description": "The web server has a robots.txt file that names areas search engines should skip. Anyone can read it, so it can point attackers to interesting folders.",
+   "remediation": "Remove sensitive paths from the file and protect those areas with access controls.",
+   "basis": "Tenable plugin record 10302"
+  },
+  "10342": {
+   "action": "review",
+   "description": "The host runs a VNC server that gives remote control of its desktop. Such services are frequent targets for password guessing.",
+   "remediation": "Confirm that VNC is authorised. Limit it to trusted addresses, use a strong password and tunnel it through SSH or a VPN.",
+   "basis": "Tenable plugin record 10342"
+  },
+  "10386": {
+   "action": "none",
+   "description": "The web server does not return a normal \"404 Not Found\" for missing pages. This can make some web checks less reliable.",
+   "remediation": "This is mainly a scan accuracy note. Configure the server to return 404 for missing pages if possible.",
+   "basis": "Tenable plugin record 10386"
+  },
+  "10394": {
+   "action": "none",
+   "description": "The scanner could log in to the host over SMB. The login may have used the supplied credentials, a guest account or random credentials.",
+   "remediation": "Confirm in the scan output that the supplied account was used. If a guest or random login worked, disable guest access.",
+   "basis": "Tenable plugin record 10394"
+  },
+  "10395": {
+   "action": "none",
+   "description": "The scanner listed the names of the network shares on this host.",
+   "remediation": "No fix is needed for this record. Remove shares that are no longer used.",
+   "basis": "Tenable plugin record 10395"
+  },
+  "10396": {
+   "action": "review",
+   "description": "The scan account could open at least one network share. Depending on its permissions, others may be able to read or change the files too.",
+   "remediation": "Review share and file permissions, and give access only to the people who need it.",
+   "basis": "Tenable plugin record 10396"
+  },
+  "10397": {
+   "action": "none",
+   "description": "The host shared a list of nearby Windows systems that it knows from the network. This can help someone map the environment.",
+   "remediation": "No fix is needed. Limit SMB access, and disable the old Computer Browser feature if it is still active.",
+   "basis": "Tenable plugin record 10397"
+  },
+  "10400": {
+   "action": "none",
+   "description": "The scan account could read the Windows registry over the network. Many credentialed checks depend on this.",
+   "remediation": "No fix is needed. Limit remote registry access to administrators and the scanner.",
+   "basis": "Tenable plugin record 10400"
+  },
+  "10407": {
+   "action": "fix",
+   "description": "An X11 display server accepts network connections. X11 traffic is not encrypted, so someone on the network could watch the session, including what is typed.",
+   "remediation": "Disable network access to X11 with the \"-nolisten tcp\" option and block its port. Use X11 forwarding through SSH if remote graphics are needed.",
+   "basis": "Tenable plugin record 10407"
+  },
+  "10437": {
+   "action": "review",
+   "description": "The NFS server lists its shared directories to clients that ask. The list shows an attacker where data may be stored.",
+   "remediation": "Check that every listed share is intended, and limit each one to specific hosts.",
+   "basis": "Tenable plugin record 10437"
+  },
+  "10456": {
+   "action": "none",
+   "description": "The scanner listed active and inactive Windows services through SMB. The list shows what the host is used for.",
+   "remediation": "No fix is needed for this record. Limit remote administration to trusted accounts and networks.",
+   "basis": "Tenable plugin record 10456"
+  },
+  "10736": {
+   "action": "none",
+   "description": "The scanner listed the DCE/RPC services on this host. Windows uses them for many internal and remote functions.",
+   "remediation": "No fix is needed for this record. Block TCP port 135 and related ports from untrusted networks.",
+   "basis": "Tenable plugin record 10736"
+  },
+  "10785": {
+   "action": "none",
+   "description": "The host reveals its operating system or Samba version while an SMB connection is set up. This helps an attacker choose suitable methods.",
+   "remediation": "No fix is needed. Limit SMB access to trusted networks to reduce the exposure.",
+   "basis": "Tenable plugin record 10785"
+  },
+  "10859": {
+   "action": "review",
+   "description": "The scanner obtained the host's security identifier (SID). It can be used to look up local account names.",
+   "remediation": "Limit anonymous lookups with the RestrictAnonymous policy, after testing older applications.",
+   "basis": "Tenable plugin record 10859"
+  },
+  "10860": {
+   "action": "review",
+   "description": "The scanner used the host's security identifier to list its local users. Account names are useful for password guessing.",
+   "remediation": "Limit anonymous access to account information, and disable accounts that are not needed.",
+   "basis": "Tenable plugin record 10860"
+  },
+  "10863": {
+   "action": "none",
+   "description": "The scanner recorded the certificate details of a TLS service, such as its names, issuer and validity dates.",
+   "remediation": "No fix is needed for this record. Use it to track the expiry date and confirm the names.",
+   "basis": "Tenable plugin record 10863"
+  },
+  "10881": {
+   "action": "review",
+   "description": "The scanner recorded which SSH protocol versions the server accepts. Version 1 is broken and should not be available.",
+   "remediation": "Confirm that only SSH protocol version 2 is listed. Disable version 1 if it appears.",
+   "basis": "Tenable plugin record 10881"
+  },
+  "10902": {
+   "action": "review",
+   "description": "The scanner listed the members of the local Administrators group. Each member has full control of this host.",
+   "remediation": "Confirm that every member needs administrator rights, and remove the others.",
+   "basis": "Tenable plugin record 10902"
+  },
+  "10913": {
+   "action": "none",
+   "description": "The scanner found local accounts that are disabled. They cannot be used unless someone enables them again.",
+   "remediation": "No fix is needed. Delete disabled accounts that are no longer required, except for built-in ones.",
+   "basis": "Tenable plugin record 10913"
+  },
+  "10914": {
+   "action": "review",
+   "description": "The scanner found local accounts whose password has never been changed. Old or default passwords are more likely to be known or guessed.",
+   "remediation": "Change these passwords, and use managed passwords such as Windows LAPS for local administrators.",
+   "basis": "Tenable plugin record 10914"
+  },
+  "10915": {
+   "action": "review",
+   "description": "The scanner found local accounts that have never been used to sign in. Unused accounts are easy to overlook and may keep a default password.",
+   "remediation": "Disable or delete accounts that are not needed.",
+   "basis": "Tenable plugin record 10915"
+  },
+  "10919": {
+   "action": "none",
+   "description": "At least one port that was open earlier in the scan later stopped responding. The scan, a firewall or an administrator may have caused this.",
+   "remediation": "This is a scan reliability note. Check that the affected service still works, and repeat the scan with gentler settings if needed.",
+   "basis": "Tenable plugin record 10919"
+  },
+  "11002": {
+   "action": "review",
+   "description": "The host runs a DNS server, which translates names into network addresses. An open DNS server can be misused to attack others.",
+   "remediation": "Disable DNS if this host should not provide it. Otherwise answer recursive queries only for trusted clients.",
+   "basis": "Tenable plugin record 11002"
+  },
+  "11011": {
+   "action": "review",
+   "description": "The host offers SMB, the protocol used for Windows file and printer sharing.",
+   "remediation": "Confirm that sharing is needed, and block SMB from untrusted networks.",
+   "basis": "Tenable plugin record 11011"
+  },
+  "11111": {
+   "action": "none",
+   "description": "The scanner listed the RPC services registered on this host, together with their ports.",
+   "remediation": "No fix is needed for this record. Stop RPC services that are not used and block them from untrusted networks.",
+   "basis": "Tenable plugin record 11111"
+  },
+  "11153": {
+   "action": "none",
+   "description": "The scanner identified a network service from its banner or from its reply to a HELP command.",
+   "remediation": "No fix is needed for this record. Confirm that the service is expected and needed.",
+   "basis": "Tenable plugin record 11153"
+  },
+  "11154": {
+   "action": "none",
+   "description": "A network service replied with a banner that the scanner could not match to a known product.",
+   "remediation": "No fix is needed for this record. Find out which program uses the port, and close it if it is not required.",
+   "basis": "Tenable plugin record 11154"
+  },
+  "11156": {
+   "action": "review",
+   "description": "The host runs an Internet Relay Chat server and reveals its version. IRC servers are uncommon in business networks and have been used to control malware.",
+   "remediation": "Confirm that the service is authorised. Remove it if it is not, and check the installed version against known flaws.",
+   "basis": "Tenable plugin record 11156"
+  },
+  "11219": {
+   "action": "none",
+   "description": "The scanner found this port open during a TCP SYN scan. Every open port is a possible entry point.",
+   "remediation": "No fix is needed for this record. Close or filter ports that do not need to be reachable.",
+   "basis": "Tenable plugin record 11219"
+  },
+  "11424": {
+   "action": "review",
+   "description": "The web server supports WebDAV, an HTTP extension that lets users upload and manage files remotely. If it is poorly protected, it gives attackers a way to place files on the server.",
+   "remediation": "Disable WebDAV if it is not used. Otherwise require authentication and limit write access.",
+   "basis": "Tenable plugin record 11424"
+  },
+  "11457": {
+   "action": "review",
+   "description": "Windows stores a protected copy of recent logins so users can sign in without a connection to the domain. An attacker with full control of the host could try to crack them.",
+   "remediation": "Set CachedLogonsCount to the lowest value that works. Zero suits systems that are always connected to the domain.",
+   "basis": "Tenable plugin record 11457"
+  },
+  "11819": {
+   "action": "review",
+   "description": "The host runs a TFTP server. TFTP has no authentication or encryption, so anyone who can reach it may read, and sometimes write, the files it offers.",
+   "remediation": "Disable TFTP if it is not used. If devices rely on it, limit access to them and keep sensitive files out of its folder.",
+   "basis": "Tenable plugin record 11819"
+  },
+  "11936": {
+   "action": "none",
+   "description": "The scanner estimated the operating system from the host's network behaviour. This supports the asset inventory and later checks.",
+   "remediation": "No fix is needed. Correct the asset inventory if the result does not match the real system.",
+   "basis": "Tenable plugin record 11936"
+  },
+  "15901": {
+   "action": "fix",
+   "description": "At least one certificate used by this host has passed its expiry date. Clients can no longer rely on it to confirm the server's identity, and connections may fail or show warnings.",
+   "remediation": "Renew or replace the expired certificate, and set up monitoring or automatic renewal so it does not lapse again.",
+   "basis": "Tenable plugin record 15901"
+  },
+  "16193": {
+   "action": "none",
+   "description": "An antivirus product is installed, and its engine and definitions were up to date during the scan.",
+   "remediation": "No fix is needed. Keep automatic updates enabled.",
+   "basis": "Tenable plugin record 16193"
+  },
+  "17651": {
+   "action": "review",
+   "description": "The scanner read the password policy of this host. Weak settings make password guessing easier.",
+   "remediation": "Compare length, history and lockout settings with your organisation's policy, and correct any gaps.",
+   "basis": "Tenable plugin record 17651"
+  },
+  "17975": {
+   "action": "none",
+   "description": "The scanner identified a network service from the way it replied to a web request.",
+   "remediation": "No fix is needed for this record. Confirm that the service is expected and needed.",
+   "basis": "Tenable plugin record 17975"
+  },
+  "18261": {
+   "action": "review",
+   "description": "The Apache banner reveals which Linux distribution the host uses. This gives an attacker a more precise picture of the system.",
+   "remediation": "Set \"ServerTokens Prod\" in the Apache configuration and restart the service.",
+   "basis": "Tenable plugin record 18261"
+  },
+  "19288": {
+   "action": "none",
+   "description": "The scanner recorded which security types the VNC server offers. These determine how users log in and whether the session is encrypted.",
+   "remediation": "No fix is needed for this record. Use it to confirm that only strong security types are offered.",
+   "basis": "Tenable plugin record 19288"
+  },
+  "19506": {
+   "action": "none",
+   "description": "This record describes the scan itself, such as the scanner version, settings, duration and whether credentials were used.",
+   "remediation": "No fix is needed. Use it to judge how complete and how recent the results are.",
+   "basis": "Tenable plugin record 19506"
+  },
+  "20007": {
+   "action": "fix",
+   "description": "A service still accepts SSL 2.0 or SSL 3.0 connections. Both protocols have design flaws, including weak padding and renegotiation, that let an attacker positioned on the network intercept or decrypt traffic.",
+   "remediation": "Turn off SSL 2.0 and SSL 3.0 in the service configuration and allow TLS 1.2 or later with strong cipher suites. Upgrade software that cannot support TLS 1.2.",
+   "basis": "Tenable plugin record 20007"
+  },
+  "20094": {
+   "action": "none",
+   "description": "The network card address shows that this host is a VMware virtual machine. This is useful for keeping the asset inventory accurate.",
+   "remediation": "No fix is needed. Confirm that the virtual machine is expected and follows your organisation's configuration standards.",
+   "basis": "Tenable plugin record 20094"
+  },
+  "20811": {
+   "action": "none",
+   "description": "The scanner listed the software registered on this host. Some entries may remain after a program was removed.",
+   "remediation": "No fix is needed for this record. Remove software that is not needed or not approved.",
+   "basis": "Tenable plugin record 20811"
+  },
+  "21186": {
+   "action": "review",
+   "description": "The host accepts AJP connections, a protocol that links a web server to a Java application server such as Tomcat. It trusts its callers and should not be open to the network.",
+   "remediation": "Disable the AJP connector if it is not used. Otherwise bind it to the local address and require a secret.",
+   "basis": "Tenable plugin record 21186"
+  },
+  "21643": {
+   "action": "none",
+   "description": "The scanner listed every cipher suite the TLS service accepts. The list shows how well connections can be protected.",
+   "remediation": "No fix is needed for this record. Compare the list with your encryption policy.",
+   "basis": "Tenable plugin record 21643"
+  },
+  "22227": {
+   "action": "review",
+   "description": "The host exposes a Java RMI registry, which helps Java programs find each other's remote objects. Exposed registries have been used to attack Java applications.",
+   "remediation": "Limit the port to trusted systems, or stop the registry if no application needs it.",
+   "basis": "Tenable plugin record 22227"
+  },
+  "22964": {
+   "action": "none",
+   "description": "The scanner identified the application behind an open port from its banner or reply.",
+   "remediation": "No fix is needed for this record. Confirm that each listed service is expected.",
+   "basis": "Tenable plugin record 22964"
+  },
+  "24260": {
+   "action": "none",
+   "description": "The scanner recorded basic properties of the web service, such as the HTTP version and response headers.",
+   "remediation": "No fix is needed.",
+   "basis": "Tenable plugin record 24260"
+  },
+  "24269": {
+   "action": "none",
+   "description": "The supplied scan account can query this host through WMI, the Windows management interface. This allows detailed checks.",
+   "remediation": "No fix is needed. Limit remote WMI access to administrators and the scanner.",
+   "basis": "Tenable plugin record 24269"
+  },
+  "24270": {
+   "action": "none",
+   "description": "The scanner recorded the computer's manufacturer, model and serial number through WMI.",
+   "remediation": "No fix is needed. Use the details to match the host with the asset inventory.",
+   "basis": "Tenable plugin record 24270"
+  },
+  "24272": {
+   "action": "none",
+   "description": "The scanner listed the host's network interfaces and their settings through WMI.",
+   "remediation": "No fix is needed. Look for unexpected interfaces that could connect separate networks.",
+   "basis": "Tenable plugin record 24272"
+  },
+  "25220": {
+   "action": "none",
+   "description": "The host adds timestamps to its TCP traffic, a standard feature. They can sometimes be used to estimate how long the system has been running.",
+   "remediation": "No fix is needed. Turning timestamps off is optional and can reduce network performance.",
+   "basis": "Tenable plugin record 25220"
+  },
+  "25240": {
+   "action": "review",
+   "description": "The host runs Samba, which provides Windows-compatible file and printer sharing on Unix-like systems.",
+   "remediation": "Confirm that file sharing is needed, keep Samba updated and limit access to trusted networks.",
+   "basis": "Tenable plugin record 25240"
+  },
+  "26024": {
+   "action": "review",
+   "description": "A PostgreSQL database accepts connections from the network. Direct access to a database increases the chance of password guessing and data theft.",
+   "remediation": "Limit the port to the application servers that need it, and use strong authentication.",
+   "basis": "Tenable plugin record 26024"
+  },
+  "26928": {
+   "action": "fix",
+   "description": "A service accepts encryption that is weak by current standards. An attacker who captures the traffic could break it and read the contents.",
+   "remediation": "Remove weak cipher suites from the service configuration and allow only strong ones, preferably AES-GCM or ChaCha20 with TLS 1.2 or later.",
+   "basis": "Tenable plugin record 26928"
+  },
+  "31705": {
+   "action": "fix",
+   "description": "A service allows anonymous cipher suites, which encrypt traffic without proving the server's identity. An attacker on the network can sit between client and server unnoticed.",
+   "remediation": "Remove anonymous (aNULL, ADH and AECDH) cipher suites from the service configuration and allow only authenticated suites.",
+   "basis": "Tenable plugin record 31705"
+  },
+  "31852": {
+   "action": "none",
+   "description": "VLC media player is installed on this host.",
+   "remediation": "No fix is needed for this record. Confirm that it is permitted and keep it updated, because media players process untrusted files.",
+   "basis": "Tenable plugin record 31852"
+  },
+  "34096": {
+   "action": "none",
+   "description": "The scanner read the BIOS or firmware details through WMI. Outdated firmware can contain its own security flaws.",
+   "remediation": "No fix is needed for this record. Check the manufacturer's site for firmware updates.",
+   "basis": "Tenable plugin record 34096"
+  },
+  "34097": {
+   "action": "none",
+   "description": "The scanner read the BIOS or firmware details through SMB. The version helps to judge whether the firmware is current.",
+   "remediation": "No fix is needed for this record. Check the manufacturer's site for firmware updates.",
+   "basis": "Tenable plugin record 34097"
+  },
+  "34220": {
+   "action": "none",
+   "description": "The scanner used WMI and netstat to list the open ports from inside the host. This is more complete than a scan from outside.",
+   "remediation": "No fix is needed for this record. Close ports that are not required.",
+   "basis": "Tenable plugin record 34220"
+  },
+  "34252": {
+   "action": "none",
+   "description": "The scanner matched listening network ports to the programs that opened them.",
+   "remediation": "No fix is needed. Look into listeners you do not recognise.",
+   "basis": "Tenable plugin record 34252"
+  },
+  "35371": {
+   "action": "review",
+   "description": "The DNS server returns its own hostname in reply to a \"hostname.bind\" query. This is a small information leak.",
+   "remediation": "If the information is not needed, set the \"hostname\" option to none in the BIND configuration.",
+   "basis": "Tenable plugin record 35371"
+  },
+  "35716": {
+   "action": "none",
+   "description": "The first part of a network card address identifies its manufacturer. This helps to recognise the type of device.",
+   "remediation": "No fix is needed. An unexpected manufacturer may indicate an unknown device.",
+   "basis": "Tenable plugin record 35716"
+  },
+  "38153": {
+   "action": "fix",
+   "description": "This record summarises the Microsoft security updates missing from this host. Each missing update leaves known flaws open.",
+   "remediation": "Run Windows Update or use your patch management tool, restart, and scan again. The newest cumulative update replaces most older ones.",
+   "basis": "Tenable plugin record 38153"
+  },
+  "38689": {
+   "action": "review",
+   "description": "The scanner read the name of the last user who signed in. An attacker could use it for password guessing.",
+   "remediation": "Enable the policy that hides the last signed-in user name if your organisation requires it.",
+   "basis": "Tenable plugin record 38689"
+  },
+  "39446": {
+   "action": "review",
+   "description": "The host runs Apache Tomcat, a server for Java web applications.",
+   "remediation": "Confirm that the version is supported, and remove or protect the manager application and sample pages.",
+   "basis": "Tenable plugin record 39446"
+  },
+  "39520": {
+   "action": "none",
+   "description": "The SSH server may contain security fixes that its version number does not show, because the distribution added them to an older version. Some version-based checks were skipped to avoid false alarms.",
+   "remediation": "No fix is needed. Check the installed SSH package version to confirm the real patch level.",
+   "basis": "Tenable plugin record 39520"
+  },
+  "39521": {
+   "action": "none",
+   "description": "The web server may contain security fixes that its version number does not show, because the distribution added them to an older version. Some version-based checks were skipped to avoid false alarms.",
+   "remediation": "No fix is needed. Check the installed package version to confirm the real patch level.",
+   "basis": "Tenable plugin record 39521"
+  },
+  "40797": {
+   "action": "none",
+   "description": "Adobe Acrobat is installed on this host. PDF software is a common target because it opens files from outside.",
+   "remediation": "No fix is needed for this record. Use a supported version and keep it updated.",
+   "basis": "Tenable plugin record 40797"
+  },
+  "40801": {
+   "action": "fix",
+   "description": "This Adobe Acrobat version mishandles input to the JavaScript method Collab.collectEmailInfo. A malicious PDF can crash the program or run code with the rights of the person who opens it.",
+   "remediation": "Update to Acrobat 8.1.2 Security Update 1, 7.1.0 or later. These product lines are retired, so the lasting fix is to replace them with a supported Acrobat release.",
+   "basis": "Tenable plugin record 40801"
+  },
+  "40804": {
+   "action": "fix",
+   "description": "The JavaScript method getAnnots in this Acrobat version does not check its input properly. A crafted PDF can corrupt memory and possibly run code as the current user.",
+   "remediation": "Update to Acrobat 9.1.1, 8.1.5, 7.1.2 or later as described in Adobe bulletin APSB09-06. Turning off JavaScript in Acrobat reduces the exposure until then.",
+   "basis": "Tenable plugin record 40804"
+  },
+  "40805": {
+   "action": "fix",
+   "description": "Acrobat versions before 9.1.2, 8.1.6 and 7.1.3 contain overflows and memory corruption, including in the JBIG2 image filter. Viewing a crafted PDF can crash the program or run code.",
+   "remediation": "Update to Acrobat 9.1.2, 8.1.6, 7.1.3 or later. Because these lines are retired, move to a supported release when possible.",
+   "basis": "Tenable plugin record 40805"
+  },
+  "42088": {
+   "action": "none",
+   "description": "The mail server supports STARTTLS, which upgrades a plain connection to an encrypted one. This protects mail in transit when clients use it.",
+   "remediation": "No fix is needed. Consider requiring encryption for logins and message submission.",
+   "basis": "Tenable plugin record 42088"
+  },
+  "42119": {
+   "action": "fix",
+   "description": "Acrobat versions before 9.2, 8.1.7 and 7.1.4 contain many heap overflow, memory corruption and input validation flaws. A crafted PDF can use them to run code on the computer.",
+   "remediation": "Update to Acrobat 9.2, 8.1.7, 7.1.4 or later as described in Adobe bulletin APSB09-15, then move to a supported release.",
+   "basis": "Tenable plugin record 42119"
+  },
+  "42256": {
+   "action": "fix",
+   "description": "The NFS server exports at least one directory to any client, without limiting it by hostname or address. Any machine that can reach the server may be able to mount the share and read its files, and write to them if the export permits it.",
+   "remediation": "Edit the NFS export list so each share names only the hosts or subnets that need it. Use read-only access where possible, keep root squashing on, and remove exports that are no longer used.",
+   "basis": "Tenable plugin record 42256"
+  },
+  "43111": {
+   "action": "review",
+   "description": "The scanner recorded which HTTP methods each web directory accepts. Methods such as PUT and DELETE can be dangerous if they are enabled by mistake.",
+   "remediation": "Allow only the methods each application needs, usually GET, HEAD and POST.",
+   "basis": "Tenable plugin record 43111"
+  },
+  "44401": {
+   "action": "none",
+   "description": "The scanner recorded how each active Windows service starts, including its program path and account.",
+   "remediation": "No fix is needed for this record. Look for services with unnecessary privileges or unusual paths.",
+   "basis": "Tenable plugin record 44401"
+  },
+  "44871": {
+   "action": "none",
+   "description": "The scanner listed the optional Windows features on this host through WMI. Unneeded features add to the attack surface.",
+   "remediation": "No fix is needed for this record. Turn off features that the host does not use.",
+   "basis": "Tenable plugin record 44871"
+  },
+  "45410": {
+   "action": "review",
+   "description": "The name in the service's certificate does not match the hostname that was scanned. Users who connect with that name will see a warning.",
+   "remediation": "Connect with a name listed in the certificate, or issue a new certificate that includes all names in use.",
+   "basis": "Tenable plugin record 45410"
+  },
+  "45411": {
+   "action": "fix",
+   "description": "The certificate names a different computer from the one that was scanned. Clients will show a warning, and users who learn to ignore such warnings are easier to deceive.",
+   "remediation": "Issue a certificate whose subject alternative names include every hostname that clients use for this service.",
+   "basis": "Tenable plugin record 45411"
+  },
+  "45504": {
+   "action": "fix",
+   "description": "Acrobat versions before 9.3.2 and 8.2.2 contain several flaws, including script injection, protocol handler abuse, font handling errors and memory corruption. Some of them could let a crafted PDF run code.",
+   "remediation": "Update to Acrobat 9.3.2, 8.2.2 or later as described in Adobe bulletin APSB10-09, then replace the product with a supported version.",
+   "basis": "Tenable plugin record 45504"
+  },
+  "45590": {
+   "action": "none",
+   "description": "The scanner matched detected products to standard CPE names. These names link the software to entries in vulnerability databases.",
+   "remediation": "No fix is needed. Use the names to connect this host with other security tools.",
+   "basis": "Tenable plugin record 45590"
+  },
+  "48204": {
+   "action": "review",
+   "description": "The host runs the Apache HTTP Server, and its version can be read from the banner.",
+   "remediation": "Confirm that the version is supported and patched. Set ServerTokens to Prod to show less detail.",
+   "basis": "Tenable plugin record 48204"
+  },
+  "48243": {
+   "action": "review",
+   "description": "The web server reveals the installed PHP version. Attackers can match it with known PHP flaws.",
+   "remediation": "Confirm that the PHP version is still supported, and set expose_php to Off to stop announcing it.",
+   "basis": "Tenable plugin record 48243"
+  },
+  "48337": {
+   "action": "none",
+   "description": "The scanner read hardware product details through WMI, such as the vendor and unique identifier.",
+   "remediation": "No fix is needed. Use the details to match the host with the asset inventory.",
+   "basis": "Tenable plugin record 48337"
+  },
+  "48374": {
+   "action": "fix",
+   "description": "Acrobat versions before 9.3.4 and 8.2.4 carry flaws in the bundled Flash Player, an integer overflow and a weakness that supports social engineering. A malicious PDF could lead to code execution.",
+   "remediation": "Update to Acrobat 9.3.4, 8.2.4 or later as described in Adobe bulletin APSB10-17, then plan a move to a supported release.",
+   "basis": "Tenable plugin record 48374"
+  },
+  "48763": {
+   "action": "review",
+   "description": "The scanner checked the CWDIllegalInDllSearch setting, which can stop programs from loading libraries from the current folder. This makes DLL hijacking harder.",
+   "remediation": "Consider setting the value to block loading from remote folders, and test important applications first.",
+   "basis": "Tenable plugin record 48763"
+  },
+  "48942": {
+   "action": "none",
+   "description": "The scanner read the Windows version, build and processor type from the registry.",
+   "remediation": "No fix is needed. The information supports patch checks and the asset inventory.",
+   "basis": "Tenable plugin record 48942"
+  },
+  "50845": {
+   "action": "none",
+   "description": "The way the TLS service replied suggests that it uses the OpenSSL library.",
+   "remediation": "No fix is needed for this record. Keep OpenSSL updated through the operating system or product vendor.",
+   "basis": "Tenable plugin record 50845"
+  },
+  "51187": {
+   "action": "none",
+   "description": "The scanner used WMI to record which drives can be encrypted and their status. This shows whether data is protected if the device is lost.",
+   "remediation": "No fix is needed for this record. Enable BitLocker on drives with sensitive data if they are not encrypted.",
+   "basis": "Tenable plugin record 51187"
+  },
+  "51192": {
+   "action": "fix",
+   "description": "The service's certificate does not lead to a trusted authority, is outside its validity period or has a signature that cannot be verified. Users cannot reliably tell the real service from an impostor.",
+   "remediation": "Install a valid certificate from a trusted authority, include any intermediate certificates, and check the server's date and time.",
+   "basis": "Tenable plugin record 51192"
+  },
+  "51351": {
+   "action": "none",
+   "description": "The Microsoft .NET Framework, which many Windows applications need, is installed on this host.",
+   "remediation": "No fix is needed for this record. Keep it updated through Windows Update.",
+   "basis": "Tenable plugin record 51351"
+  },
+  "51891": {
+   "action": "none",
+   "description": "The TLS service can resume earlier sessions, which shortens the connection setup. This is normal behaviour.",
+   "remediation": "No fix is needed.",
+   "basis": "Tenable plugin record 51891"
+  },
+  "51924": {
+   "action": "fix",
+   "description": "Acrobat versions before 10.0.1, 9.4.2 and 8.2.6 have weak input checks, unsafe library loading and many memory corruption flaws. An attacker can exploit them through a crafted document to run code.",
+   "remediation": "Update to Acrobat 10.0.1, 9.4.2, 8.2.6 or later as described in Adobe bulletin APSB11-03. A supported Acrobat release is the lasting fix.",
+   "basis": "Tenable plugin record 51924"
+  },
+  "51988": {
+   "action": "fix",
+   "description": "A command shell is listening on a network port and asks for no login. Anyone who connects can run commands on the host, which is a strong sign of an earlier compromise or a planted backdoor.",
+   "remediation": "Treat the host as compromised. Isolate it, preserve evidence, find out how the shell was started, and rebuild from a trusted source. Change any credentials that were used on the machine.",
+   "basis": "Tenable plugin record 51988"
+  },
+  "52001": {
+   "action": "none",
+   "description": "The scanner used WMI to list the Windows hotfixes installed on this host. The list is evidence of its patch level.",
+   "remediation": "No fix is needed. Compare the list with the missing update findings.",
+   "basis": "Tenable plugin record 52001"
+  },
+  "52703": {
+   "action": "review",
+   "description": "The host runs vsftpd, an FTP server for Unix-like systems. FTP can send usernames, passwords and files without encryption.",
+   "remediation": "Confirm that FTP is needed and that the vsftpd version is maintained. Prefer SFTP, or require TLS.",
+   "basis": "Tenable plugin record 52703"
+  },
+  "53335": {
+   "action": "review",
+   "description": "The RPC portmapper answers over TCP and lists the RPC services available on this host. This information can guide further attacks.",
+   "remediation": "Limit TCP port 111 to trusted systems, or stop the service if it is not used.",
+   "basis": "Tenable plugin record 53335"
+  },
+  "54615": {
+   "action": "none",
+   "description": "The scanner classified the device, for example as a general computer, printer or router, based on its operating system.",
+   "remediation": "No fix is needed. Correct the asset inventory if the type is wrong.",
+   "basis": "Tenable plugin record 54615"
+  },
+  "55143": {
+   "action": "fix",
+   "description": "Acrobat versions before 10.1, 9.4.5 and 8.3 contain a group of buffer overflow and memory corruption flaws. Opening a crafted PDF can crash the application or run an attacker's code.",
+   "remediation": "Update to Acrobat 10.1, 9.4.5, 8.3 or later as described in Adobe bulletin APSB11-16. Replace these retired versions with a supported release.",
+   "basis": "Tenable plugin record 55143"
+  },
+  "55472": {
+   "action": "none",
+   "description": "The scanner recorded the hostname of this device through a logged-in check.",
+   "remediation": "No fix is needed. Confirm that the name matches the asset inventory.",
+   "basis": "Tenable plugin record 55472"
+  },
+  "56212": {
+   "action": "fix",
+   "description": "The installed Adobe Acrobat release is past the end of vendor support. It no longer receives security fixes, and PDF files are a common way to deliver attacks.",
+   "remediation": "Uninstall this release and install a supported Adobe Acrobat version or another maintained PDF application. This also resolves the older Acrobat findings on the host.",
+   "basis": "Tenable plugin record 56212"
+  },
+  "56468": {
+   "action": "none",
+   "description": "The scanner recorded when the host last started. A long uptime can mean that updates are waiting for a restart.",
+   "remediation": "No fix is needed. Restart the host if updates are pending.",
+   "basis": "Tenable plugin record 56468"
+  },
+  "56984": {
+   "action": "none",
+   "description": "The scanner recorded which SSL and TLS versions the service accepts.",
+   "remediation": "No fix is needed for this record. Only TLS 1.2 and TLS 1.3 should remain enabled.",
+   "basis": "Tenable plugin record 56984"
+  },
+  "57033": {
+   "action": "none",
+   "description": "The scanner had enough access to check this host for missing Microsoft updates.",
+   "remediation": "No fix is needed. This confirms that patch results are available.",
+   "basis": "Tenable plugin record 57033"
+  },
+  "57041": {
+   "action": "none",
+   "description": "The TLS service supports perfect forward secrecy. Recorded traffic stays protected even if the server's private key is stolen later.",
+   "remediation": "No fix is needed. Give these cipher suites priority over the others.",
+   "basis": "Tenable plugin record 57041"
+  },
+  "57582": {
+   "action": "fix",
+   "description": "The service presents a certificate that it signed itself. Clients cannot confirm that they are talking to the real server, so an attacker on the network could impersonate it.",
+   "remediation": "Install a certificate issued by a trusted authority. For an internal service, use your own certificate authority and distribute its root certificate to clients.",
+   "basis": "Tenable plugin record 57582"
+  },
+  "57608": {
+   "action": "fix",
+   "description": "The SMB file sharing service does not insist on signed messages. An attacker positioned between a client and the server could alter traffic or relay a login.",
+   "remediation": "Require SMB signing. On Windows, enable the policy \"Microsoft network server: Digitally sign communications (always)\". On Samba, set \"server signing\" to mandatory.",
+   "basis": "Tenable plugin record 57608"
+  },
+  "58181": {
+   "action": "none",
+   "description": "The scanner read which DNS servers this host uses. An unexpected server could redirect users to malicious sites.",
+   "remediation": "No fix is needed. Confirm that the listed servers are approved.",
+   "basis": "Tenable plugin record 58181"
+  },
+  "58452": {
+   "action": "review",
+   "description": "The scanner listed programs that start automatically with Windows. Malware often uses these registry entries to survive a restart.",
+   "remediation": "Review the entries, and remove programs that are unknown or not needed.",
+   "basis": "Tenable plugin record 58452"
+  },
+  "61708": {
+   "action": "fix",
+   "description": "The VNC remote desktop service accepts the password \"password\". Anyone who can reach the port can log in, view the screen and control the machine without needing an exploit.",
+   "remediation": "Set a long, unique VNC password, or disable VNC if it is not needed. Limit the port to trusted addresses and carry the session through SSH or a VPN, because VNC itself offers weak protection.",
+   "basis": "Tenable plugin record 61708"
+  },
+  "62042": {
+   "action": "none",
+   "description": "The scanner read the installed Windows hotfixes from the registry. The list is evidence of the patch level.",
+   "remediation": "No fix is needed. Compare it with the missing update findings.",
+   "basis": "Tenable plugin record 62042"
+  },
+  "62563": {
+   "action": "review",
+   "description": "The scanner recorded whether the TLS service supports compression. TLS compression can expose data to the CRIME attack.",
+   "remediation": "Confirm that TLS compression is disabled.",
+   "basis": "Tenable plugin record 62563"
+  },
+  "63080": {
+   "action": "none",
+   "description": "The scanner listed drives and devices that have been connected to this host, including past ones.",
+   "remediation": "No fix is needed. Check for removable media that your policy does not allow.",
+   "basis": "Tenable plugin record 63080"
+  },
+  "63620": {
+   "action": "none",
+   "description": "The scanner read part of the Windows product key. This supports licence tracking.",
+   "remediation": "No fix is needed. Treat the report as confidential.",
+   "basis": "Tenable plugin record 63620"
+  },
+  "64582": {
+   "action": "none",
+   "description": "The scanner recorded listening ports and active connections with the netstat command.",
+   "remediation": "No fix is needed. Look into listeners or remote connections you do not recognise.",
+   "basis": "Tenable plugin record 64582"
+  },
+  "65792": {
+   "action": "review",
+   "description": "The VNC server offers at least one connection type without encryption. Screen contents and keystrokes could be read by someone on the network.",
+   "remediation": "Require an encrypted VNC security type, or carry the connection through SSH or a VPN.",
+   "basis": "Tenable plugin record 65792"
+  },
+  "66334": {
+   "action": "fix",
+   "description": "This record summarises the security updates missing from the host and names the newest patch for each product. It gives a compact patching list.",
+   "remediation": "Install the listed updates, starting with products that have Critical or known-exploited findings, and scan again to confirm.",
+   "basis": "Tenable plugin record 66334"
+  },
+  "70329": {
+   "action": "none",
+   "description": "The scanner listed the programs that were running during the scan.",
+   "remediation": "No fix is needed. Look into processes you do not recognise.",
+   "basis": "Tenable plugin record 70329"
+  },
+  "70331": {
+   "action": "none",
+   "description": "The scanner listed the modules loaded by running programs. Unknown modules can be a sign of malicious code.",
+   "remediation": "No fix is needed. Look into modules with unusual paths or missing signatures.",
+   "basis": "Tenable plugin record 70331"
+  },
+  "70544": {
+   "action": "review",
+   "description": "The TLS service accepts cipher suites in CBC mode. Weak implementations of this mode have leaked information in the past.",
+   "remediation": "No urgent fix is needed. Prefer GCM or ChaCha20 suites, and remove CBC suites once all clients support the newer ones.",
+   "basis": "Tenable plugin record 70544"
+  },
+  "70657": {
+   "action": "none",
+   "description": "The scanner recorded the encryption, key exchange and integrity algorithms offered by the SSH server.",
+   "remediation": "No fix is needed for this record. Use the list to check the server against your encryption policy.",
+   "basis": "Tenable plugin record 70657"
+  },
+  "70658": {
+   "action": "fix",
+   "description": "The SSH server offers ciphers in CBC mode. Under certain conditions an attacker who can interfere with the connection may recover small parts of the encrypted text.",
+   "remediation": "Remove CBC ciphers from the SSH server's Ciphers setting and use CTR or GCM modes.",
+   "basis": "Tenable plugin record 70658"
+  },
+  "71049": {
+   "action": "fix",
+   "description": "The SSH server accepts integrity checks based on MD5 or shortened to 96 bits. These provide a smaller safety margin against tampering than current algorithms.",
+   "remediation": "Remove MD5 and 96-bit entries from the SSH server's MACs setting and use SHA-2 based algorithms.",
+   "basis": "Tenable plugin record 71049"
+  },
+  "71246": {
+   "action": "review",
+   "description": "The scanner listed the local groups and their members. Group membership determines who has elevated rights.",
+   "remediation": "Check the members of privileged groups, and remove access that is not needed.",
+   "basis": "Tenable plugin record 71246"
+  },
+  "72367": {
+   "action": "review",
+   "description": "The scanner recorded the version of Internet Explorer on this host. Microsoft has retired the browser.",
+   "remediation": "Use Microsoft Edge or another supported browser, and disable Internet Explorer if nothing depends on it.",
+   "basis": "Tenable plugin record 72367"
+  },
+  "72387": {
+   "action": "none",
+   "description": "WinSCP, a program for secure file transfer, is installed on this host.",
+   "remediation": "No fix is needed for this record. Keep it updated and remove it if it is not used.",
+   "basis": "Tenable plugin record 72387"
+  },
+  "72482": {
+   "action": "none",
+   "description": "The scanner recorded the display driver and its version.",
+   "remediation": "No fix is needed. Keep the driver updated through the vendor or Windows Update.",
+   "basis": "Tenable plugin record 72482"
+  },
+  "72684": {
+   "action": "none",
+   "description": "The scanner listed the user accounts visible to the scan account through WMI.",
+   "remediation": "No fix is needed for this record. Disable accounts that are not needed.",
+   "basis": "Tenable plugin record 72684"
+  },
+  "72779": {
+   "action": "review",
+   "description": "The DNS server reveals its version in reply to a special query. The value can be changed by an administrator, so it may not be accurate.",
+   "remediation": "Hide the version in the DNS server settings, and keep the software updated.",
+   "basis": "Tenable plugin record 72779"
+  },
+  "77668": {
+   "action": "none",
+   "description": "The scanner listed the contents of the Windows Prefetch folder, which shows programs that have run on this host.",
+   "remediation": "No fix is needed. The data is useful when investigating suspicious programs.",
+   "basis": "Tenable plugin record 77668"
+  },
+  "77813": {
+   "action": "fix",
+   "description": "The Help page in this Acrobat version does not validate input correctly, which allows cross-site scripting. An attacker could run script in the user's browser session through a crafted link.",
+   "remediation": "Update to Acrobat 11.0.08, 10.1.11 or later. All of these versions are now retired, so a supported Acrobat release is preferable.",
+   "basis": "Tenable plugin record 77813"
+  },
+  "78479": {
+   "action": "fix",
+   "description": "The service supports SSL 3.0 with CBC ciphers, which exposes it to the POODLE attack. Someone on the network who can trigger repeated requests may decrypt small pieces of data, such as session cookies.",
+   "remediation": "Disable SSL 3.0. If an old client makes that impossible for now, enable TLS_FALLBACK_SCSV to stop forced downgrades.",
+   "basis": "Tenable plugin record 78479"
+  },
+  "81606": {
+   "action": "fix",
+   "description": "A service accepts export-grade RSA keys of 512 bits or less. In the FREAK attack, someone on the network forces a connection down to this weak key and then breaks it to read or change the traffic.",
+   "remediation": "Remove all EXPORT cipher suites from the service configuration, and update the TLS library on servers and clients.",
+   "basis": "Tenable plugin record 81606"
+  },
+  "83738": {
+   "action": "fix",
+   "description": "A service accepts export-grade Diffie-Hellman keys of 512 bits or less. In the Logjam attack, someone on the network downgrades the connection to this strength and recovers the session key.",
+   "remediation": "Remove EXPORT_DHE cipher suites and use Diffie-Hellman parameters of at least 2048 bits, or prefer elliptic curve key exchange.",
+   "basis": "Tenable plugin record 83738"
+  },
+  "84574": {
+   "action": "none",
+   "description": "The PHP installation may contain security fixes that its version number does not show, because the distribution added them to an older version. Some version-based checks were skipped to avoid false alarms.",
+   "remediation": "No fix is needed. Check the installed PHP package version to confirm the real patch level.",
+   "basis": "Tenable plugin record 84574"
+  },
+  "86420": {
+   "action": "none",
+   "description": "The scanner collected the network card (MAC) addresses of the host in one list. They help to identify a device when its IP address changes.",
+   "remediation": "No fix is needed. Compare the addresses with the asset inventory.",
+   "basis": "Tenable plugin record 86420"
+  },
+  "90317": {
+   "action": "fix",
+   "description": "The SSH server allows the outdated Arcfour (RC4) cipher or no encryption at all. Session contents, including credentials, may not be properly protected.",
+   "remediation": "Remove the arcfour ciphers and \"none\" from the Ciphers setting of the SSH server, keep modern AES-GCM, AES-CTR or ChaCha20 ciphers, and restart the service.",
+   "basis": "Tenable plugin record 90317"
+  },
+  "91231": {
+   "action": "none",
+   "description": "7-Zip, a program for compressed archives, is installed on this host.",
+   "remediation": "No fix is needed for this record. It has no automatic updater, so include it in software update routines.",
+   "basis": "Tenable plugin record 91231"
+  },
+  "92364": {
+   "action": "none",
+   "description": "The scanner recorded the environment variables of the system and active accounts. Programs sometimes store secrets there by mistake.",
+   "remediation": "No fix is needed. Make sure no passwords or keys are stored in environment variables.",
+   "basis": "Tenable plugin record 92364"
+  },
+  "92365": {
+   "action": "none",
+   "description": "The scanner collected the Windows hosts file, which can override normal DNS lookups. Malware sometimes changes it to redirect users.",
+   "remediation": "No fix is needed. Check that the file contains no unexpected entries.",
+   "basis": "Tenable plugin record 92365"
+  },
+  "92366": {
+   "action": "none",
+   "description": "The scanner recorded the exact time of the last system start.",
+   "remediation": "No fix is needed. The time helps to confirm that updates were completed with a restart.",
+   "basis": "Tenable plugin record 92366"
+  },
+  "92367": {
+   "action": "review",
+   "description": "The scanner recorded the PowerShell execution policy, which controls when scripts may run. It prevents accidents but does not stop a determined attacker.",
+   "remediation": "Use RemoteSigned or AllSigned where practical, and turn on PowerShell logging.",
+   "basis": "Tenable plugin record 92367"
+  },
+  "92368": {
+   "action": "none",
+   "description": "The scanner recorded the settings of Windows Script Host, which runs VBScript and JScript files. Attackers often use such scripts.",
+   "remediation": "No fix is needed. Disable Windows Script Host if no business process depends on it.",
+   "basis": "Tenable plugin record 92368"
+  },
+  "92369": {
+   "action": "none",
+   "description": "The scanner recorded the time zone of the host. A correct time zone makes it easier to compare log files.",
+   "remediation": "No fix is needed. Correct the setting if it is wrong.",
+   "basis": "Tenable plugin record 92369"
+  },
+  "92370": {
+   "action": "none",
+   "description": "The scanner recorded the ARP table, which links network addresses to nearby devices.",
+   "remediation": "No fix is needed. Unexpected or duplicate entries may indicate spoofing.",
+   "basis": "Tenable plugin record 92370"
+  },
+  "92373": {
+   "action": "none",
+   "description": "The scanner recorded SMB sessions on this host, which show who was connected for file sharing.",
+   "remediation": "No fix is needed. Look into sessions from unknown users or computers.",
+   "basis": "Tenable plugin record 92373"
+  },
+  "92415": {
+   "action": "none",
+   "description": "The scanner read the application compatibility cache, which keeps traces of programs present on this host.",
+   "remediation": "No fix is needed. The data is useful in an investigation.",
+   "basis": "Tenable plugin record 92415"
+  },
+  "92421": {
+   "action": "none",
+   "description": "The scanner found addresses that users typed into Internet Explorer.",
+   "remediation": "No fix is needed. The data can support an investigation.",
+   "basis": "Tenable plugin record 92421"
+  },
+  "92423": {
+   "action": "none",
+   "description": "The scanner found traces of recently started programs in the Windows Explorer settings.",
+   "remediation": "No fix is needed. The data can support an investigation of user activity.",
+   "basis": "Tenable plugin record 92423"
+  },
+  "92424": {
+   "action": "none",
+   "description": "The scanner read the MUICache, a registry area that keeps names of programs that have run.",
+   "remediation": "No fix is needed. The data is useful in an investigation.",
+   "basis": "Tenable plugin record 92424"
+  },
+  "92428": {
+   "action": "none",
+   "description": "The scanner found a history of recently opened files, grouped by type.",
+   "remediation": "No fix is needed. The data can support an investigation.",
+   "basis": "Tenable plugin record 92428"
+  },
+  "92429": {
+   "action": "none",
+   "description": "The scanner listed the files in the Recycle Bin. Deleted files stay recoverable until it is emptied.",
+   "remediation": "No fix is needed. Empty the Recycle Bin if it contains sensitive files that should be gone.",
+   "basis": "Tenable plugin record 92429"
+  },
+  "92431": {
+   "action": "none",
+   "description": "The scanner recorded where Windows stores common user folders, such as Desktop and Documents.",
+   "remediation": "No fix is needed. Unexpected locations can indicate redirection or tampering.",
+   "basis": "Tenable plugin record 92431"
+  },
+  "92434": {
+   "action": "none",
+   "description": "The scanner listed the files in user download folders. These files often come from outside the organisation.",
+   "remediation": "No fix is needed. Remove old installers and look into unknown programs.",
+   "basis": "Tenable plugin record 92434"
+  },
+  "92435": {
+   "action": "none",
+   "description": "The scanner found UserAssist entries, which record programs started through the Windows interface.",
+   "remediation": "No fix is needed. The data is useful in an investigation.",
+   "basis": "Tenable plugin record 92435"
+  },
+  "92436": {
+   "action": "none",
+   "description": "The scanner found a history of archives opened with WinRAR. This can help to reconstruct user activity in an investigation.",
+   "remediation": "No fix is needed. Review the entries only if you are investigating suspicious files.",
+   "basis": "Tenable plugin record 92436"
+  },
+  "93962": {
+   "action": "none",
+   "description": "The scanner identified which Microsoft security rollups are installed. This shows how current Windows is.",
+   "remediation": "No fix is needed for this record. Install the newest cumulative update if the listed one is outdated.",
+   "basis": "Tenable plugin record 93962"
+  },
+  "96982": {
+   "action": "review",
+   "description": "The host still supports version 1 of the SMB file sharing protocol. SMBv1 lacks modern protections and has been abused by widespread malware.",
+   "remediation": "Disable SMBv1 and use SMBv2 or SMBv3. Block TCP port 445 and the NetBIOS ports at network boundaries.",
+   "basis": "Tenable plugin record 96982"
+  },
+  "99364": {
+   "action": "none",
+   "description": "The scanner identified which Microsoft .NET security rollups are installed.",
+   "remediation": "No fix is needed for this record. Compare it with the missing .NET update findings.",
+   "basis": "Tenable plugin record 99364"
+  },
+  "100871": {
+   "action": "none",
+   "description": "The scanner recorded which major SMB versions the host supports for file sharing.",
+   "remediation": "No fix is needed for this record. Make sure version 1 is not among them.",
+   "basis": "Tenable plugin record 100871"
+  },
+  "103871": {
+   "action": "none",
+   "description": "The scanner listed the network adapters installed on this host.",
+   "remediation": "No fix is needed. Remove or disable adapters that are not approved.",
+   "basis": "Tenable plugin record 103871"
+  },
+  "104743": {
+   "action": "fix",
+   "description": "A service accepts TLS 1.0, an outdated protocol with known cryptographic weaknesses. Current browsers and security standards no longer accept it.",
+   "remediation": "Enable TLS 1.2 and TLS 1.3 on the service, then turn off TLS 1.0. Check older clients first, because they may need an update.",
+   "basis": "Tenable plugin record 104743"
+  },
+  "104887": {
+   "action": "none",
+   "description": "The scanner read the version of the Samba file sharing server. The version shows which known flaws may apply.",
+   "remediation": "No fix is needed for this record. Compare the version with Samba's supported releases and update if it is outdated.",
+   "basis": "Tenable plugin record 104887"
+  },
+  "105793": {
+   "action": "none",
+   "description": "VMware Tools is installed. It improves how the virtual machine works with its host.",
+   "remediation": "No fix is needed for this record. Keep VMware Tools updated.",
+   "basis": "Tenable plugin record 105793"
+  },
+  "106716": {
+   "action": "none",
+   "description": "The scanner recorded which SMB 2 and SMB 3 protocol versions the host accepts for file sharing.",
+   "remediation": "No fix is needed. Newer SMB 3 versions are preferable because they support stronger encryption.",
+   "basis": "Tenable plugin record 106716"
+  },
+  "110095": {
+   "action": "none",
+   "description": "The supplied credentials worked and no login errors were recorded during the scan. This supports the reliability of the local checks.",
+   "remediation": "No fix is needed.",
+   "basis": "Tenable plugin record 110095"
+  },
+  "110723": {
+   "action": "none",
+   "description": "The scanner reached a login service on this host but was given no credentials for it. The results therefore show only what is visible from the network.",
+   "remediation": "This is a scan coverage note, not a weakness. Add a dedicated scan account to see missing patches and local settings.",
+   "basis": "Tenable plugin record 110723"
+  },
+  "117886": {
+   "action": "none",
+   "description": "The scanner could not check operating system patches on this host. Missing credentials or an unsupported system are common reasons.",
+   "remediation": "This is a scan coverage note, not a weakness. Provide valid scan credentials if a patch check is needed and the system is supported.",
+   "basis": "Tenable plugin record 117886"
+  },
+  "117887": {
+   "action": "none",
+   "description": "The scanner could log in and check the operating system's patches on this host. Missing updates are therefore reported with good confidence.",
+   "remediation": "No fix is needed.",
+   "basis": "Tenable plugin record 117887"
+  },
+  "118224": {
+   "action": "none",
+   "description": "The PostgreSQL database can switch a connection to encryption before login. This protects credentials and queries when it is used.",
+   "remediation": "No fix is needed. Consider making encrypted connections mandatory in pg_hba.conf.",
+   "basis": "Tenable plugin record 118224"
+  },
+  "121479": {
+   "action": "fix",
+   "description": "The web server returns its web.config file to anyone who requests it. This file can reveal application settings, internal paths and sometimes connection strings.",
+   "remediation": "Block access to web.config or remove it if it is not used. Change any password or key that the file contained.",
+   "basis": "Tenable plugin record 121479"
+  },
+  "122422": {
+   "action": "none",
+   "description": "WinRAR, a program for compressed archives, is installed on this host.",
+   "remediation": "No fix is needed for this record. It has no automatic updater, so include it in software update routines.",
+   "basis": "Tenable plugin record 122422"
+  },
+  "125835": {
+   "action": "none",
+   "description": "The Remote Desktop Connection client is installed. It is a standard part of Windows for connecting to other computers.",
+   "remediation": "No fix is needed. Keep Windows updated, and connect only to trusted servers.",
+   "basis": "Tenable plugin record 125835"
+  },
+  "126246": {
+   "action": "fix",
+   "description": "VLC versions before 3.0.7 contain memory errors in the code that reads media files, including AVI and MKV. Opening a crafted file can crash the player or let an attacker run code as the current user.",
+   "remediation": "Update VLC to 3.0.7 or later. The newest stable release also covers the later VLC findings on this host.",
+   "basis": "Tenable plugin record 126246"
+  },
+  "128080": {
+   "action": "fix",
+   "description": "VLC versions before 3.0.8 contain several memory safety flaws in its media parsers and decoders, including the MP4 reader. A crafted video can crash the player or run code with the user's rights.",
+   "remediation": "Update VLC to 3.0.8 or later, and open media only from sources you trust until the update is in place.",
+   "basis": "Tenable plugin record 128080"
+  },
+  "131023": {
+   "action": "none",
+   "description": "Windows Defender, Microsoft's built-in antivirus, is installed on this host.",
+   "remediation": "No fix is needed. Confirm that it is active and receives updates, unless another product replaces it.",
+   "basis": "Tenable plugin record 131023"
+  },
+  "136422": {
+   "action": "fix",
+   "description": "VLC versions before 3.0.9 include a vulnerable copy of the libmicrodns network discovery library. Crafted mDNS messages can crash the player or lead to code execution, in some cases without the user opening a file.",
+   "remediation": "Update VLC to 3.0.9 or later. Where updating must wait, avoid using VLC on untrusted networks.",
+   "basis": "Tenable plugin record 136422"
+  },
+  "136769": {
+   "action": "fix",
+   "description": "This version of ISC BIND does not sufficiently limit the lookups it performs while following a DNS referral. A remote attacker can use this to slow the resolver down or to turn it into a reflector that floods another victim.",
+   "remediation": "Upgrade BIND to the fixed release named in ISC's advisory for CVE-2020-8616. Also limit recursive queries to trusted clients.",
+   "basis": "Tenable plugin record 136769"
+  },
+  "136969": {
+   "action": "none",
+   "description": "The Chromium-based Microsoft Edge browser is installed on this host.",
+   "remediation": "No fix is needed for this record. Keep automatic updates enabled.",
+   "basis": "Tenable plugin record 136969"
+  },
+  "138603": {
+   "action": "none",
+   "description": "Microsoft OneDrive, a cloud file storage client, is installed on this host.",
+   "remediation": "No fix is needed. Confirm that cloud storage is allowed, and limit it to approved accounts.",
+   "basis": "Tenable plugin record 138603"
+  },
+  "139785": {
+   "action": "none",
+   "description": "The scanner listed the Windows packages installed on this host with the DISM tool.",
+   "remediation": "No fix is needed. The list supports patch checks.",
+   "basis": "Tenable plugin record 139785"
+  },
+  "139915": {
+   "action": "fix",
+   "description": "This version of BIND can stop with an assertion failure when it checks a shortened reply to a signed (TSIG) request. An authenticated remote attacker can use this to take the DNS service offline.",
+   "remediation": "Upgrade BIND to 9.11.22, 9.16.6, 9.17.4 or later, or install the distribution package that contains the fix.",
+   "basis": "Tenable plugin record 139915"
+  },
+  "141118": {
+   "action": "none",
+   "description": "The scanner logged in to this host with the supplied credentials. The results therefore include local checks such as missing patches.",
+   "remediation": "No fix is needed. Protect the scan account and give it only the rights it needs.",
+   "basis": "Tenable plugin record 141118"
+  },
+  "146102": {
+   "action": "fix",
+   "description": "VLC before 3.0.12 can overflow heap memory while reading a crafted MKV file. The player may crash or run code supplied by an attacker.",
+   "remediation": "Update VLC to 3.0.12 or later.",
+   "basis": "Tenable plugin record 146102"
+  },
+  "148541": {
+   "action": "none",
+   "description": "The scanner recorded the language settings of this Windows installation.",
+   "remediation": "No fix is needed. The information supports the asset inventory.",
+   "basis": "Tenable plugin record 148541"
+  },
+  "149334": {
+   "action": "review",
+   "description": "The SSH server accepts passwords as a login method. This exposes it to password guessing and to reused credentials.",
+   "remediation": "Prefer key-based login and disable password authentication where possible. Otherwise use strong passwords and limit failed attempts.",
+   "basis": "Tenable plugin record 149334"
+  },
+  "151440": {
+   "action": "review",
+   "description": "The Print Spooler service is running. It has had serious flaws that allowed attackers to gain full control.",
+   "remediation": "Disable the service if the host does not print. Otherwise keep Windows updated and block remote print connections where possible.",
+   "basis": "Tenable plugin record 151440"
+  },
+  "153588": {
+   "action": "review",
+   "description": "The SSH server allows integrity checks based on HMAC with SHA-1. This use is still considered safe, but SHA-1 is being phased out.",
+   "remediation": "No urgent fix is needed. If policy requires it, remove SHA-1 entries from the MACs setting and keep SHA-2 algorithms.",
+   "basis": "Tenable plugin record 153588"
+  },
+  "153953": {
+   "action": "fix",
+   "description": "The SSH server allows key exchange methods that rely on SHA-1 or small key sizes. These methods are no longer recommended because they weaken the protection of the session.",
+   "remediation": "Remove the SHA-1 and 1024-bit methods from the KexAlgorithms setting, and keep modern options such as curve25519-sha256.",
+   "basis": "Tenable plugin record 153953"
+  },
+  "155963": {
+   "action": "none",
+   "description": "The scanner listed the installed printer drivers. Old printer drivers have been a source of Windows flaws.",
+   "remediation": "No fix is needed. Remove drivers for printers that are no longer used.",
+   "basis": "Tenable plugin record 155963"
+  },
+  "156899": {
+   "action": "review",
+   "description": "At least one TLS service offers cipher suites outside the recommended set. They are not necessarily broken, but stronger choices exist.",
+   "remediation": "Limit the service to TLS 1.3 suites and to TLS 1.2 suites that use ECDHE with AES-GCM or ChaCha20.",
+   "basis": "Tenable plugin record 156899"
+  },
+  "159817": {
+   "action": "review",
+   "description": "The scanner recorded the status of Credential Guard, which isolates login secrets so that malware cannot easily steal and reuse them.",
+   "remediation": "Enable Credential Guard on supported editions and hardware if it is off, after testing older login methods.",
+   "basis": "Tenable plugin record 159817"
+  },
+  "159929": {
+   "action": "review",
+   "description": "The scanner recorded whether LSA Protection is enabled. This feature makes it harder for malware to steal credentials from memory.",
+   "remediation": "Enable LSA Protection if it is off, after confirming that login plug-ins and drivers are compatible.",
+   "basis": "Tenable plugin record 159929"
+  },
+  "160301": {
+   "action": "review",
+   "description": "The host uses LLMNR to resolve names on the local network. Attackers on the same network can answer these requests falsely and capture login data.",
+   "remediation": "Turn off LLMNR through Group Policy if DNS covers all name lookups.",
+   "basis": "Tenable plugin record 160301"
+  },
+  "160486": {
+   "action": "review",
+   "description": "The scanner recorded which SMB version the host uses for file sharing.",
+   "remediation": "Confirm that SMB version 1 is disabled, and block SMB ports at network boundaries.",
+   "basis": "Tenable plugin record 160486"
+  },
+  "160576": {
+   "action": "none",
+   "description": "The scanner recorded the access rights on Windows service entries in the registry. Weak rights could let a normal user change a service and gain higher privileges.",
+   "remediation": "No fix is needed for this record. Confirm that only administrators can modify service entries.",
+   "basis": "Tenable plugin record 160576"
+  },
+  "161502": {
+   "action": "none",
+   "description": "The scanner identified the users who were signed in during the scan by their security identifiers.",
+   "remediation": "No fix is needed. Confirm that the sessions are expected.",
+   "basis": "Tenable plugin record 161502"
+  },
+  "161691": {
+   "action": "fix",
+   "description": "The registry entry that lets web links open the Microsoft Support Diagnostic Tool is present. This was the route used in the \"Follina\" attack (CVE-2022-30190). The scanner checked only the entry, not whether the host is vulnerable.",
+   "remediation": "Install the latest cumulative update for Windows, which contains the fix. Removing the ms-msdt registry entry is a temporary option if updating must wait.",
+   "basis": "Tenable plugin record 161691"
+  },
+  "162174": {
+   "action": "review",
+   "description": "The scanner recorded the AlwaysInstallElevated policy. If it is enabled, any user can install packages with full system rights.",
+   "remediation": "Make sure the policy is disabled for both the computer and the user settings.",
+   "basis": "Tenable plugin record 162174"
+  },
+  "162560": {
+   "action": "review",
+   "description": "Internet Explorer is installed. Microsoft has retired it in favour of Microsoft Edge.",
+   "remediation": "Disable Internet Explorer, and use the IE mode in Edge for old websites that still need it.",
+   "basis": "Tenable plugin record 162560"
+  },
+  "164690": {
+   "action": "none",
+   "description": "The scanner checked whether policy blocks the command prompt for individual users.",
+   "remediation": "No fix is needed. Restrict the command prompt only where your policy requires it.",
+   "basis": "Tenable plugin record 164690"
+  },
+  "166555": {
+   "action": "fix",
+   "description": "Windows can accept a signed program even when extra data was added to its signature section, a behaviour described in CVE-2013-3900. Attackers can use it to hide malicious content in a file that still appears to be correctly signed. The stricter check is optional and is not enabled on this host.",
+   "remediation": "Create the registry value EnableCertPaddingCheck, set it to 1 under HKLM\\Software\\Microsoft\\Cryptography\\Wintrust\\Config and, on 64-bit Windows, under HKLM\\Software\\Wow6432Node\\Microsoft\\Cryptography\\Wintrust\\Config. Restart the host and test important signed software.",
+   "basis": "Tenable plugin record 166555"
+  },
+  "168980": {
+   "action": "none",
+   "description": "The scanner recorded the folders in the PATH variable, where Windows looks for programs. A folder that everyone can write to could be used to run a fake program.",
+   "remediation": "No fix is needed for this record. Make sure normal users cannot write to these folders.",
+   "basis": "Tenable plugin record 168980"
+  },
+  "171410": {
+   "action": "none",
+   "description": "The scanner recorded whether the host uses a fixed IP address or receives one automatically.",
+   "remediation": "No fix is needed. The information supports the asset inventory.",
+   "basis": "Tenable plugin record 171410"
+  },
+  "171860": {
+   "action": "none",
+   "description": "The curl command-line tool for transferring data is installed on this host. Windows includes its own copy.",
+   "remediation": "No fix is needed for this record. Keep separate copies updated by hand, and let Windows Update maintain the built-in one.",
+   "basis": "Tenable plugin record 171860"
+  },
+  "171956": {
+   "action": "review",
+   "description": "The scanner listed the Windows accounts found on this host. Forgotten or unexpected accounts can give an attacker access.",
+   "remediation": "Review the list, and disable or remove accounts that are not needed.",
+   "basis": "Tenable plugin record 171956"
+  },
+  "177252": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the June 2023 cumulative security update, KB5027215, which is linked to 29 CVEs. The fixes include the Pragmatic General Multicast protocol, the ODBC driver and the Collaborative Translation Framework. Depending on the flaw, an attacker could run code remotely or gain higher privileges.",
+   "remediation": "Install KB5027215 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 177252"
+  },
+  "177393": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the June 2023 security update, which is linked to 7 CVEs. Corrupted debug symbol files and crafted WPF interface files can cause .NET applications to run an attacker's code.",
+   "remediation": "Install the June 2023 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 177393"
+  },
+  "177397": {
+   "action": "fix",
+   "description": "WinSCP versions before 5.17.10 can be made to load session settings from a crafted link. If WinSCP is registered for addresses such as sftp://, opening that link can start a program chosen by the attacker.",
+   "remediation": "Update to WinSCP 5.17.10 or later. Version 6.3.3 or later also resolves the separate key recovery weakness reported for this product.",
+   "basis": "Tenable plugin record 177397"
+  },
+  "178102": {
+   "action": "none",
+   "description": "The scanner estimated the versions of installed programs from the registry and from files on disk.",
+   "remediation": "No fix is needed for this record. Use it to find outdated or unapproved software.",
+   "basis": "Tenable plugin record 178102"
+  },
+  "179497": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the August 2023 cumulative security update, KB5029244, which is linked to 33 CVEs. The fixes include Microsoft Message Queuing, the OLE DB provider for SQL Server and the Bluetooth audio driver. Depending on the flaw, an attacker could run code remotely or gain higher privileges.",
+   "remediation": "Install KB5029244 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 179497"
+  },
+  "179664": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the August 2023 security update, which is linked to 2 CVEs. One flaw affects IIS applications that share a parent application pool and can lead to higher privileges. The other lets a remote attacker spoof content.",
+   "remediation": "Install the August 2023 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 179664"
+  },
+  "179947": {
+   "action": "none",
+   "description": "The scanner identified the Intel processor model of this host. It helps to determine which processor weaknesses may apply.",
+   "remediation": "No fix is needed. Keep firmware and Windows updated.",
+   "basis": "Tenable plugin record 179947"
+  },
+  "180174": {
+   "action": "fix",
+   "description": "WinRAR before 6.23 has two serious archive handling flaws. One can run a script when a user opens a harmless-looking file inside a ZIP archive, and the other can corrupt memory while recovery volumes are processed.",
+   "remediation": "Update WinRAR to 6.23 or later, and treat archives from unknown senders with caution.",
+   "basis": "Tenable plugin record 180174"
+  },
+  "180360": {
+   "action": "fix",
+   "description": "7-Zip before 23.00 contains an integer underflow and an out-of-bounds write in its archive readers. Opening a crafted archive can run code with the user's rights.",
+   "remediation": "Update 7-Zip to 23.00 or later.",
+   "basis": "Tenable plugin record 180360"
+  },
+  "181307": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the September 2023 cumulative security update, KB5030211, which is linked to 16 CVEs. The fixes include the TCP/IP network stack, the GDI graphics component and the Cloud Files driver. Depending on the flaw, an attacker could gain higher privileges or interrupt network service.",
+   "remediation": "Install KB5030211 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 181307"
+  },
+  "181375": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the September 2023 security update, which is linked to 5 CVEs. Corrupted debug symbol files and crafted WPF XML can cause .NET applications to run an attacker's code.",
+   "remediation": "Install the September 2023 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 181375"
+  },
+  "181409": {
+   "action": "fix",
+   "description": "Curl versions 7.84.0 to 8.2.1 keep an unlimited number of response headers in memory. A malicious server can send headers without end until the client runs out of memory.",
+   "remediation": "Update curl to 8.3.0 or later. If the copy belongs to Windows or to another product, install the update from that vendor and do not replace the file by hand.",
+   "basis": "Tenable plugin record 181409"
+  },
+  "181418": {
+   "action": "none",
+   "description": "The host runs an OpenSSH server for encrypted remote administration.",
+   "remediation": "No fix is needed for this record. Keep OpenSSH updated and limit who can connect.",
+   "basis": "Tenable plugin record 181418"
+  },
+  "182854": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the October 2023 cumulative security update, KB5031356, which is linked to 73 CVEs. The fixes include the HTTP/2 Rapid Reset weakness, IIS and the OLE DB provider for SQL Server. Depending on the flaw, an attacker could run code, gain higher privileges or overload a web service.",
+   "remediation": "Install KB5031356 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 182854"
+  },
+  "185887": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the November 2023 security update, which is linked to 3 CVEs. The fixes cover an ASP.NET security bypass, command injection through the framework's FTP support, and an information leak that can lead to code execution.",
+   "remediation": "Install the November 2023 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 185887"
+  },
+  "186787": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the December 2023 cumulative security update, KB5033372, which is linked to 15 CVEs. The fixes include the OLE DB provider for SQL Server, the Cloud Files driver and the Win32k component. Depending on the flaw, an attacker could run code remotely or gain higher privileges.",
+   "remediation": "Install KB5033372 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 186787"
+  },
+  "187318": {
+   "action": "none",
+   "description": "The host runs Microsoft Windows.",
+   "remediation": "No fix is needed for this record. Keep the installed version within Microsoft's support period.",
+   "basis": "Tenable plugin record 187318"
+  },
+  "187795": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the January 2024 cumulative security update, KB5034122, which is linked to 34 CVEs. The fixes include the ODBC driver, BitLocker and Kerberos authentication. Depending on the flaw, an attacker could run code remotely or bypass security features.",
+   "remediation": "Install KB5034122 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 187795"
+  },
+  "187901": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the January 2024 security update, which is linked to 4 CVEs. The fixes cover denial of service, a weakness that exposes encrypted SQL Server connections to interception, and faulty certificate checks that can let an untrusted certificate pass.",
+   "remediation": "Install the January 2024 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 187901"
+  },
+  "190468": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the February 2024 cumulative security update, KB5034763, which is linked to 38 CVEs. The fixes include the OLE DB provider for SQL Server and the Windows kernel. Depending on the flaw, an attacker could run code remotely, gain higher privileges or read protected information.",
+   "remediation": "Install KB5034763 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 190468"
+  },
+  "191944": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the March 2024 cumulative security update, KB5035845, which is linked to 36 CVEs. The fixes include the OLE DB provider for SQL Server and the USB hub and USB storage drivers. Depending on the flaw, an attacker could run code remotely or through a connected device.",
+   "remediation": "Install KB5035845 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 191944"
+  },
+  "192814": {
+   "action": "fix",
+   "description": "This host runs Windows 10 version 22H2, whose standard support ended on 14 October 2025. Without extended coverage it stops receiving fixes for newly found flaws in Windows.",
+   "remediation": "Upgrade to a supported Windows release, such as Windows 11 on compatible hardware. If that is not yet possible, enrol the device in Microsoft's Extended Security Updates programme and plan its replacement.",
+   "basis": "Tenable plugin record 192814"
+  },
+  "192940": {
+   "action": "fix",
+   "description": "WinRAR before 7.00 can drop the Windows warning marker from extracted files and can be made to show misleading text through terminal control codes. Both help an attacker disguise a dangerous file.",
+   "remediation": "Update WinRAR to 7.00 or later so that extracted downloads keep their security warning.",
+   "basis": "Tenable plugin record 192940"
+  },
+  "193090": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the April 2024 cumulative security update, KB5036892, which is linked to 67 CVEs. The fixes include a large group of Secure Boot flaws, the SmartScreen warning and a USB network driver. Depending on the flaw, an attacker could run code or bypass security features.",
+   "remediation": "Install KB5036892 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 193090"
+  },
+  "193217": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the April 2024 security update, which is linked to 1 CVE. The update corrects CVE-2024-21409, a flaw that can lead to code execution in .NET applications.",
+   "remediation": "Install the April 2024 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 193217"
+  },
+  "193339": {
+   "action": "fix",
+   "description": "VLC versions before 3.0.20 read network media packets incorrectly. The resulting heap overflow and integer underflow can corrupt memory while playing a malicious stream.",
+   "remediation": "Update VLC to 3.0.20 or later. Until then, do not open streams from unknown servers.",
+   "basis": "Tenable plugin record 193339"
+  },
+  "197014": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the May 2024 cumulative security update, KB5037768, which is linked to 42 CVEs. The fixes include the Mobile Broadband driver, the Common Log File System driver and the MSHTML web engine. Depending on the flaw, an attacker could run code, gain higher privileges or bypass security features.",
+   "remediation": "Install KB5037768 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 197014"
+  },
+  "200343": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the June 2024 cumulative security update, KB5039211, which is linked to 28 CVEs. The fixes include the Speech API, Message Queuing, the Remote Access Connection Manager and the Container Manager Service. Depending on the flaw, an attacker could run code remotely, gain higher privileges or read protected information.",
+   "remediation": "Install KB5039211 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 200343"
+  },
+  "200493": {
+   "action": "none",
+   "description": "The scanner estimated the versions of programs listed in the Start menu. This helps to find outdated software.",
+   "remediation": "No fix is needed for this record. Remove software that is not approved, and update the rest.",
+   "basis": "Tenable plugin record 200493"
+  },
+  "201352": {
+   "action": "fix",
+   "description": "This host runs Ubuntu 8.04, a release that no longer receives security updates. Any weakness found in its kernel, services or libraries since support ended stays open, which raises the risk of every other finding on the machine.",
+   "remediation": "Move the workload to a currently supported Ubuntu LTS release. A clean installation is safer than upgrading across this many versions. Until then, isolate the host from other networks.",
+   "basis": "Tenable plugin record 201352"
+  },
+  "201408": {
+   "action": "fix",
+   "description": "This host runs Ubuntu 14.04, whose standard support ended in April 2019. Without vendor updates, newly discovered flaws in the operating system and its packages remain exploitable.",
+   "remediation": "Migrate to a currently supported Ubuntu LTS release. If the host must stay online in the meantime, restrict network access and check whether Canonical's paid extended coverage applies.",
+   "basis": "Tenable plugin record 201408"
+  },
+  "202037": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the July 2024 cumulative security update, KB5040427, which is linked to 70 CVEs. The fixes include a forgery weakness in the RADIUS login protocol and several remote code execution flaws. Depending on the flaw, an attacker could run code or bypass authentication.",
+   "remediation": "Install KB5040427 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 202037"
+  },
+  "202304": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the July 2024 security update, which is linked to 1 CVE. The update corrects CVE-2024-38081, a flaw that can lead to code execution or higher privileges through .NET components.",
+   "remediation": "Install the July 2024 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 202304"
+  },
+  "204960": {
+   "action": "none",
+   "description": "The scanner listed the kernel and file system drivers on this host. Drivers run with high privileges, so unknown ones deserve attention.",
+   "remediation": "No fix is needed. Check for unsigned, outdated or unexpected drivers.",
+   "basis": "Tenable plugin record 204960"
+  },
+  "205312": {
+   "action": "fix",
+   "description": "WinSCP before 6.3.3 includes PuTTY code that creates slightly predictable values when signing with NIST P-521 keys. Someone who collects about 60 signatures can calculate the private key.",
+   "remediation": "Update WinSCP to 6.3.3 or later. Stop using any ECDSA P-521 key that was used with an affected version, remove it from servers and services, and create a new key.",
+   "basis": "Tenable plugin record 205312"
+  },
+  "205452": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the August 2024 cumulative security update, KB5041580, which is linked to 45 CVEs. The fixes include a flaw that lets an administrator roll Windows files back to vulnerable versions, and a Secure Boot bypass in the GRUB boot loader. Depending on the flaw, an attacker could gain higher privileges or bring back flaws that were already patched.",
+   "remediation": "Install KB5041580 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 205452"
+  },
+  "206449": {
+   "action": "fix",
+   "description": "VLC before 3.0.18 has a buffer overflow that a crafted playlist or hostile VNC server can trigger, along with several file parsing errors. The results range from a crash to possible code execution.",
+   "remediation": "Update VLC to 3.0.18 or later.",
+   "basis": "Tenable plugin record 206449"
+  },
+  "206894": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the September 2024 cumulative security update, KB5043064, which is linked to 29 CVEs. The fixes include the TCP/IP network stack, the MSHTML web engine and the Remote Access Connection Manager. Depending on the flaw, an attacker could run code remotely, gain higher privileges or disguise malicious content.",
+   "remediation": "Install KB5043064 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 206894"
+  },
+  "208025": {
+   "action": "fix",
+   "description": "VLC 3.0.20 and earlier can overflow an integer while reading a malicious MMS network stream. This can crash the player and may allow code to run with the user's rights.",
+   "remediation": "Update VLC to 3.0.21 or later, and do not open MMS streams from unknown sources.",
+   "basis": "Tenable plugin record 208025"
+  },
+  "208292": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the October 2024 cumulative security update, KB5044273, which is linked to 62 CVEs. The fixes include the Remote Desktop Client, the Speech API and the bundled curl library. Depending on the flaw, an attacker could run code, crash applications or read sensitive information.",
+   "remediation": "Install KB5044273 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 208292"
+  },
+  "208757": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the October 2024 security update, which is linked to 2 CVEs. Two flaws let an attacker exhaust resources and make .NET applications unavailable.",
+   "remediation": "Install the October 2024 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 208757"
+  },
+  "209231": {
+   "action": "fix",
+   "description": "The NTFS image reader in 7-Zip before 24.01 can write and read outside its memory buffer. A crafted image can corrupt memory or expose data that was left in it.",
+   "remediation": "Update 7-Zip to 24.01 or later.",
+   "basis": "Tenable plugin record 209231"
+  },
+  "209654": {
+   "action": "none",
+   "description": "The scanner collected several network fingerprints that point to the operating system. They are the evidence behind the operating system estimate.",
+   "remediation": "No fix is needed. Use the fingerprints to resolve a wrong or uncertain identification.",
+   "basis": "Tenable plugin record 209654"
+  },
+  "210858": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the November 2024 cumulative security update, KB5046613, which is linked to 28 CVEs. The fixes include Task Scheduler, the Telephony Service and the Windows kernel. Depending on the flaw, an attacker could run code remotely or gain higher privileges.",
+   "remediation": "Install KB5046613 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 210858"
+  },
+  "211725": {
+   "action": "fix",
+   "description": "7-Zip before 24.07 does not check Zstandard-compressed data correctly. A crafted archive can cause an integer underflow, corrupt memory and lead to code execution.",
+   "remediation": "Update 7-Zip to 24.07 or later. Also check other software on the host that bundles its own copy of the 7-Zip library.",
+   "basis": "Tenable plugin record 211725"
+  },
+  "212228": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the December 2024 cumulative security update, KB5048652, which is linked to 45 CVEs. The fixes include LDAP, the Input Method Editor, the Common Log File System driver and kernel-mode drivers. Depending on the flaw, an attacker could run code remotely or gain higher privileges.",
+   "remediation": "Install KB5048652 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 212228"
+  },
+  "214121": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the January 2025 cumulative security update, KB5049981, which is linked to 121 CVEs. The fixes include a large group of flaws in the Telephony Service, as well as BitLocker and the reliable multicast driver. Depending on the flaw, an attacker could run code remotely or read protected information.",
+   "remediation": "Install KB5049981 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 214121"
+  },
+  "214274": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the January 2025 security update, which is linked to 1 CVE. The update corrects a flaw that can let an attacker run code through an affected .NET component.",
+   "remediation": "Install the January 2025 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 214274"
+  },
+  "214542": {
+   "action": "fix",
+   "description": "When 7-Zip before 24.09 extracts a downloaded archive, the extracted files lose the Windows marker that identifies them as coming from the internet. Users can then open malicious content without the normal warning.",
+   "remediation": "Update 7-Zip to 24.09 or later so the marker is passed on to extracted files.",
+   "basis": "Tenable plugin record 214542"
+  },
+  "216129": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the February 2025 cumulative security update, KB5051974, which is linked to 31 CVEs. The fixes include the Telephony Service and Digest Authentication. Depending on the flaw, an attacker could run code remotely.",
+   "remediation": "Install KB5051974 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 216129"
+  },
+  "232615": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the March 2025 cumulative security update, KB5053606, which is linked to 30 CVEs. The fixes include the Remote Desktop Client and Remote Desktop Services. Depending on the flaw, an attacker could run code over the network.",
+   "remediation": "Install KB5053606 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 232615"
+  },
+  "234002": {
+   "action": "fix",
+   "description": "WinRAR before 7.11 does not show the usual Windows security warning when a symbolic link in an archive points to a program. A user may start untrusted code without being warned.",
+   "remediation": "Update WinRAR to 7.11 or later.",
+   "basis": "Tenable plugin record 234002"
+  },
+  "234050": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the April 2025 cumulative security update, KB5055518, which is linked to 60 CVEs. The fixes include the Win32k graphics component and a remote code execution flaw. Depending on the flaw, an attacker could run code or gain higher privileges.",
+   "remediation": "Install KB5055518 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 234050"
+  },
+  "235858": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the May 2025 cumulative security update, KB5058379, which is linked to 34 CVEs. The fixes include the Remote Desktop Gateway and the Routing and Remote Access Service. Depending on the flaw, an attacker could run code over the network or read protected information.",
+   "remediation": "Install KB5058379 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 235858"
+  },
+  "238084": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the June 2025 cumulative security update, KB5060533, which is linked to 34 CVEs. The fixes include the Routing and Remote Access Service and the SMB file sharing client. Depending on the flaw, an attacker could run code over the network or gain higher privileges.",
+   "remediation": "Install KB5060533 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 238084"
+  },
+  "241563": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the July 2025 cumulative security update, KB5062554, which is linked to 74 CVEs. The fixes include the Windows Update Service, the AppX Deployment Service and the TDX network driver. Depending on the flaw, an attacker could gain higher privileges on the device.",
+   "remediation": "Install KB5062554 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 241563"
+  },
+  "242073": {
+   "action": "fix",
+   "description": "WinRAR before 7.12 Beta 1 does not handle file paths inside archives safely. If a user opens a crafted archive, files can be written to unintended folders and lead to code execution.",
+   "remediation": "Update WinRAR to 7.12 or later. Version 7.13 or later is preferable because it also fixes a similar path traversal flaw.",
+   "basis": "Tenable plugin record 242073"
+  },
+  "242639": {
+   "action": "fix",
+   "description": "7-Zip before 25.00 can follow symbolic links in a ZIP file to folders outside the extraction target, and it has further flaws in other archive readers. A crafted archive could place files in unexpected locations and lead to code execution.",
+   "remediation": "Update 7-Zip to 25.00 or later.",
+   "basis": "Tenable plugin record 242639"
+  },
+  "248462": {
+   "action": "fix",
+   "description": "WinRAR for Windows before 7.13 can be tricked by a crafted archive into writing files outside the folder the user selected. An attacker can place a program where Windows will later run it.",
+   "remediation": "Update WinRAR to 7.13 or later. WinRAR does not update itself, so install the new version manually or through software deployment.",
+   "basis": "Tenable plugin record 248462"
+  },
+  "249132": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the August 2025 cumulative security update, KB5063709, which is linked to 43 CVEs. The fixes include the GDI+ graphics library, the Microsoft Graphics Component and Hyper-V. Depending on the flaw, an attacker could run code over the network, gain higher privileges or interrupt service.",
+   "remediation": "Install KB5063709 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 249132"
+  },
+  "249179": {
+   "action": "fix",
+   "description": "7-Zip before 25.01 handles symbolic links less strictly during extraction. A crafted archive could use such links to bypass safety checks and affect files outside the target folder.",
+   "remediation": "Update 7-Zip to 25.01 or later. Avoid the -snld20 command option, which turns off the new protection.",
+   "basis": "Tenable plugin record 249179"
+  },
+  "261804": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the September 2025 cumulative security update, KB5065429, which is linked to 45 CVEs. The fixes include PowerShell, the WinSock driver and auditing support for SMB relay attacks. Depending on the flaw, an attacker could gain higher privileges or relay a user's login to another system.",
+   "remediation": "Install KB5065429 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 261804"
+  },
+  "270379": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the October 2025 cumulative security update, KB5066791, which is linked to 96 CVEs. The fixes include a buffer overflow in the libtiff image library and a Secure Boot bypass. Depending on the flaw, an attacker could run code, gain higher privileges or weaken the startup protection of the device.",
+   "remediation": "Install KB5066791 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates.",
+   "basis": "Tenable plugin record 270379"
+  },
+  "271264": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the October 2025 security update, which is linked to 1 CVE. A flaw in .NET can reveal information that should stay protected.",
+   "remediation": "Install the October 2025 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 271264"
+  },
+  "274787": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the November 2025 cumulative security update, KB5068781, which is linked to 33 CVEs. The fixes include the Routing and Remote Access Service and several information disclosure flaws. Depending on the flaw, an attacker could run code, gain higher privileges or read sensitive information.",
+   "remediation": "Install KB5068781 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 274787"
+  },
+  "277650": {
+   "action": "review",
+   "description": "A service does not offer encryption designed to resist quantum computers. This is not a weakness today, but it matters for long-term confidentiality.",
+   "remediation": "No urgent fix is needed. Include post-quantum support in future upgrade plans.",
+   "basis": "Tenable plugin record 277650"
+  },
+  "277988": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the December 2025 cumulative security update, KB5071546, which is linked to 28 CVEs. The fixes include the Routing and Remote Access Service and the Cloud Files driver. Depending on the flaw, an attacker could run code over the network or gain higher privileges.",
+   "remediation": "Install KB5071546 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 277988"
+  },
+  "283473": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the January 2026 cumulative security update, KB5073724, which is linked to 72 CVEs. The fixes include the Cloud Files driver, remote procedure call handling and an old modem driver shipped with Windows. Depending on the flaw, an attacker could gain higher privileges on the device.",
+   "remediation": "Install KB5073724 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 283473"
+  },
+  "283730": {
+   "action": "fix",
+   "description": "VLC before 3.0.22 contains several flaws that a malicious file or stream can use to crash the player. The vendor does not rule out information leaks or code execution if the flaws are combined.",
+   "remediation": "Update VLC to 3.0.22 or later. This version also covers the older VLC findings on the host.",
+   "basis": "Tenable plugin record 283730"
+  },
+  "298387": {
+   "action": "review",
+   "description": "A service uses encryption that a future large quantum computer could break. Traffic recorded today could be decrypted later, which matters for data that must stay secret for many years.",
+   "remediation": "No urgent fix is needed. Plan a move to post-quantum key exchange as your software vendors add support, starting with long-lived sensitive data.",
+   "basis": "Tenable plugin record 298387"
+  },
+  "298549": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the February 2026 cumulative security update, KB5075912, which is linked to 24 CVEs. The fixes include the MSHTML web engine, the Desktop Window Manager and Hyper-V. Depending on the flaw, an attacker could run code, gain higher privileges or bypass security features.",
+   "remediation": "Install KB5075912 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 298549"
+  },
+  "301772": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the March 2026 cumulative security update, KB5078885, which is linked to 42 CVEs. The fixes include the Print Spooler, the Win32k component and the Broadcast DVR feature. Depending on the flaw, an attacker could run code or gain higher privileges.",
+   "remediation": "Install KB5078885 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 301772"
+  },
+  "302873": {
+   "action": "fix",
+   "description": "The host lacks the full set of protections against Branch History Injection, a processor weakness on Intel systems. Code running locally could use it to infer data from protected memory.",
+   "remediation": "Install current Windows updates and processor firmware, then apply the registry settings in Microsoft's guidance for CVE-2022-0001. Measure performance after the change.",
+   "basis": "Tenable plugin record 302873"
+  },
+  "306450": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the April 2026 cumulative security update, KB5082200, which is linked to 106 CVEs. The fixes include the Internet Key Exchange service, the Windows Shell and the Remote Desktop Client. Depending on the flaw, an attacker could run code over the network or bypass security features.",
+   "remediation": "Install KB5082200 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 306450"
+  },
+  "314353": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the May 2026 cumulative security update, KB5087544, which is linked to 54 CVEs. The fixes include Message Queuing, the TCP/IP network stack and the Win32k graphics component. Depending on the flaw, an attacker could run code locally or from the network.",
+   "remediation": "Install KB5087544 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 314353"
+  },
+  "314930": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the May 2026 security update, which is linked to 1 CVE. A heap overflow in .NET lets a local attacker gain higher privileges.",
+   "remediation": "Install the May 2026 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 314930"
+  },
+  "318786": {
+   "action": "fix",
+   "description": "7-Zip versions from 9.21 up to, but not including, 26.01 mishandle UEFI firmware files. A crafted file can crash the program or reveal leftover memory contents. The same release also fixes a path traversal issue during extraction.",
+   "remediation": "Update 7-Zip to 26.01 or later, and avoid opening firmware images from untrusted sources.",
+   "basis": "Tenable plugin record 318786"
+  },
+  "318787": {
+   "action": "fix",
+   "description": "7-Zip versions from 9.11 up to, but not including, 26.01 can read outside a buffer while handling UDF disc images, which can crash the program. The same release also fixes a path traversal issue that could write files outside the chosen folder.",
+   "remediation": "Update 7-Zip to 26.01 or later.",
+   "basis": "Tenable plugin record 318787"
+  },
+  "318789": {
+   "action": "fix",
+   "description": "7-Zip versions from 9.18 up to, but not including, 26.01 use uninitialised memory while reading SquashFS archives. A crafted archive can crash the program. The same release also fixes a path traversal issue during extraction.",
+   "remediation": "Update 7-Zip to 26.01 or later.",
+   "basis": "Tenable plugin record 318789"
+  },
+  "318790": {
+   "action": "fix",
+   "description": "7-Zip versions from 9.34 up to, but not including, 26.01 can read outside a buffer while processing WIM images and Unix archive symbol tables. Crafted files can crash the program. The same release also fixes a path traversal issue during extraction.",
+   "remediation": "Update 7-Zip to 26.01 or later.",
+   "basis": "Tenable plugin record 318790"
+  },
+  "320195": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the June 2026 cumulative security update, KB5094127, which is linked to 95 CVEs. The fixes include a group of flaws in the Remote Desktop Client and flaws in Windows DNS. Depending on the flaw, an attacker could run code over the network or gain higher privileges.",
+   "remediation": "Install KB5094127 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 320195"
+  },
+  "324932": {
+   "action": "fix",
+   "description": "7-Zip can lose the Windows internet-download marker while extracting a crafted RAR5 archive, because the archive can replace the marker with its own value. The extracted file then opens without the usual security warning.",
+   "remediation": "Update 7-Zip to 26.03 or later. This version also covers the older 7-Zip findings on the host.",
+   "basis": "Tenable plugin record 324932"
+  },
+  "324970": {
+   "action": "fix",
+   "description": "WinRAR before 7.23 does not check the volume number in RAR5 recovery files against the space it reserved. A crafted set of .rev files can write outside that memory, which may allow code execution.",
+   "remediation": "Update WinRAR to 7.23 or later. This version also covers the older WinRAR findings on the host.",
+   "basis": "Tenable plugin record 324970"
+  },
+  "326867": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the July 2026 cumulative security update, KB5099539, which is linked to 312 CVEs. The fixes include Remote Desktop, the FTP service and the secure kernel. Depending on the flaw, an attacker could run code over the network or gain higher privileges.",
+   "remediation": "Install KB5099539 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 326867"
+  },
+  "327608": {
+   "action": "fix",
+   "description": "7-Zip before 26.01 miscalculates a buffer size when it reads certain NTFS disk images. A crafted image can overflow heap memory and may allow an attacker to run code.",
+   "remediation": "Update 7-Zip to 26.01 or later. It has no automatic updater, so deploy the new installer manually or with a management tool.",
+   "basis": "Tenable plugin record 327608"
+  },
+  "329339": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the July 2026 security update, which is linked to 18 CVEs. Flaws in memory handling and resource limits let an attacker interrupt .NET applications, and a protection failure can allow code to run locally.",
+   "remediation": "Install the July 2026 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 329339"
+  },
+  "334619": {
+   "action": "fix",
+   "description": "This Windows 10 host is missing the August 2026 cumulative security update, KB5120249, which is linked to 159 CVEs. The fixes include Active Directory components and the Local Security Authority, which handles logins. Depending on the flaw, an attacker could run code over the network.",
+   "remediation": "Install KB5120249 or a later cumulative update for Windows 10, restart the host and confirm the new build number. Cumulative updates build on each other, so the newest one also closes the older missing updates. Standard support for Windows 10 22H2 ended on 14 October 2025, so this update requires Extended Security Updates. The alternative is a supported Windows release.",
+   "basis": "Tenable plugin record 334619"
+  },
+  "341336": {
+   "action": "fix",
+   "description": "The Microsoft .NET Framework on this host is missing the August 2026 security update, which is linked to 4 CVEs. The fixes cover incorrect authorisation, a path traversal flaw and a memory write error. They can let an attacker gain higher privileges or run code.",
+   "remediation": "Install the August 2026 .NET Framework security update, or a later one, that matches the installed framework and Windows versions. Windows Update selects the right package. Restart the host and test applications that depend on .NET.",
+   "basis": "Tenable plugin record 341336"
+  },
+  "342130": {
+   "action": "none",
+   "description": "The Windows Security app is installed. It shows the status of the antivirus, firewall and other protections.",
+   "remediation": "No fix is needed. Confirm that it reports all protections as active.",
+   "basis": "Tenable plugin record 342130"
+  }
+ }
+}

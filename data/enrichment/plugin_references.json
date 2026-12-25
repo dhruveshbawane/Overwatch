@@ -1,0 +1,6489 @@
+{
+ "sources": {
+  "plugins": "https://www.tenable.com/plugins",
+  "known_exploited": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+  "known_exploited_catalog_version": "2026.12.23",
+  "retrieved": "2026-12-25"
+ },
+ "plugins": {
+  "10028": {
+   "name": "DNS Server BIND version Directive Remote Version Detection",
+   "plugin_updated": "2022-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10028"
+   ]
+  },
+  "10092": {
+   "name": "FTP Server Detection",
+   "plugin_updated": "2023-08-17",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10092"
+   ]
+  },
+  "10107": {
+   "name": "HTTP Server Type and Version",
+   "plugin_updated": "2020-10-30",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10107"
+   ]
+  },
+  "10114": {
+   "name": "ICMP Timestamp Request Remote Date Disclosure",
+   "plugin_updated": "2026-10-16",
+   "cves": [
+    "CVE-1999-0524"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10114"
+   ]
+  },
+  "10150": {
+   "name": "Windows NetBIOS / SMB Remote Host Information Disclosure",
+   "plugin_updated": "2021-02-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10150"
+   ]
+  },
+  "10223": {
+   "name": "RPC portmapper Service Detection",
+   "plugin_updated": "2019-10-04",
+   "cves": [
+    "CVE-1999-0632"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10223"
+   ]
+  },
+  "10263": {
+   "name": "SMTP Server Detection",
+   "plugin_updated": "2020-09-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10263"
+   ]
+  },
+  "10267": {
+   "name": "SSH Server Type and Version Information",
+   "plugin_updated": "2024-07-24",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10267"
+   ]
+  },
+  "10287": {
+   "name": "Traceroute Information",
+   "plugin_updated": "2026-04-27",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10287"
+   ]
+  },
+  "10302": {
+   "name": "Web Server robots.txt Information Disclosure",
+   "plugin_updated": "2026-03-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10302",
+    "http://www.robotstxt.org/orig.html"
+   ]
+  },
+  "10342": {
+   "name": "VNC Software Detection",
+   "plugin_updated": "2017-06-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10342",
+    "https://en.wikipedia.org/wiki/Vnc"
+   ]
+  },
+  "10386": {
+   "name": "Web Server No 404 Error Code Check",
+   "plugin_updated": "2022-06-17",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10386"
+   ]
+  },
+  "10394": {
+   "name": "Microsoft Windows SMB Log In Possible",
+   "plugin_updated": "2026-04-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10394"
+   ]
+  },
+  "10395": {
+   "name": "Microsoft Windows SMB Shares Enumeration",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10395"
+   ]
+  },
+  "10396": {
+   "name": "Microsoft Windows SMB Shares Access",
+   "plugin_updated": "2021-10-04",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10396"
+   ]
+  },
+  "10397": {
+   "name": "Microsoft Windows SMB LanMan Pipe Server Listing Disclosure",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10397"
+   ]
+  },
+  "10400": {
+   "name": "Microsoft Windows SMB Registry Remotely Accessible",
+   "plugin_updated": "2025-12-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10400"
+   ]
+  },
+  "10407": {
+   "name": "X Server Detection",
+   "plugin_updated": "2019-03-05",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10407"
+   ]
+  },
+  "10437": {
+   "name": "NFS Share Export List",
+   "plugin_updated": "2019-10-04",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10437",
+    "http://www.tldp.org/HOWTO/NFS-HOWTO/security.html"
+   ]
+  },
+  "10456": {
+   "name": "Microsoft Windows SMB Service Enumeration",
+   "plugin_updated": "2026-11-18",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10456"
+   ]
+  },
+  "10736": {
+   "name": "DCE Services Enumeration",
+   "plugin_updated": "2021-10-04",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10736"
+   ]
+  },
+  "10785": {
+   "name": "Microsoft Windows SMB NativeLanManager Remote System Information Disclosure",
+   "plugin_updated": "2026-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10785"
+   ]
+  },
+  "10859": {
+   "name": "Microsoft Windows SMB LsaQueryInformationPolicy Function SID Enumeration",
+   "plugin_updated": "2024-01-31",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10859",
+    "http://technet.microsoft.com/en-us/library/bb418944.aspx"
+   ]
+  },
+  "10860": {
+   "name": "SMB Use Host SID to Enumerate Local Users",
+   "plugin_updated": "2023-02-28",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10860"
+   ]
+  },
+  "10863": {
+   "name": "SSL Certificate Information",
+   "plugin_updated": "2021-02-03",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10863"
+   ]
+  },
+  "10881": {
+   "name": "SSH Protocol Versions Supported",
+   "plugin_updated": "2026-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10881"
+   ]
+  },
+  "10902": {
+   "name": "Microsoft Windows 'Administrators' Group User List",
+   "plugin_updated": "2018-05-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10902"
+   ]
+  },
+  "10913": {
+   "name": "Microsoft Windows - Local Users Information : Disabled Accounts",
+   "plugin_updated": "2018-08-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10913"
+   ]
+  },
+  "10914": {
+   "name": "Microsoft Windows - Local Users Information : Never Changed Passwords",
+   "plugin_updated": "2019-07-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10914"
+   ]
+  },
+  "10915": {
+   "name": "Microsoft Windows - Local Users Information : User Has Never Logged In",
+   "plugin_updated": "2018-08-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10915"
+   ]
+  },
+  "10919": {
+   "name": "Open Port Re-check",
+   "plugin_updated": "2023-06-20",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/10919"
+   ]
+  },
+  "11002": {
+   "name": "DNS Server Detection",
+   "plugin_updated": "2017-05-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11002",
+    "https://en.wikipedia.org/wiki/Domain_Name_System"
+   ]
+  },
+  "11011": {
+   "name": "Microsoft Windows SMB Service Detection",
+   "plugin_updated": "2021-02-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11011"
+   ]
+  },
+  "11111": {
+   "name": "RPC Services Enumeration",
+   "plugin_updated": "2011-05-24",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11111"
+   ]
+  },
+  "11153": {
+   "name": "Service Detection (HELP Request)",
+   "plugin_updated": "2024-11-19",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11153"
+   ]
+  },
+  "11154": {
+   "name": "Unknown Service Detection: Banner Retrieval",
+   "plugin_updated": "2022-07-26",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11154"
+   ]
+  },
+  "11156": {
+   "name": "IRC Daemon Version Detection",
+   "plugin_updated": "2016-01-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11156"
+   ]
+  },
+  "11213": {
+   "name": "HTTP TRACE / TRACK Methods Allowed",
+   "plugin_updated": "2024-04-09",
+   "cves": [
+    "CVE-2003-1567",
+    "CVE-2004-2320",
+    "CVE-2010-0386"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11213",
+    "https://download.oracle.com/sunalerts/1000718.1.html",
+    "http://www.apacheweek.com/issues/03-01-24"
+   ]
+  },
+  "11219": {
+   "name": "Nessus SYN scanner",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11219"
+   ]
+  },
+  "11424": {
+   "name": "WebDAV Detection",
+   "plugin_updated": "2011-03-14",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11424"
+   ]
+  },
+  "11457": {
+   "name": "Microsoft Windows SMB Registry : Winlogon Cached Password Weakness",
+   "plugin_updated": "2018-06-05",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11457",
+    "https://technet.microsoft.com/en-us/library/cc957390.aspx"
+   ]
+  },
+  "11819": {
+   "name": "TFTP Daemon Detection",
+   "plugin_updated": "2022-12-28",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11819"
+   ]
+  },
+  "11936": {
+   "name": "OS Identification",
+   "plugin_updated": "2026-12-21",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/11936"
+   ]
+  },
+  "15901": {
+   "name": "SSL Certificate Expiry",
+   "plugin_updated": "2025-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/15901"
+   ]
+  },
+  "16193": {
+   "name": "Antivirus Software Check",
+   "plugin_updated": "2025-05-27",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/16193",
+    "https://www.tenable.com/blog/auditing-anti-virus-products-with-nessus"
+   ]
+  },
+  "17651": {
+   "name": "Microsoft Windows SMB : Obtains the Password Policy",
+   "plugin_updated": "2015-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/17651"
+   ]
+  },
+  "17975": {
+   "name": "Service Detection (GET request)",
+   "plugin_updated": "2021-10-27",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/17975"
+   ]
+  },
+  "18261": {
+   "name": "Apache Banner Linux Distribution Disclosure",
+   "plugin_updated": "2025-03-31",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/18261"
+   ]
+  },
+  "19288": {
+   "name": "VNC Server Security Type Detection",
+   "plugin_updated": "2021-07-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/19288"
+   ]
+  },
+  "19506": {
+   "name": "Nessus Scan Information",
+   "plugin_updated": "2026-12-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/19506"
+   ]
+  },
+  "20007": {
+   "name": "SSL Version 2 and 3 Protocol Detection",
+   "plugin_updated": "2026-04-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/20007",
+    "https://tools.ietf.org/html/rfc7507",
+    "https://tools.ietf.org/html/rfc7568",
+    "https://www.imperialviolet.org/2014/10/14/poodle.html"
+   ]
+  },
+  "20094": {
+   "name": "VMware Virtual Machine Detection",
+   "plugin_updated": "2019-12-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/20094"
+   ]
+  },
+  "20811": {
+   "name": "Microsoft Windows Installed Software Enumeration (credentialed check)",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/20811"
+   ]
+  },
+  "21186": {
+   "name": "AJP Connector Detection",
+   "plugin_updated": "2019-11-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/21186",
+    "http://tomcat.apache.org/connectors-doc/",
+    "http://tomcat.apache.org/connectors-doc/ajp/ajpv13a.html"
+   ]
+  },
+  "21643": {
+   "name": "SSL Cipher Suites Supported",
+   "plugin_updated": "2026-04-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/21643",
+    "https://www.openssl.org/docs/man1.0.2/man1/ciphers.html"
+   ]
+  },
+  "22227": {
+   "name": "RMI Registry Detection",
+   "plugin_updated": "2025-03-19",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/22227",
+    "https://docs.oracle.com/javase/1.5.0/docs/guide/rmi/spec/rmiTOC.html"
+   ]
+  },
+  "22964": {
+   "name": "Service Detection",
+   "plugin_updated": "2026-03-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/22964"
+   ]
+  },
+  "24260": {
+   "name": "HyperText Transfer Protocol (HTTP) Information",
+   "plugin_updated": "2026-08-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/24260"
+   ]
+  },
+  "24269": {
+   "name": "WMI Available",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/24269",
+    "https://docs.microsoft.com/en-us/windows/win32/wmisdk/wmi-start-page"
+   ]
+  },
+  "24270": {
+   "name": "Computer Manufacturer Information (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/24270"
+   ]
+  },
+  "24272": {
+   "name": "Network Interfaces Enumeration (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/24272"
+   ]
+  },
+  "25220": {
+   "name": "TCP/IP Timestamps Supported",
+   "plugin_updated": "2023-10-17",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/25220",
+    "http://www.ietf.org/rfc/rfc1323.txt"
+   ]
+  },
+  "25240": {
+   "name": "Samba Server Detection",
+   "plugin_updated": "2022-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/25240",
+    "https://www.samba.org/"
+   ]
+  },
+  "26024": {
+   "name": "PostgreSQL Server Detection",
+   "plugin_updated": "2026-08-05",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/26024",
+    "https://www.postgresql.org/"
+   ]
+  },
+  "26928": {
+   "name": "SSL Weak Cipher Suites Supported",
+   "plugin_updated": "2021-02-03",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/26928"
+   ]
+  },
+  "31705": {
+   "name": "SSL Anonymous Cipher Suites Supported",
+   "plugin_updated": "2023-10-27",
+   "cves": [
+    "CVE-2007-1858"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/31705"
+   ]
+  },
+  "31852": {
+   "name": "VLC Detection",
+   "plugin_updated": "2026-11-30",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/31852"
+   ]
+  },
+  "32314": {
+   "name": "Debian OpenSSH/OpenSSL Package Random Number Generator Weakness",
+   "plugin_updated": "2024-07-24",
+   "cves": [
+    "CVE-2008-0166"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/32314"
+   ]
+  },
+  "32321": {
+   "name": "Debian OpenSSH/OpenSSL Package Random Number Generator Weakness (SSL check)",
+   "plugin_updated": "2020-11-16",
+   "cves": [
+    "CVE-2008-0166"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/32321"
+   ]
+  },
+  "34096": {
+   "name": "BIOS Info (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/34096"
+   ]
+  },
+  "34097": {
+   "name": "BIOS Info (SMB)",
+   "plugin_updated": "2026-09-28",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/34097"
+   ]
+  },
+  "34220": {
+   "name": "Netstat Portscanner (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/34220",
+    "https://en.wikipedia.org/wiki/Netstat"
+   ]
+  },
+  "34252": {
+   "name": "Microsoft Windows Remote Listeners Enumeration (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/34252"
+   ]
+  },
+  "35371": {
+   "name": "DNS Server hostname.bind Map Hostname Disclosure",
+   "plugin_updated": "2011-09-14",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/35371"
+   ]
+  },
+  "35716": {
+   "name": "Ethernet Card Manufacturer Detection",
+   "plugin_updated": "2020-05-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/35716",
+    "https://standards.ieee.org/faqs/regauth.html"
+   ]
+  },
+  "38153": {
+   "name": "Microsoft Windows Summary of Missing Patches",
+   "plugin_updated": "2019-06-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/38153"
+   ]
+  },
+  "38689": {
+   "name": "Microsoft Windows SMB Last Logged On User Disclosure",
+   "plugin_updated": "2019-09-02",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/38689"
+   ]
+  },
+  "39446": {
+   "name": "Apache Tomcat Detection",
+   "plugin_updated": "2026-01-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/39446",
+    "https://tomcat.apache.org/"
+   ]
+  },
+  "39520": {
+   "name": "Backported Security Patch Detection (SSH)",
+   "plugin_updated": "2026-01-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/39520",
+    "https://access.redhat.com/security/updates/backporting/?sc_cid=3093"
+   ]
+  },
+  "39521": {
+   "name": "Backported Security Patch Detection (WWW)",
+   "plugin_updated": "2026-01-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/39521",
+    "https://access.redhat.com/security/updates/backporting/?sc_cid=3093"
+   ]
+  },
+  "40797": {
+   "name": "Adobe Acrobat Detection",
+   "plugin_updated": "2026-12-09",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40797"
+   ]
+  },
+  "40800": {
+   "name": "Adobe Acrobat < 8.1.2 / 7.1.0 Multiple Vulnerabilities",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2007-5659",
+    "CVE-2007-5663",
+    "CVE-2007-5666",
+    "CVE-2008-0655",
+    "CVE-2008-0667",
+    "CVE-2008-0726",
+    "CVE-2008-2042"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2007-5659",
+     "name": "Adobe Acrobat and Reader Buffer Overflow Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    },
+    {
+     "cve": "CVE-2008-0655",
+     "name": "Adobe Acrobat and Reader Unspecified Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40800",
+    "https://www.adobe.com/support/security/advisories/apsa08-01.html",
+    "https://www.adobe.com/support/security/bulletins/apsb08-13.html"
+   ]
+  },
+  "40801": {
+   "name": "Adobe Acrobat < 7.1.0 / 8.1.2 Unspecified JavaScript Method Handling Arbitrary Code Execution",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2008-2641"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40801",
+    "https://www.adobe.com/support/security/bulletins/apsb08-15.html"
+   ]
+  },
+  "40802": {
+   "name": "Adobe Acrobat < 8.1.3 Multiple Vulnerabilities",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2008-2549",
+    "CVE-2008-2992",
+    "CVE-2008-4812",
+    "CVE-2008-4813",
+    "CVE-2008-4814",
+    "CVE-2008-4816",
+    "CVE-2008-4817",
+    "CVE-2008-5364"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2008-2992",
+     "name": "Adobe Reader and Acrobat Input Validation Vulnerability",
+     "added": "2022-03-03",
+     "due": "2022-03-24"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40802",
+    "https://www.adobe.com/support/security/bulletins/apsb08-19.html"
+   ]
+  },
+  "40804": {
+   "name": "Adobe Acrobat < 9.1.1 / 8.1.5 / 7.1.2 getAnnots() JavaScript Method PDF Handling Memory Corruption (APSB09-06)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2009-1492"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40804",
+    "https://www.adobe.com/support/security/advisories/apsa09-02.html",
+    "http://www.adobe.com/support/security/bulletins/apsb09-06.html"
+   ]
+  },
+  "40805": {
+   "name": "Adobe Acrobat < 9.1.2 / 8.1.6 / 7.1.3 Multiple Vulnerabilities",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2009-0198",
+    "CVE-2009-0509",
+    "CVE-2009-0510",
+    "CVE-2009-0511",
+    "CVE-2009-0512",
+    "CVE-2009-0888",
+    "CVE-2009-0889",
+    "CVE-2009-1855",
+    "CVE-2009-1856",
+    "CVE-2009-1857",
+    "CVE-2009-1858",
+    "CVE-2009-1859",
+    "CVE-2009-1861"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/40805",
+    "http://www.adobe.com/support/security/bulletins/apsb09-07.html"
+   ]
+  },
+  "42088": {
+   "name": "SMTP Service STARTTLS Command Support",
+   "plugin_updated": "2019-03-20",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/42088",
+    "https://en.wikipedia.org/wiki/STARTTLS",
+    "https://tools.ietf.org/html/rfc2487"
+   ]
+  },
+  "42119": {
+   "name": "Adobe Acrobat < 9.2 / 8.1.7 / 7.1.4  Multiple Vulnerabilities (APSB09-15)",
+   "plugin_updated": "2026-05-20",
+   "cves": [
+    "CVE-2007-0045",
+    "CVE-2007-0048",
+    "CVE-2009-2979",
+    "CVE-2009-2980",
+    "CVE-2009-2981",
+    "CVE-2009-2982",
+    "CVE-2009-2983",
+    "CVE-2009-2984",
+    "CVE-2009-2985",
+    "CVE-2009-2986",
+    "CVE-2009-2987",
+    "CVE-2009-2988",
+    "CVE-2009-2989",
+    "CVE-2009-2990",
+    "CVE-2009-2991",
+    "CVE-2009-2992",
+    "CVE-2009-2993",
+    "CVE-2009-2994",
+    "CVE-2009-2995",
+    "CVE-2009-2996",
+    "CVE-2009-2997",
+    "CVE-2009-2998",
+    "CVE-2009-3431",
+    "CVE-2009-3458",
+    "CVE-2009-3459",
+    "CVE-2009-3460",
+    "CVE-2009-3461"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2009-3459",
+     "name": "Adobe Acrobat and Reader Heap-Based Buffer Overflow Vulnerability",
+     "added": "2026-05-20",
+     "due": "2026-06-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/42119",
+    "http://www.adobe.com/support/security/bulletins/apsb09-15.html"
+   ]
+  },
+  "42256": {
+   "name": "NFS Shares World Readable",
+   "plugin_updated": "2024-02-21",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/42256",
+    "http://www.tldp.org/HOWTO/NFS-HOWTO/security.html"
+   ]
+  },
+  "42873": {
+   "name": "SSL Medium Strength Cipher Suites Supported (SWEET32)",
+   "plugin_updated": "2025-02-12",
+   "cves": [
+    "CVE-2016-2183"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/42873",
+    "https://sweet32.info"
+   ]
+  },
+  "43111": {
+   "name": "HTTP Methods Allowed (per directory)",
+   "plugin_updated": "2022-04-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/43111",
+    "https://www.owasp.org/index.php/Test_HTTP_Methods_(OTG-CONFIG-006)"
+   ]
+  },
+  "43875": {
+   "name": "Adobe Acrobat < 9.3 / 8.2  Multiple Vulnerabilities (APSB10-02)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2009-3953",
+    "CVE-2009-3954",
+    "CVE-2009-3955",
+    "CVE-2009-3956",
+    "CVE-2009-3957",
+    "CVE-2009-3958",
+    "CVE-2009-3959",
+    "CVE-2009-4324",
+    "CVE-2010-1278"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2009-3953",
+     "name": "Adobe Acrobat and Reader Universal 3D Remote Code Execution Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    },
+    {
+     "cve": "CVE-2009-4324",
+     "name": "Adobe Acrobat and Reader Use-After-Free Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/43875",
+    "https://www.securityfocus.com/archive/1/510868/30/0/threaded",
+    "https://www.zerodayinitiative.com/advisories/ZDI-10-077/",
+    "http://www.adobe.com/support/security/bulletins/apsb10-02.html"
+   ]
+  },
+  "44401": {
+   "name": "Microsoft Windows SMB Service Config Enumeration",
+   "plugin_updated": "2026-12-07",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/44401"
+   ]
+  },
+  "44643": {
+   "name": "Adobe Acrobat < 9.3.1 / 8.2.1  Multiple Vulnerabilities (APSB10-07)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-0186",
+    "CVE-2010-0188"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2010-0188",
+     "name": "Adobe Reader and Acrobat Arbitrary Code Execution Vulnerability",
+     "added": "2022-03-03",
+     "due": "2022-03-24"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/44643",
+    "http://www.adobe.com/support/security/bulletins/apsb10-07.html"
+   ]
+  },
+  "44871": {
+   "name": "WMI Windows Feature Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/44871",
+    "https://docs.microsoft.com/en-us/windows/desktop/WmiSdk/querying-the-status-of-optional-features",
+    "https://msdn.microsoft.com/en-us/library/cc280268"
+   ]
+  },
+  "45410": {
+   "name": "SSL Certificate 'commonName' Mismatch",
+   "plugin_updated": "2021-03-09",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/45410"
+   ]
+  },
+  "45411": {
+   "name": "SSL Certificate with Wrong Hostname",
+   "plugin_updated": "2026-07-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/45411"
+   ]
+  },
+  "45504": {
+   "name": "Adobe Acrobat < 9.3.2 / 8.2.2  Multiple Vulnerabilities (APSB10-09)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-0190",
+    "CVE-2010-0191",
+    "CVE-2010-0192",
+    "CVE-2010-0193",
+    "CVE-2010-0194",
+    "CVE-2010-0195",
+    "CVE-2010-0196",
+    "CVE-2010-0197",
+    "CVE-2010-0198",
+    "CVE-2010-0199",
+    "CVE-2010-0201",
+    "CVE-2010-0202",
+    "CVE-2010-0203",
+    "CVE-2010-0204",
+    "CVE-2010-1241"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/45504",
+    "http://www.adobe.com/support/security/bulletins/apsb10-09.html"
+   ]
+  },
+  "45590": {
+   "name": "Common Platform Enumeration (CPE)",
+   "plugin_updated": "2026-12-18",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/45590",
+    "http://cpe.mitre.org/",
+    "https://nvd.nist.gov/products/cpe"
+   ]
+  },
+  "47164": {
+   "name": "Adobe Acrobat < 9.3.3 / 8.2.3  Multiple Vulnerabilities (APSB10-15)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-1240",
+    "CVE-2010-1285",
+    "CVE-2010-1295",
+    "CVE-2010-1297",
+    "CVE-2010-2168",
+    "CVE-2010-2201",
+    "CVE-2010-2202",
+    "CVE-2010-2204",
+    "CVE-2010-2205",
+    "CVE-2010-2206",
+    "CVE-2010-2207",
+    "CVE-2010-2208",
+    "CVE-2010-2209",
+    "CVE-2010-2210",
+    "CVE-2010-2211",
+    "CVE-2010-2212"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2010-1297",
+     "name": "Adobe Flash Player Memory Corruption Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/47164",
+    "http://www.adobe.com/support/security/bulletins/apsb10-15.html"
+   ]
+  },
+  "48204": {
+   "name": "Apache HTTP Server Version",
+   "plugin_updated": "2026-01-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48204",
+    "https://httpd.apache.org/"
+   ]
+  },
+  "48243": {
+   "name": "PHP Version Detection",
+   "plugin_updated": "2026-12-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48243"
+   ]
+  },
+  "48337": {
+   "name": "Windows ComputerSystemProduct Enumeration (WMI)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48337"
+   ]
+  },
+  "48374": {
+   "name": "Adobe Acrobat < 9.3.4 / 8.2.4  Multiple Vulnerabilities (APSB10-17)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-0209",
+    "CVE-2010-1240",
+    "CVE-2010-2188",
+    "CVE-2010-2213",
+    "CVE-2010-2214",
+    "CVE-2010-2215",
+    "CVE-2010-2216",
+    "CVE-2010-2862"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48374",
+    "http://www.adobe.com/support/security/bulletins/apsb10-16.html",
+    "http://www.adobe.com/support/security/bulletins/apsb10-17.html"
+   ]
+  },
+  "48763": {
+   "name": "Microsoft Windows 'CWDIllegalInDllSearch' Registry Setting",
+   "plugin_updated": "2019-12-20",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48763"
+   ]
+  },
+  "48942": {
+   "name": "Microsoft Windows SMB Registry : OS Version and Processor Architecture",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/48942"
+   ]
+  },
+  "49172": {
+   "name": "Adobe Acrobat < 9.4 / 8.2.5 Multiple Vulnerabilities (APSB10-21)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-2883",
+    "CVE-2010-2884",
+    "CVE-2010-2888",
+    "CVE-2010-2889",
+    "CVE-2010-2890",
+    "CVE-2010-3619",
+    "CVE-2010-3620",
+    "CVE-2010-3621",
+    "CVE-2010-3622",
+    "CVE-2010-3625",
+    "CVE-2010-3626",
+    "CVE-2010-3627",
+    "CVE-2010-3628",
+    "CVE-2010-3629",
+    "CVE-2010-3630",
+    "CVE-2010-3632",
+    "CVE-2010-3656",
+    "CVE-2010-3657",
+    "CVE-2010-3658"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2010-2883",
+     "name": "Adobe Acrobat and Reader Stack-Based Buffer Overflow Vulnerability",
+     "added": "2022-06-08",
+     "due": "2022-06-22"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/49172",
+    "https://www.adobe.com/support/security/advisories/apsa10-02.html",
+    "http://www.adobe.com/support/security/bulletins/apsb10-21.html"
+   ]
+  },
+  "50845": {
+   "name": "OpenSSL Detection",
+   "plugin_updated": "2020-06-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/50845",
+    "https://www.openssl.org/"
+   ]
+  },
+  "51187": {
+   "name": "WMI Encryptable Volume Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51187"
+   ]
+  },
+  "51192": {
+   "name": "SSL Certificate Cannot Be Trusted",
+   "plugin_updated": "2025-06-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51192",
+    "https://en.wikipedia.org/wiki/X.509",
+    "https://www.itu.int/rec/T-REC-X.509/en"
+   ]
+  },
+  "51351": {
+   "name": "Microsoft .NET Framework Detection",
+   "plugin_updated": "2025-10-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51351",
+    "https://www.microsoft.com/net"
+   ]
+  },
+  "51891": {
+   "name": "SSL Session Resume Supported",
+   "plugin_updated": "2026-04-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51891"
+   ]
+  },
+  "51924": {
+   "name": "Adobe Acrobat < 10.0.1 / 9.4.2 / 8.2.5 Multiple Vulnerabilities (APSB11-03)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2010-4091",
+    "CVE-2011-0558",
+    "CVE-2011-0559",
+    "CVE-2011-0560",
+    "CVE-2011-0561",
+    "CVE-2011-0562",
+    "CVE-2011-0563",
+    "CVE-2011-0564",
+    "CVE-2011-0565",
+    "CVE-2011-0566",
+    "CVE-2011-0567",
+    "CVE-2011-0570",
+    "CVE-2011-0571",
+    "CVE-2011-0572",
+    "CVE-2011-0573",
+    "CVE-2011-0574",
+    "CVE-2011-0575",
+    "CVE-2011-0577",
+    "CVE-2011-0578",
+    "CVE-2011-0585",
+    "CVE-2011-0586",
+    "CVE-2011-0587",
+    "CVE-2011-0588",
+    "CVE-2011-0589",
+    "CVE-2011-0590",
+    "CVE-2011-0591",
+    "CVE-2011-0592",
+    "CVE-2011-0593",
+    "CVE-2011-0594",
+    "CVE-2011-0595",
+    "CVE-2011-0596",
+    "CVE-2011-0598",
+    "CVE-2011-0599",
+    "CVE-2011-0600",
+    "CVE-2011-0602",
+    "CVE-2011-0603",
+    "CVE-2011-0604",
+    "CVE-2011-0606",
+    "CVE-2011-0607",
+    "CVE-2011-0608"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51924",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-065/",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-066/",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-067/"
+   ]
+  },
+  "51988": {
+   "name": "Bind Shell Backdoor Detection",
+   "plugin_updated": "2022-04-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/51988"
+   ]
+  },
+  "52001": {
+   "name": "WMI QuickFixEngineering (QFE) Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/52001"
+   ]
+  },
+  "52611": {
+   "name": "SMTP Service STARTTLS Plaintext Command Injection",
+   "plugin_updated": "2019-03-06",
+   "cves": [
+    "CVE-2011-0411",
+    "CVE-2011-1430",
+    "CVE-2011-1431",
+    "CVE-2011-1432",
+    "CVE-2011-1506",
+    "CVE-2011-2165"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/52611",
+    "https://tools.ietf.org/html/rfc2487"
+   ]
+  },
+  "52703": {
+   "name": "vsftpd Detection",
+   "plugin_updated": "2019-11-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/52703",
+    "http://vsftpd.beasts.org/"
+   ]
+  },
+  "53335": {
+   "name": "RPC portmapper (TCP)",
+   "plugin_updated": "2011-08-29",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/53335"
+   ]
+  },
+  "54615": {
+   "name": "Device Type",
+   "plugin_updated": "2026-10-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/54615"
+   ]
+  },
+  "55143": {
+   "name": "Adobe Acrobat < 10.1 / 9.4.5 / 8.3 Multiple Vulnerabilities (APSB11-16)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2011-2094",
+    "CVE-2011-2095",
+    "CVE-2011-2096",
+    "CVE-2011-2097",
+    "CVE-2011-2098",
+    "CVE-2011-2099",
+    "CVE-2011-2100",
+    "CVE-2011-2101",
+    "CVE-2011-2102",
+    "CVE-2011-2103",
+    "CVE-2011-2104",
+    "CVE-2011-2105"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/55143",
+    "http://www.adobe.com/support/security/bulletins/apsb11-16.html",
+    "http://www.zerodayinitiative.com/advisories/ZDI-11-218",
+    "http://www.zerodayinitiative.com/advisories/ZDI-11-219"
+   ]
+  },
+  "55472": {
+   "name": "Device Hostname",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/55472"
+   ]
+  },
+  "56197": {
+   "name": "Adobe Acrobat < 10.1.1 / 9.4.6 / 8.3.1 Multiple Vulnerabilities (APSB11-21, APSB11-24)",
+   "plugin_updated": "2024-05-31",
+   "cves": [
+    "CVE-2011-2130",
+    "CVE-2011-2134",
+    "CVE-2011-2135",
+    "CVE-2011-2136",
+    "CVE-2011-2137",
+    "CVE-2011-2138",
+    "CVE-2011-2139",
+    "CVE-2011-2140",
+    "CVE-2011-2414",
+    "CVE-2011-2415",
+    "CVE-2011-2416",
+    "CVE-2011-2417",
+    "CVE-2011-2424",
+    "CVE-2011-2425",
+    "CVE-2011-2431",
+    "CVE-2011-2432",
+    "CVE-2011-2433",
+    "CVE-2011-2434",
+    "CVE-2011-2435",
+    "CVE-2011-2436",
+    "CVE-2011-2437",
+    "CVE-2011-2438",
+    "CVE-2011-2439",
+    "CVE-2011-2440",
+    "CVE-2011-2441",
+    "CVE-2011-2442"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/56197",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-282/",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-283/",
+    "https://www.zerodayinitiative.com/advisories/ZDI-11-284/"
+   ]
+  },
+  "56212": {
+   "name": "Adobe Acrobat Unsupported Version Detection",
+   "plugin_updated": "2024-05-31",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/56212",
+    "http://www.adobe.com/support/programs/policies/supported.html"
+   ]
+  },
+  "56468": {
+   "name": "Time of Last System Startup",
+   "plugin_updated": "2018-06-19",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/56468"
+   ]
+  },
+  "56984": {
+   "name": "SSL / TLS Versions Supported",
+   "plugin_updated": "2025-06-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/56984"
+   ]
+  },
+  "57033": {
+   "name": "Microsoft Patch Bulletin Feasibility Check",
+   "plugin_updated": "2021-07-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/57033"
+   ]
+  },
+  "57041": {
+   "name": "SSL Perfect Forward Secrecy Cipher Suites Supported",
+   "plugin_updated": "2021-03-09",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/57041",
+    "https://en.wikipedia.org/wiki/Diffie-Hellman_key_exchange",
+    "https://en.wikipedia.org/wiki/Perfect_forward_secrecy",
+    "https://www.openssl.org/docs/manmaster/man1/ciphers.html"
+   ]
+  },
+  "57582": {
+   "name": "SSL Self-Signed Certificate",
+   "plugin_updated": "2022-06-14",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/57582"
+   ]
+  },
+  "57608": {
+   "name": "SMB Signing not required",
+   "plugin_updated": "2026-10-06",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/57608",
+    "https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html",
+    "http://technet.microsoft.com/en-us/library/cc731957.aspx"
+   ]
+  },
+  "58181": {
+   "name": "Windows DNS Server Enumeration",
+   "plugin_updated": "2026-11-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/58181"
+   ]
+  },
+  "58452": {
+   "name": "Microsoft Windows Startup Software Enumeration",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/58452"
+   ]
+  },
+  "61708": {
+   "name": "VNC Server 'password' Password",
+   "plugin_updated": "2015-09-24",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/61708"
+   ]
+  },
+  "62042": {
+   "name": "SMB QuickFixEngineering (QFE) Enumeration",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/62042"
+   ]
+  },
+  "62563": {
+   "name": "SSL Compression Methods Supported",
+   "plugin_updated": "2022-04-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/62563",
+    "https://tools.ietf.org/html/rfc3749",
+    "https://tools.ietf.org/html/rfc3943",
+    "https://tools.ietf.org/html/rfc5246"
+   ]
+  },
+  "63080": {
+   "name": "Microsoft Windows Mounted Devices",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/63080"
+   ]
+  },
+  "63620": {
+   "name": "Windows Product Key Retrieval",
+   "plugin_updated": "2013-01-18",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/63620"
+   ]
+  },
+  "64582": {
+   "name": "Netstat Connection Information",
+   "plugin_updated": "2026-09-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/64582"
+   ]
+  },
+  "65792": {
+   "name": "VNC Server Unencrypted Communication Detection",
+   "plugin_updated": "2014-03-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/65792"
+   ]
+  },
+  "65821": {
+   "name": "SSL RC4 Cipher Suites Supported (Bar Mitzvah)",
+   "plugin_updated": "2025-05-09",
+   "cves": [
+    "CVE-2013-2566",
+    "CVE-2015-2808"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/65821",
+    "http://cr.yp.to/talks/2013.03.12/slides.pdf",
+    "https://www.imperva.com/docs/HII_Attacking_SSL_when_using_RC4.pdf",
+    "https://www.rc4nomore.com/"
+   ]
+  },
+  "66334": {
+   "name": "Patch Report",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/66334"
+   ]
+  },
+  "70329": {
+   "name": "Microsoft Windows Process Information",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/70329"
+   ]
+  },
+  "70331": {
+   "name": "Microsoft Windows Process Module Information",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/70331"
+   ]
+  },
+  "70544": {
+   "name": "SSL Cipher Block Chaining Cipher Suites Supported",
+   "plugin_updated": "2021-02-03",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/70544",
+    "https://www.openssl.org/~bodo/tls-cbc.txt",
+    "https://www.openssl.org/docs/manmaster/man1/ciphers.html"
+   ]
+  },
+  "70657": {
+   "name": "SSH Algorithms and Languages Supported",
+   "plugin_updated": "2026-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/70657"
+   ]
+  },
+  "70658": {
+   "name": "SSH Server CBC Mode Ciphers Enabled",
+   "plugin_updated": "2026-01-12",
+   "cves": [
+    "CVE-2008-5161"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/70658"
+   ]
+  },
+  "71049": {
+   "name": "SSH Weak MAC Algorithms Enabled",
+   "plugin_updated": "2026-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/71049"
+   ]
+  },
+  "71246": {
+   "name": "Enumerate Local Group Memberships",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/71246"
+   ]
+  },
+  "72367": {
+   "name": "Microsoft Internet Explorer Version Detection",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/72367",
+    "https://support.microsoft.com/en-us/help/17621/internet-explorer-downloads"
+   ]
+  },
+  "72387": {
+   "name": "WinSCP Installed",
+   "plugin_updated": "2026-12-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/72387",
+    "https://winscp.net/eng/index.php"
+   ]
+  },
+  "72482": {
+   "name": "Windows Display Driver Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/72482"
+   ]
+  },
+  "72684": {
+   "name": "Enumerate Users via WMI",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/72684"
+   ]
+  },
+  "72779": {
+   "name": "DNS Server Version Detection",
+   "plugin_updated": "2024-09-24",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/72779"
+   ]
+  },
+  "77668": {
+   "name": "Windows Prefetch Folder",
+   "plugin_updated": "2018-11-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/77668"
+   ]
+  },
+  "77813": {
+   "name": "Adobe Acrobat Help Page XSS",
+   "plugin_updated": "2018-06-27",
+   "cves": [
+    "CVE-2014-5315"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/77813",
+    "http://jvn.jp/en/jp/JVN84376800/index.html"
+   ]
+  },
+  "78479": {
+   "name": "SSLv3 Padding Oracle On Downgraded Legacy Encryption Vulnerability (POODLE)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2014-3566"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/78479",
+    "https://tools.ietf.org/html/draft-ietf-tls-downgrade-scsv-00",
+    "https://www.imperialviolet.org/2014/10/14/poodle.html",
+    "https://www.openssl.org/~bodo/ssl-poodle.pdf"
+   ]
+  },
+  "81606": {
+   "name": "SSL/TLS EXPORT_RSA <= 512-bit Cipher Suites Supported (FREAK)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2015-0204"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/81606",
+    "https://www.openssl.org/news/secadv/20150108.txt"
+   ]
+  },
+  "83738": {
+   "name": "SSL/TLS EXPORT_DHE <= 512-bit Export Cipher Suites Supported (Logjam)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2015-4000"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/83738",
+    "https://weakdh.org/"
+   ]
+  },
+  "84574": {
+   "name": "Backported Security Patch Detection (PHP)",
+   "plugin_updated": "2024-11-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/84574",
+    "https://access.redhat.com/security/updates/backporting/?sc_cid=3093"
+   ]
+  },
+  "86420": {
+   "name": "Ethernet MAC Addresses",
+   "plugin_updated": "2025-06-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/86420"
+   ]
+  },
+  "89058": {
+   "name": "SSL DROWN Attack Vulnerability (Decrypting RSA with Obsolete and Weakened eNcryption)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2016-0800"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/89058",
+    "https://drownattack.com/",
+    "https://drownattack.com/drown-attack-paper.pdf"
+   ]
+  },
+  "90317": {
+   "name": "SSH Weak Algorithms Supported",
+   "plugin_updated": "2026-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/90317",
+    "https://tools.ietf.org/html/rfc4253#section-6.3"
+   ]
+  },
+  "90509": {
+   "name": "Samba Badlock Vulnerability",
+   "plugin_updated": "2025-11-17",
+   "cves": [
+    "CVE-2016-2118"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/90509",
+    "https://www.samba.org/samba/security/CVE-2016-2118.html"
+   ]
+  },
+  "91231": {
+   "name": "7-Zip Installed",
+   "plugin_updated": "2026-12-18",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/91231",
+    "https://www.7-zip.org/"
+   ]
+  },
+  "92364": {
+   "name": "Microsoft Windows Environment Variables",
+   "plugin_updated": "2026-09-14",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92364"
+   ]
+  },
+  "92365": {
+   "name": "Microsoft Windows Hosts File",
+   "plugin_updated": "2020-01-27",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92365"
+   ]
+  },
+  "92366": {
+   "name": "Microsoft Windows Last Boot Time",
+   "plugin_updated": "2018-07-09",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92366"
+   ]
+  },
+  "92367": {
+   "name": "Microsoft Windows PowerShell Execution Policy",
+   "plugin_updated": "2026-09-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92367"
+   ]
+  },
+  "92368": {
+   "name": "Microsoft Windows Scripting Host Settings",
+   "plugin_updated": "2018-05-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92368"
+   ]
+  },
+  "92369": {
+   "name": "Microsoft Windows Time Zone Information",
+   "plugin_updated": "2023-06-06",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92369"
+   ]
+  },
+  "92370": {
+   "name": "Microsoft Windows ARP Table",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92370"
+   ]
+  },
+  "92373": {
+   "name": "Microsoft Windows SMB Sessions",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92373"
+   ]
+  },
+  "92415": {
+   "name": "Application Compatibility Cache",
+   "plugin_updated": "2018-05-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92415",
+    "https://dl.mandiant.com/EE/library/Whitepaper_ShimCacheParser.pdf"
+   ]
+  },
+  "92421": {
+   "name": "Internet Explorer Typed URLs",
+   "plugin_updated": "2024-05-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92421",
+    "https://forensafe.com/blogs/typedurls.html"
+   ]
+  },
+  "92423": {
+   "name": "Windows Explorer Recently Executed Programs",
+   "plugin_updated": "2019-08-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92423"
+   ]
+  },
+  "92424": {
+   "name": "MUICache Program Execution History",
+   "plugin_updated": "2018-05-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92424",
+    "http://windowsir.blogspot.com/2005/12/mystery-of-muicachesolved.html",
+    "http://www.nirsoft.net/utils/muicache_view.html"
+   ]
+  },
+  "92428": {
+   "name": "Recent File History",
+   "plugin_updated": "2018-11-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92428",
+    "https://www.4n6k.com/2014/02/forensics-quickie-pinpointing-recent.html"
+   ]
+  },
+  "92429": {
+   "name": "Recycle Bin Files",
+   "plugin_updated": "2018-11-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92429"
+   ]
+  },
+  "92431": {
+   "name": "User Shell Folders Settings",
+   "plugin_updated": "2018-05-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92431",
+    "https://technet.microsoft.com/en-us/library/cc962613.aspx"
+   ]
+  },
+  "92434": {
+   "name": "User Download Folder Files",
+   "plugin_updated": "2018-05-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92434"
+   ]
+  },
+  "92435": {
+   "name": "UserAssist Execution History",
+   "plugin_updated": "2019-11-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92435",
+    "https://www.nirsoft.net/utils/userassist_view.html"
+   ]
+  },
+  "92436": {
+   "name": "WinRAR History",
+   "plugin_updated": "2018-11-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/92436",
+    "https://www.rarlab.com/"
+   ]
+  },
+  "93962": {
+   "name": "Microsoft Security Rollup Enumeration",
+   "plugin_updated": "2026-03-06",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/93962"
+   ]
+  },
+  "96982": {
+   "name": "Server Message Block (SMB) Protocol Version 1 Enabled (uncredentialed check)",
+   "plugin_updated": "2025-08-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/96982"
+   ]
+  },
+  "99364": {
+   "name": "Microsoft .NET Security Rollup Enumeration",
+   "plugin_updated": "2026-12-09",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/99364"
+   ]
+  },
+  "100871": {
+   "name": "Microsoft Windows SMB Versions Supported (remote check)",
+   "plugin_updated": "2026-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/100871"
+   ]
+  },
+  "103871": {
+   "name": "Microsoft Windows Network Adapters",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/103871"
+   ]
+  },
+  "104743": {
+   "name": "TLS Version 1.0 Protocol Detection",
+   "plugin_updated": "2026-04-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/104743",
+    "https://tools.ietf.org/html/draft-ietf-tls-oldversions-deprecate-00"
+   ]
+  },
+  "104887": {
+   "name": "Samba Version",
+   "plugin_updated": "2019-11-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/104887"
+   ]
+  },
+  "105793": {
+   "name": "VMware Tools Detection",
+   "plugin_updated": "2026-12-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/105793",
+    "https://kb.vmware.com/s/article/340"
+   ]
+  },
+  "106716": {
+   "name": "Microsoft Windows SMB2 and SMB3 Dialects Supported (remote check)",
+   "plugin_updated": "2026-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/106716"
+   ]
+  },
+  "110095": {
+   "name": "Target Credential Issues by Authentication Protocol - No Issues Found",
+   "plugin_updated": "2025-08-28",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/110095"
+   ]
+  },
+  "110723": {
+   "name": "Target Credential Status by Authentication Protocol - No Credentials Provided",
+   "plugin_updated": "2024-04-19",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/110723"
+   ]
+  },
+  "117886": {
+   "name": "OS Security Patch Assessment Not Available",
+   "plugin_updated": "2021-07-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/117886"
+   ]
+  },
+  "117887": {
+   "name": "OS Security Patch Assessment Available",
+   "plugin_updated": "2021-07-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/117887"
+   ]
+  },
+  "118224": {
+   "name": "PostgreSQL STARTTLS Support",
+   "plugin_updated": "2022-04-11",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/118224",
+    "https://www.postgresql.org/docs/9.2/protocol-flow.html#AEN96066",
+    "https://www.postgresql.org/docs/9.2/protocol-message-formats.html"
+   ]
+  },
+  "121479": {
+   "name": "web.config File Information Disclosure",
+   "plugin_updated": "2020-04-27",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/121479"
+   ]
+  },
+  "122422": {
+   "name": "RARLAB WinRAR Installed (Windows)",
+   "plugin_updated": "2026-12-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/122422",
+    "https://www.rarlab.com/"
+   ]
+  },
+  "122448": {
+   "name": "RARLAB WinRAR < 5.70 Beta 1 Multiple Vulnerabilities",
+   "plugin_updated": "2026-03-27",
+   "cves": [
+    "CVE-2018-20250",
+    "CVE-2018-20251",
+    "CVE-2018-20252",
+    "CVE-2018-20253"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2018-20250",
+     "name": "WinRAR Absolute Path Traversal Vulnerability",
+     "added": "2022-02-15",
+     "due": "2022-08-15"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/122448",
+    "https://github.com/Ridter/acefile",
+    "https://research.checkpoint.com/extracting-code-execution-from-winrar/"
+   ]
+  },
+  "125835": {
+   "name": "Microsoft Remote Desktop Connection Installed",
+   "plugin_updated": "2022-10-10",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/125835"
+   ]
+  },
+  "126246": {
+   "name": "VLC < 3.0.7 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2019-12874",
+    "CVE-2019-5439",
+    "CVE-2019-5459",
+    "CVE-2019-5460"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/126246"
+   ]
+  },
+  "128080": {
+   "name": "VLC < 3.0.8 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2019-13602",
+    "CVE-2019-13962",
+    "CVE-2019-14437",
+    "CVE-2019-14438",
+    "CVE-2019-14498",
+    "CVE-2019-14533",
+    "CVE-2019-14534",
+    "CVE-2019-14535",
+    "CVE-2019-14776",
+    "CVE-2019-14777",
+    "CVE-2019-14778",
+    "CVE-2019-14970"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/128080"
+   ]
+  },
+  "131023": {
+   "name": "Windows Defender Installed",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/131023",
+    "https://www.microsoft.com/en-us/windows/comprehensive-security"
+   ]
+  },
+  "134862": {
+   "name": "Apache Tomcat AJP Connector Request Injection (Ghostcat)",
+   "plugin_updated": "2026-12-08",
+   "cves": [
+    "CVE-2020-1745",
+    "CVE-2020-1938"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2020-1938",
+     "name": "Apache Tomcat Improper Privilege Management Vulnerability",
+     "added": "2022-03-03",
+     "due": "2022-03-17"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/134862",
+    "https://access.redhat.com/security/cve/CVE-2020-1745",
+    "https://access.redhat.com/solutions/4851251"
+   ]
+  },
+  "136422": {
+   "name": "VLC < 3.0.9 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2019-19721",
+    "CVE-2020-6071",
+    "CVE-2020-6072",
+    "CVE-2020-6073",
+    "CVE-2020-6077",
+    "CVE-2020-6078",
+    "CVE-2020-6079"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/136422"
+   ]
+  },
+  "136769": {
+   "name": "ISC BIND Service Downgrade / Reflected DoS",
+   "plugin_updated": "2024-03-12",
+   "cves": [
+    "CVE-2020-8616"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/136769",
+    "https://kb.isc.org/docs/cve-2020-8616"
+   ]
+  },
+  "136808": {
+   "name": "ISC BIND Denial of Service",
+   "plugin_updated": "2023-03-23",
+   "cves": [
+    "CVE-2020-8617"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/136808",
+    "https://kb.isc.org/docs/cve-2020-8617"
+   ]
+  },
+  "136969": {
+   "name": "Microsoft Edge Chromium Installed",
+   "plugin_updated": "2026-12-18",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/136969",
+    "https://www.microsoft.com/en-us/edge"
+   ]
+  },
+  "138603": {
+   "name": "Microsoft OneDrive Installed",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/138603"
+   ]
+  },
+  "139785": {
+   "name": "DISM Package List (Windows)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/139785"
+   ]
+  },
+  "139915": {
+   "name": "ISC BIND 9.x < 9.11.22, 9.12.x < 9.16.6, 9.17.x < 9.17.4 DoS",
+   "plugin_updated": "2021-06-03",
+   "cves": [
+    "CVE-2020-8622"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/139915",
+    "https://kb.isc.org/docs/cve-2020-8622"
+   ]
+  },
+  "141118": {
+   "name": "Target Credential Status by Authentication Protocol - Valid Credentials Provided",
+   "plugin_updated": "2024-03-25",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/141118"
+   ]
+  },
+  "146102": {
+   "name": "VLC < 3.0.12 Buffer Overflow",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2020-26664"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/146102"
+   ]
+  },
+  "148541": {
+   "name": "Windows Language Settings Detection",
+   "plugin_updated": "2022-02-01",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/148541"
+   ]
+  },
+  "149334": {
+   "name": "SSH Password Authentication Accepted",
+   "plugin_updated": "2021-05-07",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/149334",
+    "https://tools.ietf.org/html/rfc4252#section-8"
+   ]
+  },
+  "151440": {
+   "name": "Microsoft Windows Print Spooler Service Enabled",
+   "plugin_updated": "2021-07-07",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/151440"
+   ]
+  },
+  "153588": {
+   "name": "SSH SHA-1 HMAC Algorithms Enabled",
+   "plugin_updated": "2022-04-05",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/153588"
+   ]
+  },
+  "153953": {
+   "name": "SSH Weak Key Exchange Algorithms Enabled",
+   "plugin_updated": "2026-01-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/153953",
+    "https://datatracker.ietf.org/doc/html/rfc9142"
+   ]
+  },
+  "155963": {
+   "name": "Windows Printer Driver Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/155963"
+   ]
+  },
+  "156899": {
+   "name": "SSL/TLS Recommended Cipher Suites",
+   "plugin_updated": "2024-02-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/156899",
+    "https://ssl-config.mozilla.org/",
+    "https://wiki.mozilla.org/Security/Server_Side_TLS"
+   ]
+  },
+  "159817": {
+   "name": "Windows Credential Guard Status",
+   "plugin_updated": "2026-09-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/159817"
+   ]
+  },
+  "159929": {
+   "name": "Windows LSA Protection Status",
+   "plugin_updated": "2026-09-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/159929"
+   ]
+  },
+  "160301": {
+   "name": "Link-Local Multicast Name Resolution (LLMNR) Service Detection",
+   "plugin_updated": "2026-10-12",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/160301",
+    "http://technet.microsoft.com/en-us/library/bb878128.aspx"
+   ]
+  },
+  "160486": {
+   "name": "Server Message Block (SMB) Protocol Version Detection",
+   "plugin_updated": "2022-05-04",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/160486"
+   ]
+  },
+  "160576": {
+   "name": "Windows Services Registry ACL",
+   "plugin_updated": "2024-01-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/160576"
+   ]
+  },
+  "161502": {
+   "name": "Microsoft Windows Logged On Users",
+   "plugin_updated": "2026-11-17",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/161502"
+   ]
+  },
+  "161691": {
+   "name": "The Microsoft Windows Support Diagnostic Tool (MSDT) RCE Workaround Detection (CVE-2022-30190)",
+   "plugin_updated": "2022-07-28",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/161691",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30190"
+   ]
+  },
+  "162174": {
+   "name": "Windows Always Installed Elevated Status",
+   "plugin_updated": "2026-09-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/162174"
+   ]
+  },
+  "162560": {
+   "name": "Microsoft Internet Explorer Installed",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/162560",
+    "https://support.microsoft.com/products/internet-explorer"
+   ]
+  },
+  "164690": {
+   "name": "Windows Disabled Command Prompt Enumeration",
+   "plugin_updated": "2026-09-23",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/164690"
+   ]
+  },
+  "166555": {
+   "name": "WinVerifyTrust Signature Validation CVE-2013-3900 Mitigation (EnableCertPaddingCheck)",
+   "plugin_updated": "2025-12-17",
+   "cves": [
+    "CVE-2013-3900"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2013-3900",
+     "name": "Microsoft WinVerifyTrust function Remote Code Execution",
+     "added": "2022-01-10",
+     "due": "2022-07-10"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/166555",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2013-3900"
+   ]
+  },
+  "168980": {
+   "name": "Enumerate the PATH Variables",
+   "plugin_updated": "2026-12-21",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/168980"
+   ]
+  },
+  "171410": {
+   "name": "IP Assignment Method Detection",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/171410"
+   ]
+  },
+  "171860": {
+   "name": "Curl Installed (Windows)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/171860",
+    "https://curl.se/"
+   ]
+  },
+  "171956": {
+   "name": "Windows Enumerate Accounts",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/171956"
+   ]
+  },
+  "177252": {
+   "name": "KB5027215: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (June 2023)",
+   "plugin_updated": "2024-06-17",
+   "cves": [
+    "CVE-2023-24937",
+    "CVE-2023-24938",
+    "CVE-2023-29346",
+    "CVE-2023-29351",
+    "CVE-2023-29352",
+    "CVE-2023-29358",
+    "CVE-2023-29359",
+    "CVE-2023-29360",
+    "CVE-2023-29361",
+    "CVE-2023-29362",
+    "CVE-2023-29363",
+    "CVE-2023-29364",
+    "CVE-2023-29365",
+    "CVE-2023-29366",
+    "CVE-2023-29368",
+    "CVE-2023-29370",
+    "CVE-2023-29371",
+    "CVE-2023-29372",
+    "CVE-2023-29373",
+    "CVE-2023-32008",
+    "CVE-2023-32009",
+    "CVE-2023-32011",
+    "CVE-2023-32012",
+    "CVE-2023-32013",
+    "CVE-2023-32014",
+    "CVE-2023-32015",
+    "CVE-2023-32016",
+    "CVE-2023-32017",
+    "CVE-2023-32019"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-29360",
+     "name": "Microsoft Streaming Service Untrusted Pointer Dereference Vulnerability",
+     "added": "2024-02-29",
+     "due": "2024-03-21"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/177252",
+    "https://support.microsoft.com/help/5027215"
+   ]
+  },
+  "177393": {
+   "name": "Security Updates for Microsoft .NET Framework (June 2023)",
+   "plugin_updated": "2023-08-11",
+   "cves": [
+    "CVE-2023-24895",
+    "CVE-2023-24897",
+    "CVE-2023-24936",
+    "CVE-2023-29326",
+    "CVE-2023-29330",
+    "CVE-2023-29331",
+    "CVE-2023-32030"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/177393",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-24895",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-24897",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-24936"
+   ]
+  },
+  "177397": {
+   "name": "WinSCP < 5.17.10 RCE",
+   "plugin_updated": "2026-04-06",
+   "cves": [
+    "CVE-2021-3331"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/177397",
+    "https://winscp.net/tracker/1943"
+   ]
+  },
+  "178102": {
+   "name": "Microsoft Windows Installed Software Version Enumeration",
+   "plugin_updated": "2024-07-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/178102"
+   ]
+  },
+  "178159": {
+   "name": "KB5028166: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (July 2023)",
+   "plugin_updated": "2024-06-17",
+   "cves": [
+    "CVE-2023-21526",
+    "CVE-2023-21756",
+    "CVE-2023-32034",
+    "CVE-2023-32035",
+    "CVE-2023-32037",
+    "CVE-2023-32038",
+    "CVE-2023-32039",
+    "CVE-2023-32040",
+    "CVE-2023-32041",
+    "CVE-2023-32042",
+    "CVE-2023-32043",
+    "CVE-2023-32044",
+    "CVE-2023-32045",
+    "CVE-2023-32046",
+    "CVE-2023-32049",
+    "CVE-2023-32053",
+    "CVE-2023-32054",
+    "CVE-2023-32055",
+    "CVE-2023-32056",
+    "CVE-2023-32057",
+    "CVE-2023-32085",
+    "CVE-2023-33154",
+    "CVE-2023-33155",
+    "CVE-2023-33164",
+    "CVE-2023-33166",
+    "CVE-2023-33167",
+    "CVE-2023-33168",
+    "CVE-2023-33169",
+    "CVE-2023-33172",
+    "CVE-2023-33173",
+    "CVE-2023-33174",
+    "CVE-2023-35296",
+    "CVE-2023-35297",
+    "CVE-2023-35299",
+    "CVE-2023-35300",
+    "CVE-2023-35302",
+    "CVE-2023-35303",
+    "CVE-2023-35304",
+    "CVE-2023-35305",
+    "CVE-2023-35306",
+    "CVE-2023-35308",
+    "CVE-2023-35309",
+    "CVE-2023-35312",
+    "CVE-2023-35313",
+    "CVE-2023-35314",
+    "CVE-2023-35315",
+    "CVE-2023-35316",
+    "CVE-2023-35318",
+    "CVE-2023-35319",
+    "CVE-2023-35320",
+    "CVE-2023-35324",
+    "CVE-2023-35325",
+    "CVE-2023-35326",
+    "CVE-2023-35328",
+    "CVE-2023-35329",
+    "CVE-2023-35330",
+    "CVE-2023-35332",
+    "CVE-2023-35336",
+    "CVE-2023-35337",
+    "CVE-2023-35338",
+    "CVE-2023-35339",
+    "CVE-2023-35340",
+    "CVE-2023-35341",
+    "CVE-2023-35342",
+    "CVE-2023-35343",
+    "CVE-2023-35347",
+    "CVE-2023-35353",
+    "CVE-2023-35356",
+    "CVE-2023-35357",
+    "CVE-2023-35358",
+    "CVE-2023-35360",
+    "CVE-2023-35361",
+    "CVE-2023-35362",
+    "CVE-2023-35363",
+    "CVE-2023-35364",
+    "CVE-2023-35365",
+    "CVE-2023-35366",
+    "CVE-2023-35367",
+    "CVE-2023-36871",
+    "CVE-2023-36874"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-32046",
+     "name": "Microsoft Windows MSHTML Platform Privilege Escalation Vulnerability",
+     "added": "2023-07-11",
+     "due": "2023-08-01"
+    },
+    {
+     "cve": "CVE-2023-32049",
+     "name": "Microsoft Windows Defender SmartScreen Security Feature Bypass Vulnerability",
+     "added": "2023-07-11",
+     "due": "2023-08-01"
+    },
+    {
+     "cve": "CVE-2023-36874",
+     "name": "Microsoft Windows Error Reporting Service Privilege Escalation Vulnerability",
+     "added": "2023-07-11",
+     "due": "2023-08-01"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/178159",
+    "https://support.microsoft.com/help/5028166"
+   ]
+  },
+  "179497": {
+   "name": "KB5029244: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (August 2023)",
+   "plugin_updated": "2024-11-13",
+   "cves": [
+    "CVE-2023-20569",
+    "CVE-2023-35359",
+    "CVE-2023-35376",
+    "CVE-2023-35377",
+    "CVE-2023-35378",
+    "CVE-2023-35380",
+    "CVE-2023-35381",
+    "CVE-2023-35382",
+    "CVE-2023-35383",
+    "CVE-2023-35384",
+    "CVE-2023-35385",
+    "CVE-2023-35386",
+    "CVE-2023-35387",
+    "CVE-2023-36882",
+    "CVE-2023-36884",
+    "CVE-2023-36889",
+    "CVE-2023-36900",
+    "CVE-2023-36903",
+    "CVE-2023-36904",
+    "CVE-2023-36905",
+    "CVE-2023-36906",
+    "CVE-2023-36907",
+    "CVE-2023-36908",
+    "CVE-2023-36909",
+    "CVE-2023-36910",
+    "CVE-2023-36911",
+    "CVE-2023-36912",
+    "CVE-2023-36913",
+    "CVE-2023-36914",
+    "CVE-2023-38172",
+    "CVE-2023-38184",
+    "CVE-2023-38186",
+    "CVE-2023-38254"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-36884",
+     "name": "Microsoft Windows Search Remote Code Execution Vulnerability",
+     "added": "2023-07-17",
+     "due": "2023-08-29"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/179497",
+    "https://support.microsoft.com/help/5029244"
+   ]
+  },
+  "179664": {
+   "name": "Security Updates for Microsoft .NET Framework (August 2023)",
+   "plugin_updated": "2023-09-15",
+   "cves": [
+    "CVE-2023-36873",
+    "CVE-2023-36899"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/179664",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36873",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36899",
+    "https://support.microsoft.com/en-us/help/5028946"
+   ]
+  },
+  "179947": {
+   "name": "Intel CPUID detection",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/179947",
+    "https://www.intel.com"
+   ]
+  },
+  "180174": {
+   "name": "WinRAR < 6.23 RCE",
+   "plugin_updated": "2026-03-27",
+   "cves": [
+    "CVE-2023-38831",
+    "CVE-2023-40477"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-38831",
+     "name": "RARLAB WinRAR Code Execution Vulnerability",
+     "added": "2023-08-24",
+     "due": "2023-09-14"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/180174",
+    "https://www.rarlab.com/rarnew.htm",
+    "https://www.zerodayinitiative.com/advisories/ZDI-23-1152/"
+   ]
+  },
+  "180360": {
+   "name": "7-Zip < 23.00 Multiple Vulnerabilities",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2023-31102",
+    "CVE-2023-40481"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/180360",
+    "https://www.7-zip.org/history.txt",
+    "https://www.zerodayinitiative.com/advisories/ZDI-23-1164/"
+   ]
+  },
+  "181307": {
+   "name": "KB5030211: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (September 2023)",
+   "plugin_updated": "2024-10-23",
+   "cves": [
+    "CVE-2023-35355",
+    "CVE-2023-36802",
+    "CVE-2023-36803",
+    "CVE-2023-36804",
+    "CVE-2023-36805",
+    "CVE-2023-38139",
+    "CVE-2023-38140",
+    "CVE-2023-38141",
+    "CVE-2023-38142",
+    "CVE-2023-38143",
+    "CVE-2023-38144",
+    "CVE-2023-38147",
+    "CVE-2023-38148",
+    "CVE-2023-38149",
+    "CVE-2023-38160",
+    "CVE-2023-38161"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-36802",
+     "name": "Microsoft Streaming Service Proxy Privilege Escalation Vulnerability",
+     "added": "2023-09-12",
+     "due": "2023-10-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/181307",
+    "https://support.microsoft.com/help/5030211"
+   ]
+  },
+  "181375": {
+   "name": "Security Updates for Microsoft .NET Framework (September 2023)",
+   "plugin_updated": "2023-11-16",
+   "cves": [
+    "CVE-2023-36788",
+    "CVE-2023-36792",
+    "CVE-2023-36793",
+    "CVE-2023-36794",
+    "CVE-2023-36796"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/181375",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36788",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36792",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36793"
+   ]
+  },
+  "181409": {
+   "name": "Curl 7.84 <= 8.2.1 Header DoS (CVE-2023-38039)",
+   "plugin_updated": "2024-10-07",
+   "cves": [
+    "CVE-2023-38039"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/181409",
+    "https://curl.se/docs/CVE-2023-38039.html"
+   ]
+  },
+  "181418": {
+   "name": "OpenSSH Detection",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/181418",
+    "https://www.openssh.com/"
+   ]
+  },
+  "182854": {
+   "name": "KB5031356: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (October 2023)",
+   "plugin_updated": "2024-06-17",
+   "cves": [
+    "CVE-2023-35349",
+    "CVE-2023-36431",
+    "CVE-2023-36434",
+    "CVE-2023-36436",
+    "CVE-2023-36438",
+    "CVE-2023-36557",
+    "CVE-2023-36563",
+    "CVE-2023-36564",
+    "CVE-2023-36567",
+    "CVE-2023-36570",
+    "CVE-2023-36571",
+    "CVE-2023-36572",
+    "CVE-2023-36573",
+    "CVE-2023-36574",
+    "CVE-2023-36575",
+    "CVE-2023-36576",
+    "CVE-2023-36577",
+    "CVE-2023-36578",
+    "CVE-2023-36579",
+    "CVE-2023-36581",
+    "CVE-2023-36582",
+    "CVE-2023-36583",
+    "CVE-2023-36584",
+    "CVE-2023-36585",
+    "CVE-2023-36589",
+    "CVE-2023-36590",
+    "CVE-2023-36591",
+    "CVE-2023-36592",
+    "CVE-2023-36593",
+    "CVE-2023-36594",
+    "CVE-2023-36596",
+    "CVE-2023-36598",
+    "CVE-2023-36602",
+    "CVE-2023-36603",
+    "CVE-2023-36605",
+    "CVE-2023-36606",
+    "CVE-2023-36697",
+    "CVE-2023-36698",
+    "CVE-2023-36701",
+    "CVE-2023-36702",
+    "CVE-2023-36709",
+    "CVE-2023-36710",
+    "CVE-2023-36711",
+    "CVE-2023-36712",
+    "CVE-2023-36713",
+    "CVE-2023-36717",
+    "CVE-2023-36718",
+    "CVE-2023-36720",
+    "CVE-2023-36721",
+    "CVE-2023-36722",
+    "CVE-2023-36723",
+    "CVE-2023-36724",
+    "CVE-2023-36725",
+    "CVE-2023-36726",
+    "CVE-2023-36729",
+    "CVE-2023-36731",
+    "CVE-2023-36732",
+    "CVE-2023-36743",
+    "CVE-2023-36776",
+    "CVE-2023-36902",
+    "CVE-2023-38159",
+    "CVE-2023-38166",
+    "CVE-2023-41765",
+    "CVE-2023-41766",
+    "CVE-2023-41767",
+    "CVE-2023-41768",
+    "CVE-2023-41769",
+    "CVE-2023-41770",
+    "CVE-2023-41771",
+    "CVE-2023-41772",
+    "CVE-2023-41773",
+    "CVE-2023-41774",
+    "CVE-2023-44487"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-36563",
+     "name": "Microsoft WordPad Information Disclosure Vulnerability",
+     "added": "2023-10-10",
+     "due": "2023-10-31"
+    },
+    {
+     "cve": "CVE-2023-36584",
+     "name": "Microsoft Windows Mark of the Web (MOTW) Security Feature Bypass Vulnerability",
+     "added": "2023-11-16",
+     "due": "2023-12-07"
+    },
+    {
+     "cve": "CVE-2023-44487",
+     "name": "HTTP/2 Rapid Reset Attack Vulnerability",
+     "added": "2023-10-10",
+     "due": "2023-10-31"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/182854",
+    "https://support.microsoft.com/help/5031356"
+   ]
+  },
+  "185585": {
+   "name": "KB5032189: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (November 2023)",
+   "plugin_updated": "2026-04-14",
+   "cves": [
+    "CVE-2023-24023",
+    "CVE-2023-36017",
+    "CVE-2023-36025",
+    "CVE-2023-36028",
+    "CVE-2023-36033",
+    "CVE-2023-36036",
+    "CVE-2023-36047",
+    "CVE-2023-36393",
+    "CVE-2023-36394",
+    "CVE-2023-36397",
+    "CVE-2023-36398",
+    "CVE-2023-36400",
+    "CVE-2023-36401",
+    "CVE-2023-36402",
+    "CVE-2023-36403",
+    "CVE-2023-36404",
+    "CVE-2023-36405",
+    "CVE-2023-36408",
+    "CVE-2023-36423",
+    "CVE-2023-36424",
+    "CVE-2023-36425",
+    "CVE-2023-36427",
+    "CVE-2023-36428",
+    "CVE-2023-36705",
+    "CVE-2023-36719",
+    "CVE-2023-38039",
+    "CVE-2023-38545",
+    "CVE-2024-21315"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2023-36025",
+     "name": "Microsoft Windows SmartScreen Security Feature Bypass Vulnerability",
+     "added": "2023-11-14",
+     "due": "2023-12-05"
+    },
+    {
+     "cve": "CVE-2023-36033",
+     "name": "Microsoft Windows Desktop Window Manager (DWM) Core Library Privilege Escalation Vulnerability",
+     "added": "2023-11-14",
+     "due": "2023-12-05"
+    },
+    {
+     "cve": "CVE-2023-36036",
+     "name": "Microsoft Windows Cloud Files Mini Filter Driver Privilege Escalation Vulnerability",
+     "added": "2023-11-14",
+     "due": "2023-12-05"
+    },
+    {
+     "cve": "CVE-2023-36424",
+     "name": "Microsoft Windows Out-of-Bounds Read Vulnerability",
+     "added": "2026-04-13",
+     "due": "2026-04-27"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/185585",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21315",
+    "https://support.microsoft.com/help/5032189"
+   ]
+  },
+  "185887": {
+   "name": "Security Updates for Microsoft .NET Framework (November 2023)",
+   "plugin_updated": "2025-02-04",
+   "cves": [
+    "CVE-2023-36049",
+    "CVE-2023-36560",
+    "CVE-2024-29059"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-29059",
+     "name": "Microsoft .NET Framework Information Disclosure Vulnerability",
+     "added": "2025-02-04",
+     "due": "2025-02-25"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/185887",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36049",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36560",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-29059"
+   ]
+  },
+  "186787": {
+   "name": "KB5033372: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (December 2023)",
+   "plugin_updated": "2025-10-31",
+   "cves": [
+    "CVE-2023-20588",
+    "CVE-2023-21740",
+    "CVE-2023-35628",
+    "CVE-2023-35630",
+    "CVE-2023-35632",
+    "CVE-2023-35639",
+    "CVE-2023-35641",
+    "CVE-2023-35642",
+    "CVE-2023-35644",
+    "CVE-2023-36003",
+    "CVE-2023-36004",
+    "CVE-2023-36005",
+    "CVE-2023-36006",
+    "CVE-2023-36011",
+    "CVE-2023-36696"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/186787",
+    "https://support.microsoft.com/help/5033372"
+   ]
+  },
+  "187318": {
+   "name": "Microsoft Windows Installed",
+   "plugin_updated": "2026-12-16",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/187318",
+    "https://www.microsoft.com/en-us/windows",
+    "https://www.microsoft.com/en-us/windows-server"
+   ]
+  },
+  "187795": {
+   "name": "KB5034122: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (January 2024)",
+   "plugin_updated": "2024-06-17",
+   "cves": [
+    "CVE-2022-35737",
+    "CVE-2024-20652",
+    "CVE-2024-20653",
+    "CVE-2024-20654",
+    "CVE-2024-20657",
+    "CVE-2024-20658",
+    "CVE-2024-20660",
+    "CVE-2024-20661",
+    "CVE-2024-20663",
+    "CVE-2024-20664",
+    "CVE-2024-20666",
+    "CVE-2024-20674",
+    "CVE-2024-20680",
+    "CVE-2024-20681",
+    "CVE-2024-20682",
+    "CVE-2024-20683",
+    "CVE-2024-20687",
+    "CVE-2024-20690",
+    "CVE-2024-20691",
+    "CVE-2024-20692",
+    "CVE-2024-20694",
+    "CVE-2024-20696",
+    "CVE-2024-20698",
+    "CVE-2024-20699",
+    "CVE-2024-20700",
+    "CVE-2024-21305",
+    "CVE-2024-21306",
+    "CVE-2024-21307",
+    "CVE-2024-21310",
+    "CVE-2024-21311",
+    "CVE-2024-21313",
+    "CVE-2024-21314",
+    "CVE-2024-21316",
+    "CVE-2024-21320"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/187795",
+    "https://support.microsoft.com/help/5034122"
+   ]
+  },
+  "187901": {
+   "name": "Security Updates for Microsoft .NET Framework (January 2024)",
+   "plugin_updated": "2024-03-29",
+   "cves": [
+    "CVE-2023-36042",
+    "CVE-2024-0056",
+    "CVE-2024-0057",
+    "CVE-2024-21312"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/187901",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-36042",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-0056",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-0057"
+   ]
+  },
+  "190468": {
+   "name": "KB5034763: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (February 2024)",
+   "plugin_updated": "2025-10-09",
+   "cves": [
+    "CVE-2024-21304",
+    "CVE-2024-21338",
+    "CVE-2024-21339",
+    "CVE-2024-21340",
+    "CVE-2024-21341",
+    "CVE-2024-21343",
+    "CVE-2024-21344",
+    "CVE-2024-21347",
+    "CVE-2024-21348",
+    "CVE-2024-21349",
+    "CVE-2024-21350",
+    "CVE-2024-21351",
+    "CVE-2024-21352",
+    "CVE-2024-21354",
+    "CVE-2024-21355",
+    "CVE-2024-21356",
+    "CVE-2024-21357",
+    "CVE-2024-21358",
+    "CVE-2024-21359",
+    "CVE-2024-21360",
+    "CVE-2024-21361",
+    "CVE-2024-21362",
+    "CVE-2024-21363",
+    "CVE-2024-21365",
+    "CVE-2024-21366",
+    "CVE-2024-21367",
+    "CVE-2024-21368",
+    "CVE-2024-21369",
+    "CVE-2024-21370",
+    "CVE-2024-21371",
+    "CVE-2024-21372",
+    "CVE-2024-21375",
+    "CVE-2024-21377",
+    "CVE-2024-21391",
+    "CVE-2024-21405",
+    "CVE-2024-21406",
+    "CVE-2024-21412",
+    "CVE-2024-21420"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-21338",
+     "name": "Microsoft Windows Kernel Exposed IOCTL with Insufficient Access Control Vulnerability",
+     "added": "2024-03-04",
+     "due": "2024-03-25"
+    },
+    {
+     "cve": "CVE-2024-21351",
+     "name": "Microsoft Windows SmartScreen Security Feature Bypass Vulnerability",
+     "added": "2024-02-13",
+     "due": "2024-03-05"
+    },
+    {
+     "cve": "CVE-2024-21412",
+     "name": "Microsoft Windows Internet Shortcut Files Security Feature Bypass Vulnerability",
+     "added": "2024-02-13",
+     "due": "2024-03-05"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/190468",
+    "https://support.microsoft.com/help/5034763"
+   ]
+  },
+  "191944": {
+   "name": "KB5035845: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (March 2024)",
+   "plugin_updated": "2025-10-22",
+   "cves": [
+    "CVE-2023-28746",
+    "CVE-2024-21407",
+    "CVE-2024-21408",
+    "CVE-2024-21427",
+    "CVE-2024-21429",
+    "CVE-2024-21430",
+    "CVE-2024-21431",
+    "CVE-2024-21432",
+    "CVE-2024-21433",
+    "CVE-2024-21434",
+    "CVE-2024-21436",
+    "CVE-2024-21437",
+    "CVE-2024-21438",
+    "CVE-2024-21439",
+    "CVE-2024-21440",
+    "CVE-2024-21441",
+    "CVE-2024-21442",
+    "CVE-2024-21443",
+    "CVE-2024-21444",
+    "CVE-2024-21445",
+    "CVE-2024-21446",
+    "CVE-2024-21450",
+    "CVE-2024-21451",
+    "CVE-2024-26159",
+    "CVE-2024-26161",
+    "CVE-2024-26162",
+    "CVE-2024-26166",
+    "CVE-2024-26169",
+    "CVE-2024-26170",
+    "CVE-2024-26173",
+    "CVE-2024-26174",
+    "CVE-2024-26176",
+    "CVE-2024-26177",
+    "CVE-2024-26178",
+    "CVE-2024-26181",
+    "CVE-2024-26182"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-26169",
+     "name": "Microsoft Windows Error Reporting Service Improper Privilege Management Vulnerability",
+     "added": "2024-06-13",
+     "due": "2024-07-04"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/191944",
+    "https://support.microsoft.com/help/5035845"
+   ]
+  },
+  "192814": {
+   "name": "Microsoft Windows 10 22H2 SEoL",
+   "plugin_updated": "2025-12-22",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/192814"
+   ]
+  },
+  "192940": {
+   "name": "WinRAR < 7.00 Multiple Vulnerabilities",
+   "plugin_updated": "2026-03-27",
+   "cves": [
+    "CVE-2024-30370",
+    "CVE-2024-36052"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/192940",
+    "https://www.rarlab.com/rarnew.htm",
+    "https://www.zerodayinitiative.com/advisories/ZDI-24-357/"
+   ]
+  },
+  "193090": {
+   "name": "KB5036892: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (April 2024)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2024-20665",
+    "CVE-2024-20669",
+    "CVE-2024-20678",
+    "CVE-2024-20693",
+    "CVE-2024-21447",
+    "CVE-2024-23593",
+    "CVE-2024-23594",
+    "CVE-2024-26158",
+    "CVE-2024-26168",
+    "CVE-2024-26171",
+    "CVE-2024-26172",
+    "CVE-2024-26175",
+    "CVE-2024-26179",
+    "CVE-2024-26180",
+    "CVE-2024-26183",
+    "CVE-2024-26189",
+    "CVE-2024-26194",
+    "CVE-2024-26200",
+    "CVE-2024-26205",
+    "CVE-2024-26207",
+    "CVE-2024-26208",
+    "CVE-2024-26209",
+    "CVE-2024-26210",
+    "CVE-2024-26211",
+    "CVE-2024-26214",
+    "CVE-2024-26217",
+    "CVE-2024-26218",
+    "CVE-2024-26219",
+    "CVE-2024-26220",
+    "CVE-2024-26228",
+    "CVE-2024-26229",
+    "CVE-2024-26230",
+    "CVE-2024-26232",
+    "CVE-2024-26234",
+    "CVE-2024-26237",
+    "CVE-2024-26239",
+    "CVE-2024-26240",
+    "CVE-2024-26241",
+    "CVE-2024-26242",
+    "CVE-2024-26243",
+    "CVE-2024-26244",
+    "CVE-2024-26248",
+    "CVE-2024-26250",
+    "CVE-2024-26252",
+    "CVE-2024-26253",
+    "CVE-2024-26254",
+    "CVE-2024-26255",
+    "CVE-2024-28896",
+    "CVE-2024-28897",
+    "CVE-2024-28898",
+    "CVE-2024-28900",
+    "CVE-2024-28901",
+    "CVE-2024-28902",
+    "CVE-2024-28903",
+    "CVE-2024-28919",
+    "CVE-2024-28920",
+    "CVE-2024-28921",
+    "CVE-2024-28922",
+    "CVE-2024-28923",
+    "CVE-2024-28924",
+    "CVE-2024-28925",
+    "CVE-2024-29050",
+    "CVE-2024-29052",
+    "CVE-2024-29061",
+    "CVE-2024-29062",
+    "CVE-2024-29064",
+    "CVE-2024-29988"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-29988",
+     "name": "Microsoft SmartScreen Prompt Security Feature Bypass Vulnerability",
+     "added": "2024-04-30",
+     "due": "2024-05-21"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/193090",
+    "https://support.microsoft.com/help/5036892"
+   ]
+  },
+  "193217": {
+   "name": "Security Updates for Microsoft .NET Framework (April 2024)",
+   "plugin_updated": "2024-07-12",
+   "cves": [
+    "CVE-2024-21409"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/193217",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21409",
+    "https://support.microsoft.com/en-us/help/5036604",
+    "https://support.microsoft.com/en-us/help/5036608"
+   ]
+  },
+  "193339": {
+   "name": "VLC < 3.0.20 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2023-47359",
+    "CVE-2023-47360"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/193339"
+   ]
+  },
+  "197014": {
+   "name": "KB5037768: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (May 2024)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2024-26238",
+    "CVE-2024-29994",
+    "CVE-2024-29996",
+    "CVE-2024-29997",
+    "CVE-2024-29998",
+    "CVE-2024-29999",
+    "CVE-2024-30000",
+    "CVE-2024-30001",
+    "CVE-2024-30002",
+    "CVE-2024-30003",
+    "CVE-2024-30004",
+    "CVE-2024-30005",
+    "CVE-2024-30006",
+    "CVE-2024-30008",
+    "CVE-2024-30009",
+    "CVE-2024-30012",
+    "CVE-2024-30014",
+    "CVE-2024-30015",
+    "CVE-2024-30016",
+    "CVE-2024-30017",
+    "CVE-2024-30018",
+    "CVE-2024-30020",
+    "CVE-2024-30021",
+    "CVE-2024-30022",
+    "CVE-2024-30023",
+    "CVE-2024-30024",
+    "CVE-2024-30025",
+    "CVE-2024-30027",
+    "CVE-2024-30028",
+    "CVE-2024-30029",
+    "CVE-2024-30031",
+    "CVE-2024-30032",
+    "CVE-2024-30033",
+    "CVE-2024-30034",
+    "CVE-2024-30035",
+    "CVE-2024-30037",
+    "CVE-2024-30038",
+    "CVE-2024-30039",
+    "CVE-2024-30040",
+    "CVE-2024-30049",
+    "CVE-2024-30050",
+    "CVE-2024-30051"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-30040",
+     "name": "Microsoft Windows MSHTML Platform Security Feature Bypass Vulnerability",
+     "added": "2024-05-14",
+     "due": "2024-06-04"
+    },
+    {
+     "cve": "CVE-2024-30051",
+     "name": "Microsoft DWM Core Library Privilege Escalation Vulnerability",
+     "added": "2024-05-14",
+     "due": "2024-06-04"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/197014",
+    "https://support.microsoft.com/help/5037768"
+   ]
+  },
+  "200343": {
+   "name": "KB5039211: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (June 2024)",
+   "plugin_updated": "2026-11-14",
+   "cves": [
+    "CVE-2024-30063",
+    "CVE-2024-30065",
+    "CVE-2024-30066",
+    "CVE-2024-30067",
+    "CVE-2024-30068",
+    "CVE-2024-30069",
+    "CVE-2024-30076",
+    "CVE-2024-30077",
+    "CVE-2024-30078",
+    "CVE-2024-30080",
+    "CVE-2024-30082",
+    "CVE-2024-30084",
+    "CVE-2024-30085",
+    "CVE-2024-30086",
+    "CVE-2024-30087",
+    "CVE-2024-30088",
+    "CVE-2024-30089",
+    "CVE-2024-30090",
+    "CVE-2024-30091",
+    "CVE-2024-30093",
+    "CVE-2024-30094",
+    "CVE-2024-30095",
+    "CVE-2024-30096",
+    "CVE-2024-30097",
+    "CVE-2024-30099",
+    "CVE-2024-35250",
+    "CVE-2024-35265",
+    "CVE-2024-38213"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-30088",
+     "name": "Microsoft Windows Kernel TOCTOU Race Condition Vulnerability",
+     "added": "2024-10-15",
+     "due": "2024-11-05"
+    },
+    {
+     "cve": "CVE-2024-35250",
+     "name": "Microsoft Windows Kernel-Mode Driver Untrusted Pointer Dereference Vulnerability",
+     "added": "2024-12-16",
+     "due": "2025-01-06"
+    },
+    {
+     "cve": "CVE-2024-38213",
+     "name": "Microsoft Windows SmartScreen Security Feature Bypass Vulnerability",
+     "added": "2024-08-13",
+     "due": "2024-09-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/200343",
+    "https://support.microsoft.com/help/5039211"
+   ]
+  },
+  "200493": {
+   "name": "Microsoft Windows Start Menu Software Version Enumeration",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/200493"
+   ]
+  },
+  "201352": {
+   "name": "Canonical Ubuntu Linux SEoL (8.04.x)",
+   "plugin_updated": "2025-03-26",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/201352"
+   ]
+  },
+  "201408": {
+   "name": "Canonical Ubuntu Linux SEoL (14.04.x)",
+   "plugin_updated": "2025-03-26",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/201408"
+   ]
+  },
+  "202037": {
+   "name": "KB5040427: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (July 2024)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2024-21417",
+    "CVE-2024-26184",
+    "CVE-2024-28899",
+    "CVE-2024-30013",
+    "CVE-2024-30071",
+    "CVE-2024-30079",
+    "CVE-2024-30081",
+    "CVE-2024-30098",
+    "CVE-2024-35270",
+    "CVE-2024-3596",
+    "CVE-2024-37969",
+    "CVE-2024-37970",
+    "CVE-2024-37971",
+    "CVE-2024-37972",
+    "CVE-2024-37973",
+    "CVE-2024-37974",
+    "CVE-2024-37975",
+    "CVE-2024-37981",
+    "CVE-2024-37984",
+    "CVE-2024-37986",
+    "CVE-2024-37987",
+    "CVE-2024-37988",
+    "CVE-2024-37989",
+    "CVE-2024-38010",
+    "CVE-2024-38011",
+    "CVE-2024-38013",
+    "CVE-2024-38017",
+    "CVE-2024-38019",
+    "CVE-2024-38022",
+    "CVE-2024-38025",
+    "CVE-2024-38027",
+    "CVE-2024-38028",
+    "CVE-2024-38030",
+    "CVE-2024-38032",
+    "CVE-2024-38033",
+    "CVE-2024-38034",
+    "CVE-2024-38041",
+    "CVE-2024-38043",
+    "CVE-2024-38047",
+    "CVE-2024-38048",
+    "CVE-2024-38049",
+    "CVE-2024-38050",
+    "CVE-2024-38051",
+    "CVE-2024-38052",
+    "CVE-2024-38053",
+    "CVE-2024-38054",
+    "CVE-2024-38055",
+    "CVE-2024-38056",
+    "CVE-2024-38057",
+    "CVE-2024-38058",
+    "CVE-2024-38059",
+    "CVE-2024-38060",
+    "CVE-2024-38061",
+    "CVE-2024-38062",
+    "CVE-2024-38064",
+    "CVE-2024-38065",
+    "CVE-2024-38066",
+    "CVE-2024-38068",
+    "CVE-2024-38069",
+    "CVE-2024-38070",
+    "CVE-2024-38079",
+    "CVE-2024-38085",
+    "CVE-2024-38091",
+    "CVE-2024-38101",
+    "CVE-2024-38102",
+    "CVE-2024-38104",
+    "CVE-2024-38105",
+    "CVE-2024-38112",
+    "CVE-2024-38517",
+    "CVE-2024-39684"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-38112",
+     "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
+     "added": "2024-07-09",
+     "due": "2024-07-30"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/202037",
+    "https://support.microsoft.com/help/5040427"
+   ]
+  },
+  "202304": {
+   "name": "Security Updates for Microsoft .NET Framework (July 2024)",
+   "plugin_updated": "2024-10-11",
+   "cves": [
+    "CVE-2024-38081"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/202304",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38081",
+    "https://support.microsoft.com/en-us/help/5039885",
+    "https://support.microsoft.com/en-us/help/5039895"
+   ]
+  },
+  "204960": {
+   "name": "Windows System Driver Enumeration (Windows)",
+   "plugin_updated": "2026-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/204960"
+   ]
+  },
+  "205312": {
+   "name": "WinSCP < 6.3.3 Key Recovery Attack Vulnerability",
+   "plugin_updated": "2026-04-06",
+   "cves": [
+    "CVE-2024-31497"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/205312"
+   ]
+  },
+  "205452": {
+   "name": "KB5041580: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (August 2024)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2022-2601",
+    "CVE-2022-3775",
+    "CVE-2023-40547",
+    "CVE-2024-21302",
+    "CVE-2024-29995",
+    "CVE-2024-38063",
+    "CVE-2024-38106",
+    "CVE-2024-38107",
+    "CVE-2024-38114",
+    "CVE-2024-38115",
+    "CVE-2024-38116",
+    "CVE-2024-38117",
+    "CVE-2024-38118",
+    "CVE-2024-38122",
+    "CVE-2024-38125",
+    "CVE-2024-38126",
+    "CVE-2024-38127",
+    "CVE-2024-38130",
+    "CVE-2024-38131",
+    "CVE-2024-38132",
+    "CVE-2024-38133",
+    "CVE-2024-38134",
+    "CVE-2024-38136",
+    "CVE-2024-38137",
+    "CVE-2024-38140",
+    "CVE-2024-38141",
+    "CVE-2024-38142",
+    "CVE-2024-38143",
+    "CVE-2024-38144",
+    "CVE-2024-38145",
+    "CVE-2024-38146",
+    "CVE-2024-38147",
+    "CVE-2024-38150",
+    "CVE-2024-38151",
+    "CVE-2024-38152",
+    "CVE-2024-38153",
+    "CVE-2024-38155",
+    "CVE-2024-38178",
+    "CVE-2024-38180",
+    "CVE-2024-38193",
+    "CVE-2024-38196",
+    "CVE-2024-38198",
+    "CVE-2024-38199",
+    "CVE-2024-38215",
+    "CVE-2024-38223"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-38106",
+     "name": "Microsoft Windows Kernel Privilege Escalation Vulnerability",
+     "added": "2024-08-13",
+     "due": "2024-09-03"
+    },
+    {
+     "cve": "CVE-2024-38107",
+     "name": "Microsoft Windows Power Dependency Coordinator Privilege Escalation Vulnerability",
+     "added": "2024-08-13",
+     "due": "2024-09-03"
+    },
+    {
+     "cve": "CVE-2024-38178",
+     "name": "Microsoft Windows Scripting Engine Memory Corruption Vulnerability",
+     "added": "2024-08-13",
+     "due": "2024-09-03"
+    },
+    {
+     "cve": "CVE-2024-38193",
+     "name": "Microsoft Windows Ancillary Function Driver for WinSock Privilege Escalation Vulnerability",
+     "added": "2024-08-13",
+     "due": "2024-09-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/205452",
+    "https://support.microsoft.com/help/5041580"
+   ]
+  },
+  "206449": {
+   "name": "VLC < 3.0.18 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2022-41325"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/206449"
+   ]
+  },
+  "206894": {
+   "name": "KB5043064: Windows 10 Version 21H2 / Windows 10 Version 22H2 Security Update (September 2024)",
+   "plugin_updated": "2025-10-22",
+   "cves": [
+    "CVE-2024-21416",
+    "CVE-2024-30073",
+    "CVE-2024-38014",
+    "CVE-2024-38045",
+    "CVE-2024-38046",
+    "CVE-2024-38119",
+    "CVE-2024-38217",
+    "CVE-2024-38234",
+    "CVE-2024-38235",
+    "CVE-2024-38237",
+    "CVE-2024-38238",
+    "CVE-2024-38239",
+    "CVE-2024-38240",
+    "CVE-2024-38241",
+    "CVE-2024-38242",
+    "CVE-2024-38243",
+    "CVE-2024-38244",
+    "CVE-2024-38245",
+    "CVE-2024-38246",
+    "CVE-2024-38247",
+    "CVE-2024-38248",
+    "CVE-2024-38249",
+    "CVE-2024-38250",
+    "CVE-2024-38252",
+    "CVE-2024-38254",
+    "CVE-2024-38256",
+    "CVE-2024-38257",
+    "CVE-2024-43461",
+    "CVE-2024-43487"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-38014",
+     "name": "Microsoft Windows Installer Improper Privilege Management Vulnerability",
+     "added": "2024-09-10",
+     "due": "2024-10-01"
+    },
+    {
+     "cve": "CVE-2024-38217",
+     "name": "Microsoft Windows Mark of the Web (MOTW) Protection Mechanism Failure Vulnerability",
+     "added": "2024-09-10",
+     "due": "2024-10-01"
+    },
+    {
+     "cve": "CVE-2024-43461",
+     "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
+     "added": "2024-09-16",
+     "due": "2024-10-07"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/206894",
+    "https://support.microsoft.com/help/5043064"
+   ]
+  },
+  "208025": {
+   "name": "VLC < 3.0.21 DoS",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2024-46461"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/208025"
+   ]
+  },
+  "208292": {
+   "name": "KB5044273: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (October 2024)",
+   "plugin_updated": "2024-11-18",
+   "cves": [
+    "CVE-2024-20659",
+    "CVE-2024-30092",
+    "CVE-2024-37976",
+    "CVE-2024-37982",
+    "CVE-2024-37983",
+    "CVE-2024-38149",
+    "CVE-2024-38202",
+    "CVE-2024-43501",
+    "CVE-2024-43502",
+    "CVE-2024-43506",
+    "CVE-2024-43509",
+    "CVE-2024-43511",
+    "CVE-2024-43513",
+    "CVE-2024-43514",
+    "CVE-2024-43515",
+    "CVE-2024-43516",
+    "CVE-2024-43517",
+    "CVE-2024-43518",
+    "CVE-2024-43519",
+    "CVE-2024-43520",
+    "CVE-2024-43523",
+    "CVE-2024-43524",
+    "CVE-2024-43525",
+    "CVE-2024-43526",
+    "CVE-2024-43528",
+    "CVE-2024-43529",
+    "CVE-2024-43532",
+    "CVE-2024-43534",
+    "CVE-2024-43535",
+    "CVE-2024-43536",
+    "CVE-2024-43537",
+    "CVE-2024-43538",
+    "CVE-2024-43540",
+    "CVE-2024-43542",
+    "CVE-2024-43543",
+    "CVE-2024-43546",
+    "CVE-2024-43547",
+    "CVE-2024-43550",
+    "CVE-2024-43551",
+    "CVE-2024-43553",
+    "CVE-2024-43554",
+    "CVE-2024-43555",
+    "CVE-2024-43556",
+    "CVE-2024-43557",
+    "CVE-2024-43558",
+    "CVE-2024-43559",
+    "CVE-2024-43560",
+    "CVE-2024-43561",
+    "CVE-2024-43562",
+    "CVE-2024-43563",
+    "CVE-2024-43565",
+    "CVE-2024-43570",
+    "CVE-2024-43572",
+    "CVE-2024-43573",
+    "CVE-2024-43574",
+    "CVE-2024-43581",
+    "CVE-2024-43582",
+    "CVE-2024-43583",
+    "CVE-2024-43585",
+    "CVE-2024-43599",
+    "CVE-2024-43615",
+    "CVE-2024-6197"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-43572",
+     "name": "Microsoft Windows Management Console Remote Code Execution Vulnerability",
+     "added": "2024-10-08",
+     "due": "2024-10-29"
+    },
+    {
+     "cve": "CVE-2024-43573",
+     "name": "Microsoft Windows MSHTML Platform Spoofing Vulnerability",
+     "added": "2024-10-08",
+     "due": "2024-10-29"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/208292",
+    "https://support.microsoft.com/help/5044273"
+   ]
+  },
+  "208757": {
+   "name": "Security Updates for Microsoft .NET Framework (October 2024)",
+   "plugin_updated": "2025-03-31",
+   "cves": [
+    "CVE-2024-43483",
+    "CVE-2024-43484"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/208757",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-43483",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-43484",
+    "https://support.microsoft.com/en-us/help/5044009"
+   ]
+  },
+  "209231": {
+   "name": "7-Zip < 24.01 Heap-based Buffer Overflow",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2023-52168",
+    "CVE-2023-52169"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/209231",
+    "https://www.openwall.com/lists/oss-security/2024/07/03/10"
+   ]
+  },
+  "209654": {
+   "name": "OS Fingerprints Detected",
+   "plugin_updated": "2025-03-03",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/209654"
+   ]
+  },
+  "210858": {
+   "name": "KB5046613: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (November 2024)",
+   "plugin_updated": "2025-10-22",
+   "cves": [
+    "CVE-2024-38203",
+    "CVE-2024-43449",
+    "CVE-2024-43451",
+    "CVE-2024-43452",
+    "CVE-2024-43530",
+    "CVE-2024-43620",
+    "CVE-2024-43621",
+    "CVE-2024-43622",
+    "CVE-2024-43623",
+    "CVE-2024-43624",
+    "CVE-2024-43626",
+    "CVE-2024-43627",
+    "CVE-2024-43628",
+    "CVE-2024-43629",
+    "CVE-2024-43630",
+    "CVE-2024-43631",
+    "CVE-2024-43634",
+    "CVE-2024-43635",
+    "CVE-2024-43636",
+    "CVE-2024-43637",
+    "CVE-2024-43638",
+    "CVE-2024-43640",
+    "CVE-2024-43641",
+    "CVE-2024-43643",
+    "CVE-2024-43644",
+    "CVE-2024-43646",
+    "CVE-2024-49039",
+    "CVE-2024-49046"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-43451",
+     "name": "Microsoft Windows NTLMv2 Hash Disclosure Spoofing Vulnerability",
+     "added": "2024-11-12",
+     "due": "2024-12-03"
+    },
+    {
+     "cve": "CVE-2024-49039",
+     "name": "Microsoft Windows Task Scheduler Privilege Escalation Vulnerability",
+     "added": "2024-11-12",
+     "due": "2024-12-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/210858",
+    "https://support.microsoft.com/help/5046613"
+   ]
+  },
+  "211725": {
+   "name": "7-Zip < 24.07 RCE (ZDI-24-1532)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2024-11477"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/211725",
+    "https://www.zerodayinitiative.com/advisories/ZDI-24-1532/"
+   ]
+  },
+  "212228": {
+   "name": "KB5048652: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (December 2024)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2024-49072",
+    "CVE-2024-49073",
+    "CVE-2024-49074",
+    "CVE-2024-49075",
+    "CVE-2024-49076",
+    "CVE-2024-49077",
+    "CVE-2024-49078",
+    "CVE-2024-49079",
+    "CVE-2024-49080",
+    "CVE-2024-49081",
+    "CVE-2024-49082",
+    "CVE-2024-49083",
+    "CVE-2024-49084",
+    "CVE-2024-49087",
+    "CVE-2024-49088",
+    "CVE-2024-49089",
+    "CVE-2024-49090",
+    "CVE-2024-49092",
+    "CVE-2024-49094",
+    "CVE-2024-49095",
+    "CVE-2024-49096",
+    "CVE-2024-49097",
+    "CVE-2024-49098",
+    "CVE-2024-49099",
+    "CVE-2024-49101",
+    "CVE-2024-49102",
+    "CVE-2024-49103",
+    "CVE-2024-49104",
+    "CVE-2024-49105",
+    "CVE-2024-49107",
+    "CVE-2024-49109",
+    "CVE-2024-49110",
+    "CVE-2024-49111",
+    "CVE-2024-49112",
+    "CVE-2024-49113",
+    "CVE-2024-49114",
+    "CVE-2024-49118",
+    "CVE-2024-49121",
+    "CVE-2024-49122",
+    "CVE-2024-49123",
+    "CVE-2024-49124",
+    "CVE-2024-49126",
+    "CVE-2024-49127",
+    "CVE-2024-49132",
+    "CVE-2024-49138"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2024-49138",
+     "name": "Microsoft Windows Common Log File System (CLFS) Driver Heap-Based Buffer Overflow Vulnerability",
+     "added": "2024-12-10",
+     "due": "2024-12-31"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/212228",
+    "https://support.microsoft.com/help/5048652"
+   ]
+  },
+  "214121": {
+   "name": "KB5049981: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (January 2025)",
+   "plugin_updated": "2025-10-22",
+   "cves": [
+    "CVE-2024-7344",
+    "CVE-2025-21189",
+    "CVE-2025-21202",
+    "CVE-2025-21207",
+    "CVE-2025-21210",
+    "CVE-2025-21211",
+    "CVE-2025-21213",
+    "CVE-2025-21214",
+    "CVE-2025-21215",
+    "CVE-2025-21217",
+    "CVE-2025-21219",
+    "CVE-2025-21220",
+    "CVE-2025-21223",
+    "CVE-2025-21224",
+    "CVE-2025-21226",
+    "CVE-2025-21227",
+    "CVE-2025-21228",
+    "CVE-2025-21229",
+    "CVE-2025-21230",
+    "CVE-2025-21231",
+    "CVE-2025-21232",
+    "CVE-2025-21233",
+    "CVE-2025-21234",
+    "CVE-2025-21235",
+    "CVE-2025-21236",
+    "CVE-2025-21237",
+    "CVE-2025-21238",
+    "CVE-2025-21239",
+    "CVE-2025-21240",
+    "CVE-2025-21241",
+    "CVE-2025-21242",
+    "CVE-2025-21243",
+    "CVE-2025-21244",
+    "CVE-2025-21245",
+    "CVE-2025-21246",
+    "CVE-2025-21248",
+    "CVE-2025-21249",
+    "CVE-2025-21250",
+    "CVE-2025-21251",
+    "CVE-2025-21252",
+    "CVE-2025-21255",
+    "CVE-2025-21256",
+    "CVE-2025-21257",
+    "CVE-2025-21258",
+    "CVE-2025-21260",
+    "CVE-2025-21261",
+    "CVE-2025-21263",
+    "CVE-2025-21265",
+    "CVE-2025-21266",
+    "CVE-2025-21268",
+    "CVE-2025-21269",
+    "CVE-2025-21270",
+    "CVE-2025-21271",
+    "CVE-2025-21272",
+    "CVE-2025-21273",
+    "CVE-2025-21274",
+    "CVE-2025-21275",
+    "CVE-2025-21276",
+    "CVE-2025-21277",
+    "CVE-2025-21278",
+    "CVE-2025-21280",
+    "CVE-2025-21281",
+    "CVE-2025-21282",
+    "CVE-2025-21284",
+    "CVE-2025-21285",
+    "CVE-2025-21286",
+    "CVE-2025-21287",
+    "CVE-2025-21288",
+    "CVE-2025-21289",
+    "CVE-2025-21290",
+    "CVE-2025-21291",
+    "CVE-2025-21292",
+    "CVE-2025-21293",
+    "CVE-2025-21294",
+    "CVE-2025-21295",
+    "CVE-2025-21296",
+    "CVE-2025-21298",
+    "CVE-2025-21299",
+    "CVE-2025-21300",
+    "CVE-2025-21301",
+    "CVE-2025-21302",
+    "CVE-2025-21303",
+    "CVE-2025-21304",
+    "CVE-2025-21305",
+    "CVE-2025-21306",
+    "CVE-2025-21307",
+    "CVE-2025-21308",
+    "CVE-2025-21310",
+    "CVE-2025-21312",
+    "CVE-2025-21314",
+    "CVE-2025-21316",
+    "CVE-2025-21317",
+    "CVE-2025-21318",
+    "CVE-2025-21319",
+    "CVE-2025-21320",
+    "CVE-2025-21321",
+    "CVE-2025-21323",
+    "CVE-2025-21324",
+    "CVE-2025-21325",
+    "CVE-2025-21327",
+    "CVE-2025-21328",
+    "CVE-2025-21329",
+    "CVE-2025-21330",
+    "CVE-2025-21331",
+    "CVE-2025-21332",
+    "CVE-2025-21333",
+    "CVE-2025-21334",
+    "CVE-2025-21335",
+    "CVE-2025-21336",
+    "CVE-2025-21338",
+    "CVE-2025-21339",
+    "CVE-2025-21340",
+    "CVE-2025-21341",
+    "CVE-2025-21374",
+    "CVE-2025-21378",
+    "CVE-2025-21382",
+    "CVE-2025-21389",
+    "CVE-2025-21409",
+    "CVE-2025-21411",
+    "CVE-2025-21413",
+    "CVE-2025-21417"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-21333",
+     "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Heap-based Buffer Overflow Vulnerability",
+     "added": "2025-01-14",
+     "due": "2025-02-04"
+    },
+    {
+     "cve": "CVE-2025-21334",
+     "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Use-After-Free Vulnerability",
+     "added": "2025-01-14",
+     "due": "2025-02-04"
+    },
+    {
+     "cve": "CVE-2025-21335",
+     "name": "Microsoft Windows Hyper-V NT Kernel Integration VSP Use-After-Free Vulnerability",
+     "added": "2025-01-14",
+     "due": "2025-02-04"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/214121",
+    "https://support.microsoft.com/help/5049981"
+   ]
+  },
+  "214274": {
+   "name": "Security Updates for Microsoft .NET Framework (January 2025)",
+   "plugin_updated": "2025-04-09",
+   "cves": [
+    "CVE-2025-21176"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/214274",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-21176",
+    "https://support.microsoft.com/en-us/help/5049614",
+    "https://support.microsoft.com/en-us/help/5049618"
+   ]
+  },
+  "214542": {
+   "name": "7-Zip < 24.09 (ZDI-25-045)",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2025-0411"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-0411",
+     "name": "7-Zip Mark of the Web Bypass Vulnerability",
+     "added": "2025-02-06",
+     "due": "2025-02-27"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/214542",
+    "https://www.zerodayinitiative.com/advisories/ZDI-25-045/"
+   ]
+  },
+  "216129": {
+   "name": "KB5051974: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (February 2025)",
+   "plugin_updated": "2025-10-06",
+   "cves": [
+    "CVE-2025-21181",
+    "CVE-2025-21184",
+    "CVE-2025-21190",
+    "CVE-2025-21200",
+    "CVE-2025-21201",
+    "CVE-2025-21212",
+    "CVE-2025-21216",
+    "CVE-2025-21254",
+    "CVE-2025-21337",
+    "CVE-2025-21347",
+    "CVE-2025-21349",
+    "CVE-2025-21350",
+    "CVE-2025-21351",
+    "CVE-2025-21352",
+    "CVE-2025-21358",
+    "CVE-2025-21359",
+    "CVE-2025-21367",
+    "CVE-2025-21368",
+    "CVE-2025-21369",
+    "CVE-2025-21371",
+    "CVE-2025-21373",
+    "CVE-2025-21375",
+    "CVE-2025-21376",
+    "CVE-2025-21377",
+    "CVE-2025-21391",
+    "CVE-2025-21406",
+    "CVE-2025-21407",
+    "CVE-2025-21414",
+    "CVE-2025-21418",
+    "CVE-2025-21419",
+    "CVE-2025-21420"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-21391",
+     "name": "Microsoft Windows Storage Link Following Vulnerability",
+     "added": "2025-02-11",
+     "due": "2025-03-04"
+    },
+    {
+     "cve": "CVE-2025-21418",
+     "name": "Microsoft Windows Ancillary Function Driver for WinSock Heap-Based Buffer Overflow Vulnerability",
+     "added": "2025-02-11",
+     "due": "2025-03-04"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/216129",
+    "https://support.microsoft.com/help/5051974"
+   ]
+  },
+  "232615": {
+   "name": "KB5053606: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (March 2025)",
+   "plugin_updated": "2025-09-17",
+   "cves": [
+    "CVE-2024-9157",
+    "CVE-2025-21180",
+    "CVE-2025-21247",
+    "CVE-2025-24035",
+    "CVE-2025-24044",
+    "CVE-2025-24046",
+    "CVE-2025-24048",
+    "CVE-2025-24050",
+    "CVE-2025-24051",
+    "CVE-2025-24054",
+    "CVE-2025-24055",
+    "CVE-2025-24056",
+    "CVE-2025-24059",
+    "CVE-2025-24061",
+    "CVE-2025-24066",
+    "CVE-2025-24067",
+    "CVE-2025-24071",
+    "CVE-2025-24072",
+    "CVE-2025-24984",
+    "CVE-2025-24985",
+    "CVE-2025-24987",
+    "CVE-2025-24988",
+    "CVE-2025-24991",
+    "CVE-2025-24992",
+    "CVE-2025-24993",
+    "CVE-2025-24995",
+    "CVE-2025-24996",
+    "CVE-2025-24997",
+    "CVE-2025-26633",
+    "CVE-2025-26645"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-24054",
+     "name": "Microsoft Windows NTLM Hash Disclosure Spoofing Vulnerability",
+     "added": "2025-04-17",
+     "due": "2025-05-08"
+    },
+    {
+     "cve": "CVE-2025-24984",
+     "name": "Microsoft Windows NTFS Information Disclosure Vulnerability",
+     "added": "2025-03-11",
+     "due": "2025-04-01"
+    },
+    {
+     "cve": "CVE-2025-24985",
+     "name": "Microsoft Windows Fast FAT File System Driver Integer Overflow Vulnerability",
+     "added": "2025-03-11",
+     "due": "2025-04-01"
+    },
+    {
+     "cve": "CVE-2025-24991",
+     "name": "Microsoft Windows NTFS Out-Of-Bounds Read Vulnerability",
+     "added": "2025-03-11",
+     "due": "2025-04-01"
+    },
+    {
+     "cve": "CVE-2025-24993",
+     "name": "Microsoft Windows NTFS Heap-Based Buffer Overflow Vulnerability",
+     "added": "2025-03-11",
+     "due": "2025-04-01"
+    },
+    {
+     "cve": "CVE-2025-26633",
+     "name": "Microsoft Windows Management Console (MMC) Improper Neutralization Vulnerability",
+     "added": "2025-03-11",
+     "due": "2025-04-01"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/232615",
+    "https://support.microsoft.com/help/5053606"
+   ]
+  },
+  "234002": {
+   "name": "WinRAR < 7.11 Mark of the Web Bypass (CVE-2025-31334)",
+   "plugin_updated": "2026-01-21",
+   "cves": [
+    "CVE-2025-31334"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/234002",
+    "https://jvn.jp/en/jp/JVN59547048/",
+    "https://www.rarlab.com/rarnew.htm"
+   ]
+  },
+  "234050": {
+   "name": "KB5055518: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (April 2025)",
+   "plugin_updated": "2025-09-17",
+   "cves": [
+    "CVE-2025-21191",
+    "CVE-2025-21197",
+    "CVE-2025-21204",
+    "CVE-2025-21205",
+    "CVE-2025-21221",
+    "CVE-2025-21222",
+    "CVE-2025-24058",
+    "CVE-2025-24060",
+    "CVE-2025-24062",
+    "CVE-2025-24073",
+    "CVE-2025-24074",
+    "CVE-2025-26635",
+    "CVE-2025-26637",
+    "CVE-2025-26639",
+    "CVE-2025-26640",
+    "CVE-2025-26641",
+    "CVE-2025-26644",
+    "CVE-2025-26648",
+    "CVE-2025-26663",
+    "CVE-2025-26665",
+    "CVE-2025-26666",
+    "CVE-2025-26668",
+    "CVE-2025-26669",
+    "CVE-2025-26670",
+    "CVE-2025-26672",
+    "CVE-2025-26673",
+    "CVE-2025-26674",
+    "CVE-2025-26675",
+    "CVE-2025-26678",
+    "CVE-2025-26679",
+    "CVE-2025-26681",
+    "CVE-2025-26686",
+    "CVE-2025-26687",
+    "CVE-2025-26688",
+    "CVE-2025-27467",
+    "CVE-2025-27469",
+    "CVE-2025-27471",
+    "CVE-2025-27473",
+    "CVE-2025-27476",
+    "CVE-2025-27477",
+    "CVE-2025-27478",
+    "CVE-2025-27481",
+    "CVE-2025-27484",
+    "CVE-2025-27487",
+    "CVE-2025-27490",
+    "CVE-2025-27491",
+    "CVE-2025-27727",
+    "CVE-2025-27729",
+    "CVE-2025-27730",
+    "CVE-2025-27731",
+    "CVE-2025-27732",
+    "CVE-2025-27735",
+    "CVE-2025-27736",
+    "CVE-2025-27737",
+    "CVE-2025-27738",
+    "CVE-2025-27739",
+    "CVE-2025-27742",
+    "CVE-2025-29809",
+    "CVE-2025-29810",
+    "CVE-2025-29824"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-29824",
+     "name": "Microsoft Windows Common Log File System (CLFS) Driver Use-After-Free Vulnerability",
+     "added": "2025-04-08",
+     "due": "2025-04-29"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/234050",
+    "https://support.microsoft.com/help/5055518"
+   ]
+  },
+  "235858": {
+   "name": "KB5058379: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (May 2025)",
+   "plugin_updated": "2025-09-17",
+   "cves": [
+    "CVE-2025-24063",
+    "CVE-2025-27468",
+    "CVE-2025-29829",
+    "CVE-2025-29830",
+    "CVE-2025-29832",
+    "CVE-2025-29833",
+    "CVE-2025-29835",
+    "CVE-2025-29836",
+    "CVE-2025-29837",
+    "CVE-2025-29839",
+    "CVE-2025-29840",
+    "CVE-2025-29841",
+    "CVE-2025-29842",
+    "CVE-2025-29954",
+    "CVE-2025-29956",
+    "CVE-2025-29957",
+    "CVE-2025-29958",
+    "CVE-2025-29959",
+    "CVE-2025-29960",
+    "CVE-2025-29961",
+    "CVE-2025-29962",
+    "CVE-2025-29963",
+    "CVE-2025-29964",
+    "CVE-2025-29966",
+    "CVE-2025-29967",
+    "CVE-2025-29969",
+    "CVE-2025-29974",
+    "CVE-2025-30385",
+    "CVE-2025-30388",
+    "CVE-2025-30397",
+    "CVE-2025-30400",
+    "CVE-2025-32701",
+    "CVE-2025-32706",
+    "CVE-2025-32709"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-30397",
+     "name": "Microsoft Windows Scripting Engine Type Confusion Vulnerability",
+     "added": "2025-05-13",
+     "due": "2025-06-03"
+    },
+    {
+     "cve": "CVE-2025-30400",
+     "name": "Microsoft Windows DWM Core Library Use-After-Free Vulnerability",
+     "added": "2025-05-13",
+     "due": "2025-06-03"
+    },
+    {
+     "cve": "CVE-2025-32701",
+     "name": "Microsoft Windows Common Log File System (CLFS) Driver Use-After-Free Vulnerability",
+     "added": "2025-05-13",
+     "due": "2025-06-03"
+    },
+    {
+     "cve": "CVE-2025-32706",
+     "name": "Microsoft Windows Common Log File System (CLFS) Driver Heap-Based Buffer Overflow Vulnerability",
+     "added": "2025-05-13",
+     "due": "2025-06-03"
+    },
+    {
+     "cve": "CVE-2025-32709",
+     "name": "Microsoft Windows Ancillary Function Driver for WinSock Use-After-Free Vulnerability",
+     "added": "2025-05-13",
+     "due": "2025-06-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/235858",
+    "https://support.microsoft.com/help/5058379"
+   ]
+  },
+  "238084": {
+   "name": "KB5060533: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (June 2025)",
+   "plugin_updated": "2026-11-14",
+   "cves": [
+    "CVE-2025-24065",
+    "CVE-2025-24068",
+    "CVE-2025-24069",
+    "CVE-2025-3052",
+    "CVE-2025-32712",
+    "CVE-2025-32713",
+    "CVE-2025-32714",
+    "CVE-2025-32715",
+    "CVE-2025-32716",
+    "CVE-2025-32718",
+    "CVE-2025-32719",
+    "CVE-2025-32720",
+    "CVE-2025-32721",
+    "CVE-2025-32722",
+    "CVE-2025-32724",
+    "CVE-2025-33052",
+    "CVE-2025-33053",
+    "CVE-2025-33055",
+    "CVE-2025-33056",
+    "CVE-2025-33057",
+    "CVE-2025-33058",
+    "CVE-2025-33059",
+    "CVE-2025-33060",
+    "CVE-2025-33061",
+    "CVE-2025-33062",
+    "CVE-2025-33063",
+    "CVE-2025-33064",
+    "CVE-2025-33065",
+    "CVE-2025-33066",
+    "CVE-2025-33067",
+    "CVE-2025-33070",
+    "CVE-2025-33073",
+    "CVE-2025-33075",
+    "CVE-2025-47160"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-33053",
+     "name": "Microsoft Windows External Control of File Name or Path Vulnerability",
+     "added": "2025-06-10",
+     "due": "2025-07-01"
+    },
+    {
+     "cve": "CVE-2025-33073",
+     "name": "Microsoft Windows SMB Client Improper Access Control Vulnerability",
+     "added": "2025-10-20",
+     "due": "2025-11-10"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/238084",
+    "https://support.microsoft.com/help/5060533"
+   ]
+  },
+  "241563": {
+   "name": "KB5062554: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (July 2025)",
+   "plugin_updated": "2025-10-29",
+   "cves": [
+    "CVE-2025-36350",
+    "CVE-2025-36357",
+    "CVE-2025-47159",
+    "CVE-2025-47971",
+    "CVE-2025-47972",
+    "CVE-2025-47973",
+    "CVE-2025-47975",
+    "CVE-2025-47976",
+    "CVE-2025-47980",
+    "CVE-2025-47981",
+    "CVE-2025-47982",
+    "CVE-2025-47984",
+    "CVE-2025-47985",
+    "CVE-2025-47986",
+    "CVE-2025-47987",
+    "CVE-2025-47991",
+    "CVE-2025-47996",
+    "CVE-2025-47999",
+    "CVE-2025-48000",
+    "CVE-2025-48001",
+    "CVE-2025-48003",
+    "CVE-2025-48799",
+    "CVE-2025-48800",
+    "CVE-2025-48803",
+    "CVE-2025-48804",
+    "CVE-2025-48805",
+    "CVE-2025-48806",
+    "CVE-2025-48808",
+    "CVE-2025-48811",
+    "CVE-2025-48814",
+    "CVE-2025-48815",
+    "CVE-2025-48816",
+    "CVE-2025-48817",
+    "CVE-2025-48818",
+    "CVE-2025-48819",
+    "CVE-2025-48820",
+    "CVE-2025-48821",
+    "CVE-2025-48822",
+    "CVE-2025-48823",
+    "CVE-2025-49658",
+    "CVE-2025-49659",
+    "CVE-2025-49660",
+    "CVE-2025-49661",
+    "CVE-2025-49664",
+    "CVE-2025-49665",
+    "CVE-2025-49667",
+    "CVE-2025-49675",
+    "CVE-2025-49678",
+    "CVE-2025-49679",
+    "CVE-2025-49680",
+    "CVE-2025-49682",
+    "CVE-2025-49683",
+    "CVE-2025-49684",
+    "CVE-2025-49685",
+    "CVE-2025-49686",
+    "CVE-2025-49687",
+    "CVE-2025-49689",
+    "CVE-2025-49690",
+    "CVE-2025-49691",
+    "CVE-2025-49721",
+    "CVE-2025-49722",
+    "CVE-2025-49723",
+    "CVE-2025-49724",
+    "CVE-2025-49725",
+    "CVE-2025-49726",
+    "CVE-2025-49727",
+    "CVE-2025-49730",
+    "CVE-2025-49732",
+    "CVE-2025-49733",
+    "CVE-2025-49740",
+    "CVE-2025-49742",
+    "CVE-2025-49744",
+    "CVE-2025-49760",
+    "CVE-2025-55230"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/241563",
+    "https://support.microsoft.com/help/5062554"
+   ]
+  },
+  "242073": {
+   "name": "RARLAB WinRAR < 7.12 Beta 1 Directory Traversal Remote Code Execution (CVE-2025-6218)",
+   "plugin_updated": "2026-01-21",
+   "cves": [
+    "CVE-2025-6218"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-6218",
+     "name": "RARLAB WinRAR Path Traversal Vulnerability",
+     "added": "2025-12-09",
+     "due": "2025-12-30"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/242073",
+    "https://www.zerodayinitiative.com/advisories/ZDI-25-409/"
+   ]
+  },
+  "242639": {
+   "name": "7-Zip < 25.00",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2025-11001",
+    "CVE-2025-11002",
+    "CVE-2025-53816",
+    "CVE-2025-53817"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/242639",
+    "https://securitylab.github.com/advisories/GHSL-2025-058_7-Zip/",
+    "https://securitylab.github.com/advisories/GHSL-2025-059_7-Zip/",
+    "https://www.zerodayinitiative.com/advisories/ZDI-25-949/"
+   ]
+  },
+  "248462": {
+   "name": "RARLAB WinRAR < 7.13 Directory Traversal (CVE-2025-8088)",
+   "plugin_updated": "2025-08-21",
+   "cves": [
+    "CVE-2025-8088"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-8088",
+     "name": "RARLAB WinRAR Path Traversal Vulnerability",
+     "added": "2025-08-12",
+     "due": "2025-09-02"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/248462"
+   ]
+  },
+  "249132": {
+   "name": "KB5063709: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (August 2025)",
+   "plugin_updated": "2025-10-29",
+   "cves": [
+    "CVE-2025-49743",
+    "CVE-2025-49751",
+    "CVE-2025-49761",
+    "CVE-2025-49762",
+    "CVE-2025-50153",
+    "CVE-2025-50154",
+    "CVE-2025-50155",
+    "CVE-2025-50158",
+    "CVE-2025-50159",
+    "CVE-2025-50161",
+    "CVE-2025-50166",
+    "CVE-2025-50167",
+    "CVE-2025-50170",
+    "CVE-2025-50172",
+    "CVE-2025-50173",
+    "CVE-2025-50177",
+    "CVE-2025-53131",
+    "CVE-2025-53132",
+    "CVE-2025-53134",
+    "CVE-2025-53135",
+    "CVE-2025-53136",
+    "CVE-2025-53137",
+    "CVE-2025-53140",
+    "CVE-2025-53141",
+    "CVE-2025-53143",
+    "CVE-2025-53144",
+    "CVE-2025-53145",
+    "CVE-2025-53147",
+    "CVE-2025-53149",
+    "CVE-2025-53151",
+    "CVE-2025-53152",
+    "CVE-2025-53154",
+    "CVE-2025-53155",
+    "CVE-2025-53716",
+    "CVE-2025-53718",
+    "CVE-2025-53721",
+    "CVE-2025-53722",
+    "CVE-2025-53723",
+    "CVE-2025-53724",
+    "CVE-2025-53725",
+    "CVE-2025-53726",
+    "CVE-2025-53766",
+    "CVE-2025-53778"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/249132",
+    "https://support.microsoft.com/help/5063709"
+   ]
+  },
+  "249179": {
+   "name": "7-Zip < 25.01",
+   "plugin_updated": "2026-04-13",
+   "cves": [
+    "CVE-2025-55188"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/249179",
+    "https://github.com/ip7z/7zip/releases/tag/25.01"
+   ]
+  },
+  "261804": {
+   "name": "KB5065429: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (September 2025)",
+   "plugin_updated": "2025-10-29",
+   "cves": [
+    "CVE-2025-49734",
+    "CVE-2025-53799",
+    "CVE-2025-53800",
+    "CVE-2025-53801",
+    "CVE-2025-53802",
+    "CVE-2025-53803",
+    "CVE-2025-53804",
+    "CVE-2025-53807",
+    "CVE-2025-53808",
+    "CVE-2025-53810",
+    "CVE-2025-54091",
+    "CVE-2025-54092",
+    "CVE-2025-54093",
+    "CVE-2025-54094",
+    "CVE-2025-54098",
+    "CVE-2025-54099",
+    "CVE-2025-54101",
+    "CVE-2025-54102",
+    "CVE-2025-54103",
+    "CVE-2025-54104",
+    "CVE-2025-54107",
+    "CVE-2025-54109",
+    "CVE-2025-54110",
+    "CVE-2025-54111",
+    "CVE-2025-54112",
+    "CVE-2025-54114",
+    "CVE-2025-54115",
+    "CVE-2025-54116",
+    "CVE-2025-54894",
+    "CVE-2025-54895",
+    "CVE-2025-54911",
+    "CVE-2025-54912",
+    "CVE-2025-54913",
+    "CVE-2025-54915",
+    "CVE-2025-54916",
+    "CVE-2025-54917",
+    "CVE-2025-54918",
+    "CVE-2025-54919",
+    "CVE-2025-55223",
+    "CVE-2025-55224",
+    "CVE-2025-55226",
+    "CVE-2025-55228",
+    "CVE-2025-55234",
+    "CVE-2025-55236",
+    "CVE-2025-59220"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/261804",
+    "https://support.microsoft.com/help/5065429"
+   ]
+  },
+  "270379": {
+   "name": "KB5066791: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (October 2025)",
+   "plugin_updated": "2026-02-06",
+   "cves": [
+    "CVE-2016-9535",
+    "CVE-2025-24052",
+    "CVE-2025-24990",
+    "CVE-2025-25004",
+    "CVE-2025-47827",
+    "CVE-2025-48813",
+    "CVE-2025-49708",
+    "CVE-2025-50152",
+    "CVE-2025-50175",
+    "CVE-2025-53139",
+    "CVE-2025-53150",
+    "CVE-2025-53768",
+    "CVE-2025-54957",
+    "CVE-2025-55325",
+    "CVE-2025-55326",
+    "CVE-2025-55328",
+    "CVE-2025-55331",
+    "CVE-2025-55332",
+    "CVE-2025-55333",
+    "CVE-2025-55335",
+    "CVE-2025-55336",
+    "CVE-2025-55338",
+    "CVE-2025-55340",
+    "CVE-2025-55678",
+    "CVE-2025-55679",
+    "CVE-2025-55680",
+    "CVE-2025-55681",
+    "CVE-2025-55685",
+    "CVE-2025-55686",
+    "CVE-2025-55687",
+    "CVE-2025-55689",
+    "CVE-2025-55692",
+    "CVE-2025-55695",
+    "CVE-2025-55696",
+    "CVE-2025-55699",
+    "CVE-2025-55700",
+    "CVE-2025-55701",
+    "CVE-2025-58714",
+    "CVE-2025-58715",
+    "CVE-2025-58716",
+    "CVE-2025-58717",
+    "CVE-2025-58718",
+    "CVE-2025-58719",
+    "CVE-2025-58720",
+    "CVE-2025-58722",
+    "CVE-2025-58725",
+    "CVE-2025-58726",
+    "CVE-2025-58727",
+    "CVE-2025-58728",
+    "CVE-2025-58729",
+    "CVE-2025-58730",
+    "CVE-2025-58732",
+    "CVE-2025-58733",
+    "CVE-2025-58734",
+    "CVE-2025-58735",
+    "CVE-2025-58736",
+    "CVE-2025-58738",
+    "CVE-2025-58739",
+    "CVE-2025-59185",
+    "CVE-2025-59187",
+    "CVE-2025-59190",
+    "CVE-2025-59191",
+    "CVE-2025-59192",
+    "CVE-2025-59193",
+    "CVE-2025-59195",
+    "CVE-2025-59196",
+    "CVE-2025-59197",
+    "CVE-2025-59198",
+    "CVE-2025-59199",
+    "CVE-2025-59200",
+    "CVE-2025-59201",
+    "CVE-2025-59202",
+    "CVE-2025-59203",
+    "CVE-2025-59204",
+    "CVE-2025-59205",
+    "CVE-2025-59207",
+    "CVE-2025-59208",
+    "CVE-2025-59209",
+    "CVE-2025-59211",
+    "CVE-2025-59214",
+    "CVE-2025-59230",
+    "CVE-2025-59242",
+    "CVE-2025-59244",
+    "CVE-2025-59253",
+    "CVE-2025-59254",
+    "CVE-2025-59255",
+    "CVE-2025-59259",
+    "CVE-2025-59275",
+    "CVE-2025-59277",
+    "CVE-2025-59278",
+    "CVE-2025-59280",
+    "CVE-2025-59282",
+    "CVE-2025-59294",
+    "CVE-2025-59295",
+    "CVE-2025-62208",
+    "CVE-2025-62209"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-24990",
+     "name": "Microsoft Windows Untrusted Pointer Dereference Vulnerability",
+     "added": "2025-10-14",
+     "due": "2025-11-04"
+    },
+    {
+     "cve": "CVE-2025-47827",
+     "name": "IGEL OS Use of a Key Past its Expiration Date Vulnerability",
+     "added": "2025-10-14",
+     "due": "2025-11-04"
+    },
+    {
+     "cve": "CVE-2025-59230",
+     "name": "Microsoft Windows Improper Access Control Vulnerability",
+     "added": "2025-10-14",
+     "due": "2025-11-04"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/270379",
+    "https://support.microsoft.com/help/5066791"
+   ]
+  },
+  "271264": {
+   "name": "Security Updates for Microsoft .NET Framework (October 2025)",
+   "plugin_updated": "2026-07-20",
+   "cves": [
+    "CVE-2025-55248"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/271264",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-55248",
+    "https://support.microsoft.com/en-us/help/5066128",
+    "https://support.microsoft.com/en-us/help/5066136"
+   ]
+  },
+  "274787": {
+   "name": "KB5068781: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (November 2025)",
+   "plugin_updated": "2026-04-03",
+   "cves": [
+    "CVE-2025-59505",
+    "CVE-2025-59506",
+    "CVE-2025-59507",
+    "CVE-2025-59508",
+    "CVE-2025-59509",
+    "CVE-2025-59510",
+    "CVE-2025-59511",
+    "CVE-2025-59512",
+    "CVE-2025-59513",
+    "CVE-2025-59514",
+    "CVE-2025-59515",
+    "CVE-2025-60703",
+    "CVE-2025-60704",
+    "CVE-2025-60705",
+    "CVE-2025-60707",
+    "CVE-2025-60709",
+    "CVE-2025-60714",
+    "CVE-2025-60715",
+    "CVE-2025-60716",
+    "CVE-2025-60717",
+    "CVE-2025-60719",
+    "CVE-2025-60720",
+    "CVE-2025-60723",
+    "CVE-2025-60724",
+    "CVE-2025-62208",
+    "CVE-2025-62209",
+    "CVE-2025-62213",
+    "CVE-2025-62215",
+    "CVE-2025-62217",
+    "CVE-2025-62218",
+    "CVE-2025-62219",
+    "CVE-2025-62452",
+    "CVE-2025-64678"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-62215",
+     "name": "Microsoft Windows Race Condition Vulnerability",
+     "added": "2025-11-12",
+     "due": "2025-12-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/274787",
+    "https://support.microsoft.com/help/5068781"
+   ]
+  },
+  "277650": {
+   "name": "Remote Services Not Using Post-Quantum Ciphers",
+   "plugin_updated": "2025-12-08",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/277650"
+   ]
+  },
+  "277988": {
+   "name": "KB5071546: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (December 2025)",
+   "plugin_updated": "2026-02-26",
+   "cves": [
+    "CVE-2025-54100",
+    "CVE-2025-55233",
+    "CVE-2025-59516",
+    "CVE-2025-59517",
+    "CVE-2025-62221",
+    "CVE-2025-62454",
+    "CVE-2025-62455",
+    "CVE-2025-62457",
+    "CVE-2025-62458",
+    "CVE-2025-62461",
+    "CVE-2025-62462",
+    "CVE-2025-62463",
+    "CVE-2025-62464",
+    "CVE-2025-62466",
+    "CVE-2025-62467",
+    "CVE-2025-62470",
+    "CVE-2025-62472",
+    "CVE-2025-62473",
+    "CVE-2025-62474",
+    "CVE-2025-62549",
+    "CVE-2025-62565",
+    "CVE-2025-62567",
+    "CVE-2025-62571",
+    "CVE-2025-62573",
+    "CVE-2025-64658",
+    "CVE-2025-64661",
+    "CVE-2025-64670",
+    "CVE-2025-64673"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2025-62221",
+     "name": "Microsoft Windows Use After Free Vulnerability",
+     "added": "2025-12-09",
+     "due": "2025-12-30"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/277988",
+    "https://support.microsoft.com/help/5071546"
+   ]
+  },
+  "283473": {
+   "name": "KB5073724: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (January 2026)",
+   "plugin_updated": "2026-02-24",
+   "cves": [
+    "CVE-2023-31096",
+    "CVE-2024-55414",
+    "CVE-2026-20804",
+    "CVE-2026-20805",
+    "CVE-2026-20809",
+    "CVE-2026-20810",
+    "CVE-2026-20812",
+    "CVE-2026-20814",
+    "CVE-2026-20816",
+    "CVE-2026-20817",
+    "CVE-2026-20820",
+    "CVE-2026-20821",
+    "CVE-2026-20822",
+    "CVE-2026-20823",
+    "CVE-2026-20824",
+    "CVE-2026-20825",
+    "CVE-2026-20826",
+    "CVE-2026-20827",
+    "CVE-2026-20828",
+    "CVE-2026-20829",
+    "CVE-2026-20831",
+    "CVE-2026-20832",
+    "CVE-2026-20834",
+    "CVE-2026-20836",
+    "CVE-2026-20837",
+    "CVE-2026-20839",
+    "CVE-2026-20840",
+    "CVE-2026-20842",
+    "CVE-2026-20843",
+    "CVE-2026-20844",
+    "CVE-2026-20847",
+    "CVE-2026-20848",
+    "CVE-2026-20849",
+    "CVE-2026-20852",
+    "CVE-2026-20853",
+    "CVE-2026-20856",
+    "CVE-2026-20857",
+    "CVE-2026-20858",
+    "CVE-2026-20860",
+    "CVE-2026-20861",
+    "CVE-2026-20862",
+    "CVE-2026-20864",
+    "CVE-2026-20865",
+    "CVE-2026-20866",
+    "CVE-2026-20867",
+    "CVE-2026-20868",
+    "CVE-2026-20869",
+    "CVE-2026-20871",
+    "CVE-2026-20872",
+    "CVE-2026-20873",
+    "CVE-2026-20874",
+    "CVE-2026-20875",
+    "CVE-2026-20877",
+    "CVE-2026-20918",
+    "CVE-2026-20919",
+    "CVE-2026-20921",
+    "CVE-2026-20922",
+    "CVE-2026-20923",
+    "CVE-2026-20924",
+    "CVE-2026-20925",
+    "CVE-2026-20926",
+    "CVE-2026-20927",
+    "CVE-2026-20929",
+    "CVE-2026-20931",
+    "CVE-2026-20932",
+    "CVE-2026-20934",
+    "CVE-2026-20936",
+    "CVE-2026-20937",
+    "CVE-2026-20939",
+    "CVE-2026-20940",
+    "CVE-2026-20962",
+    "CVE-2026-21265"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2026-20805",
+     "name": "Microsoft Windows Information Disclosure Vulnerability",
+     "added": "2026-01-13",
+     "due": "2026-02-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/283473",
+    "https://support.microsoft.com/help/5073724"
+   ]
+  },
+  "283730": {
+   "name": "VLC < 3.0.22 Multiple Vulnerabilities",
+   "plugin_updated": "2026-06-23",
+   "cves": [
+    "CVE-2025-51602"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/283730"
+   ]
+  },
+  "298387": {
+   "name": "Shor's Harvest Now Decrypt Later",
+   "plugin_updated": "2026-04-13",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/298387"
+   ]
+  },
+  "298549": {
+   "name": "KB5075912: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (February 2026)",
+   "plugin_updated": "2026-05-05",
+   "cves": [
+    "CVE-2026-20846",
+    "CVE-2026-21222",
+    "CVE-2026-21231",
+    "CVE-2026-21234",
+    "CVE-2026-21235",
+    "CVE-2026-21236",
+    "CVE-2026-21237",
+    "CVE-2026-21238",
+    "CVE-2026-21239",
+    "CVE-2026-21240",
+    "CVE-2026-21242",
+    "CVE-2026-21244",
+    "CVE-2026-21246",
+    "CVE-2026-21247",
+    "CVE-2026-21248",
+    "CVE-2026-21249",
+    "CVE-2026-21253",
+    "CVE-2026-21255",
+    "CVE-2026-21508",
+    "CVE-2026-21510",
+    "CVE-2026-21513",
+    "CVE-2026-21519",
+    "CVE-2026-21525",
+    "CVE-2026-21533"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2026-21510",
+     "name": "Microsoft Windows Shell Protection Mechanism Failure Vulnerability",
+     "added": "2026-02-10",
+     "due": "2026-03-03"
+    },
+    {
+     "cve": "CVE-2026-21513",
+     "name": "Microsoft MSHTML Framework Protection Mechanism Failure Vulnerability",
+     "added": "2026-02-10",
+     "due": "2026-03-03"
+    },
+    {
+     "cve": "CVE-2026-21519",
+     "name": "Microsoft Windows Type Confusion Vulnerability",
+     "added": "2026-02-10",
+     "due": "2026-03-03"
+    },
+    {
+     "cve": "CVE-2026-21525",
+     "name": "Microsoft Windows NULL Pointer Dereference Vulnerability",
+     "added": "2026-02-10",
+     "due": "2026-03-03"
+    },
+    {
+     "cve": "CVE-2026-21533",
+     "name": "Microsoft Windows Improper Privilege Management Vulnerability",
+     "added": "2026-02-10",
+     "due": "2026-03-03"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/298549",
+    "https://support.microsoft.com/help/5075912"
+   ]
+  },
+  "301772": {
+   "name": "KB5078885: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (March 2026)",
+   "plugin_updated": "2026-04-30",
+   "cves": [
+    "CVE-2026-23667",
+    "CVE-2026-23668",
+    "CVE-2026-23669",
+    "CVE-2026-23671",
+    "CVE-2026-23672",
+    "CVE-2026-23673",
+    "CVE-2026-23674",
+    "CVE-2026-24282",
+    "CVE-2026-24285",
+    "CVE-2026-24287",
+    "CVE-2026-24288",
+    "CVE-2026-24289",
+    "CVE-2026-24290",
+    "CVE-2026-24291",
+    "CVE-2026-24292",
+    "CVE-2026-24293",
+    "CVE-2026-24294",
+    "CVE-2026-24295",
+    "CVE-2026-24296",
+    "CVE-2026-24297",
+    "CVE-2026-25165",
+    "CVE-2026-25166",
+    "CVE-2026-25168",
+    "CVE-2026-25169",
+    "CVE-2026-25171",
+    "CVE-2026-25173",
+    "CVE-2026-25174",
+    "CVE-2026-25175",
+    "CVE-2026-25176",
+    "CVE-2026-25177",
+    "CVE-2026-25178",
+    "CVE-2026-25179",
+    "CVE-2026-25180",
+    "CVE-2026-25181",
+    "CVE-2026-25185",
+    "CVE-2026-25186",
+    "CVE-2026-25187",
+    "CVE-2026-25188",
+    "CVE-2026-25189",
+    "CVE-2026-25190",
+    "CVE-2026-26128",
+    "CVE-2026-26132"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/301772",
+    "https://support.microsoft.com/help/5078885"
+   ]
+  },
+  "302873": {
+   "name": "Windows Speculative Execution Configuration Check - Intel BHI (CVE-2022-0001)",
+   "plugin_updated": "2026-12-08",
+   "cves": [
+    "CVE-2022-0001"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/302873"
+   ]
+  },
+  "306450": {
+   "name": "KB5082200: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (April 2026)",
+   "plugin_updated": "2026-12-15",
+   "cves": [
+    "CVE-2026-0390",
+    "CVE-2026-20806",
+    "CVE-2026-20928",
+    "CVE-2026-20930",
+    "CVE-2026-23670",
+    "CVE-2026-25250",
+    "CVE-2026-26151",
+    "CVE-2026-26152",
+    "CVE-2026-26153",
+    "CVE-2026-26155",
+    "CVE-2026-26156",
+    "CVE-2026-26159",
+    "CVE-2026-26160",
+    "CVE-2026-26161",
+    "CVE-2026-26162",
+    "CVE-2026-26163",
+    "CVE-2026-26167",
+    "CVE-2026-26168",
+    "CVE-2026-26169",
+    "CVE-2026-26170",
+    "CVE-2026-26172",
+    "CVE-2026-26173",
+    "CVE-2026-26174",
+    "CVE-2026-26175",
+    "CVE-2026-26176",
+    "CVE-2026-26177",
+    "CVE-2026-26178",
+    "CVE-2026-26180",
+    "CVE-2026-26182",
+    "CVE-2026-26184",
+    "CVE-2026-27906",
+    "CVE-2026-27908",
+    "CVE-2026-27909",
+    "CVE-2026-27910",
+    "CVE-2026-27911",
+    "CVE-2026-27914",
+    "CVE-2026-27915",
+    "CVE-2026-27916",
+    "CVE-2026-27917",
+    "CVE-2026-27918",
+    "CVE-2026-27919",
+    "CVE-2026-27920",
+    "CVE-2026-27921",
+    "CVE-2026-27922",
+    "CVE-2026-27923",
+    "CVE-2026-27924",
+    "CVE-2026-27925",
+    "CVE-2026-27926",
+    "CVE-2026-27927",
+    "CVE-2026-27929",
+    "CVE-2026-27930",
+    "CVE-2026-27931",
+    "CVE-2026-32068",
+    "CVE-2026-32069",
+    "CVE-2026-32070",
+    "CVE-2026-32071",
+    "CVE-2026-32072",
+    "CVE-2026-32073",
+    "CVE-2026-32074",
+    "CVE-2026-32075",
+    "CVE-2026-32077",
+    "CVE-2026-32078",
+    "CVE-2026-32079",
+    "CVE-2026-32081",
+    "CVE-2026-32082",
+    "CVE-2026-32083",
+    "CVE-2026-32084",
+    "CVE-2026-32085",
+    "CVE-2026-32086",
+    "CVE-2026-32087",
+    "CVE-2026-32088",
+    "CVE-2026-32089",
+    "CVE-2026-32090",
+    "CVE-2026-32091",
+    "CVE-2026-32093",
+    "CVE-2026-32149",
+    "CVE-2026-32150",
+    "CVE-2026-32151",
+    "CVE-2026-32153",
+    "CVE-2026-32154",
+    "CVE-2026-32155",
+    "CVE-2026-32156",
+    "CVE-2026-32157",
+    "CVE-2026-32158",
+    "CVE-2026-32159",
+    "CVE-2026-32160",
+    "CVE-2026-32162",
+    "CVE-2026-32163",
+    "CVE-2026-32164",
+    "CVE-2026-32165",
+    "CVE-2026-32181",
+    "CVE-2026-32183",
+    "CVE-2026-32202",
+    "CVE-2026-32212",
+    "CVE-2026-32214",
+    "CVE-2026-32215",
+    "CVE-2026-32217",
+    "CVE-2026-32218",
+    "CVE-2026-32225",
+    "CVE-2026-33098",
+    "CVE-2026-33099",
+    "CVE-2026-33100",
+    "CVE-2026-33104",
+    "CVE-2026-33824",
+    "CVE-2026-33827",
+    "CVE-2026-33829"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2026-32202",
+     "name": "Microsoft Windows Protection Mechanism Failure Vulnerability",
+     "added": "2026-04-28",
+     "due": "2026-05-12"
+    },
+    {
+     "cve": "CVE-2026-33824",
+     "name": "Microsoft Internet Key Exchange (IKE) Service Extensions Double Free Vulnerability",
+     "added": "2026-08-18",
+     "due": "2026-08-21"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/306450",
+    "https://support.microsoft.com/help/5082200"
+   ]
+  },
+  "314353": {
+   "name": "KB5087544: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (May 2026)",
+   "plugin_updated": "2026-11-26",
+   "cves": [
+    "CVE-2025-54518",
+    "CVE-2026-21530",
+    "CVE-2026-32161",
+    "CVE-2026-32170",
+    "CVE-2026-32209",
+    "CVE-2026-33834",
+    "CVE-2026-33835",
+    "CVE-2026-33837",
+    "CVE-2026-33838",
+    "CVE-2026-33839",
+    "CVE-2026-33841",
+    "CVE-2026-34329",
+    "CVE-2026-34330",
+    "CVE-2026-34331",
+    "CVE-2026-34333",
+    "CVE-2026-34334",
+    "CVE-2026-34336",
+    "CVE-2026-34337",
+    "CVE-2026-34338",
+    "CVE-2026-34339",
+    "CVE-2026-34340",
+    "CVE-2026-34341",
+    "CVE-2026-34342",
+    "CVE-2026-34343",
+    "CVE-2026-34344",
+    "CVE-2026-34345",
+    "CVE-2026-34347",
+    "CVE-2026-34351",
+    "CVE-2026-35415",
+    "CVE-2026-35416",
+    "CVE-2026-35417",
+    "CVE-2026-35418",
+    "CVE-2026-35421",
+    "CVE-2026-35422",
+    "CVE-2026-35423",
+    "CVE-2026-35424",
+    "CVE-2026-40377",
+    "CVE-2026-40380",
+    "CVE-2026-40382",
+    "CVE-2026-40397",
+    "CVE-2026-40398",
+    "CVE-2026-40399",
+    "CVE-2026-40401",
+    "CVE-2026-40403",
+    "CVE-2026-40406",
+    "CVE-2026-40407",
+    "CVE-2026-40408",
+    "CVE-2026-40410",
+    "CVE-2026-40413",
+    "CVE-2026-40414",
+    "CVE-2026-40415",
+    "CVE-2026-41088",
+    "CVE-2026-41097",
+    "CVE-2026-42825"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/314353",
+    "https://support.microsoft.com/help/5087544"
+   ]
+  },
+  "314930": {
+   "name": "Security Updates for Microsoft .NET Framework (May 2026)",
+   "plugin_updated": "2026-10-20",
+   "cves": [
+    "CVE-2026-32177"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/314930",
+    "https://support.microsoft.com/help/5087048",
+    "https://support.microsoft.com/help/5087049",
+    "https://support.microsoft.com/help/5087051"
+   ]
+  },
+  "318786": {
+   "name": "7-Zip >= 9.21 < 26.01 UEFI Multiple Vulnerabilities (GHSL-2026-115_GHSL-2026-122)",
+   "plugin_updated": "2026-06-09",
+   "cves": [
+    "CVE-2026-48101",
+    "CVE-2026-48111"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/318786"
+   ]
+  },
+  "318787": {
+   "name": "7-Zip >= 9.11 < 26.01 UDF OOB Read (GHSL-2026-115_GHSL-2026-122)",
+   "plugin_updated": "2026-06-09",
+   "cves": [
+    "CVE-2026-48102"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/318787"
+   ]
+  },
+  "318789": {
+   "name": "7-Zip >= 9.18 < 26.01 SquashFS BlockToNode OOB Read (GHSL-2026-115_GHSL-2026-122)",
+   "plugin_updated": "2026-08-26",
+   "cves": [
+    "CVE-2026-48104"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/318789"
+   ]
+  },
+  "318790": {
+   "name": "7-Zip >= 9.34 < 26.01 WIM / Ar SYMDEF OOB Read (GHSL-2026-115_GHSL-2026-122)",
+   "plugin_updated": "2026-06-09",
+   "cves": [
+    "CVE-2026-48103",
+    "CVE-2026-48112"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/318790"
+   ]
+  },
+  "320195": {
+   "name": "KB5094127: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (June 2026)",
+   "plugin_updated": "2026-08-26",
+   "cves": [
+    "CVE-2020-17103",
+    "CVE-2025-10263",
+    "CVE-2026-33828",
+    "CVE-2026-34335",
+    "CVE-2026-40404",
+    "CVE-2026-40409",
+    "CVE-2026-41092",
+    "CVE-2026-41108",
+    "CVE-2026-42828",
+    "CVE-2026-42836",
+    "CVE-2026-42837",
+    "CVE-2026-42903",
+    "CVE-2026-42904",
+    "CVE-2026-42905",
+    "CVE-2026-42906",
+    "CVE-2026-42907",
+    "CVE-2026-42908",
+    "CVE-2026-42909",
+    "CVE-2026-42911",
+    "CVE-2026-42912",
+    "CVE-2026-42914",
+    "CVE-2026-42915",
+    "CVE-2026-42916",
+    "CVE-2026-42968",
+    "CVE-2026-42969",
+    "CVE-2026-42970",
+    "CVE-2026-42971",
+    "CVE-2026-42972",
+    "CVE-2026-42973",
+    "CVE-2026-42977",
+    "CVE-2026-42978",
+    "CVE-2026-42979",
+    "CVE-2026-42980",
+    "CVE-2026-42983",
+    "CVE-2026-42984",
+    "CVE-2026-42985",
+    "CVE-2026-42986",
+    "CVE-2026-42989",
+    "CVE-2026-42991",
+    "CVE-2026-42992",
+    "CVE-2026-42993",
+    "CVE-2026-44799",
+    "CVE-2026-44801",
+    "CVE-2026-44802",
+    "CVE-2026-44803",
+    "CVE-2026-44812",
+    "CVE-2026-44815",
+    "CVE-2026-45487",
+    "CVE-2026-45586",
+    "CVE-2026-45588",
+    "CVE-2026-45592",
+    "CVE-2026-45593",
+    "CVE-2026-45594",
+    "CVE-2026-45595",
+    "CVE-2026-45596",
+    "CVE-2026-45598",
+    "CVE-2026-45599",
+    "CVE-2026-45601",
+    "CVE-2026-45602",
+    "CVE-2026-45603",
+    "CVE-2026-45605",
+    "CVE-2026-45606",
+    "CVE-2026-45607",
+    "CVE-2026-45608",
+    "CVE-2026-45634",
+    "CVE-2026-45635",
+    "CVE-2026-45636",
+    "CVE-2026-45637",
+    "CVE-2026-45638",
+    "CVE-2026-45639",
+    "CVE-2026-45640",
+    "CVE-2026-45641",
+    "CVE-2026-45642",
+    "CVE-2026-45653",
+    "CVE-2026-45655",
+    "CVE-2026-45656",
+    "CVE-2026-45658",
+    "CVE-2026-47289",
+    "CVE-2026-47291",
+    "CVE-2026-47648",
+    "CVE-2026-47653",
+    "CVE-2026-47656",
+    "CVE-2026-48563",
+    "CVE-2026-48568",
+    "CVE-2026-48570",
+    "CVE-2026-48573",
+    "CVE-2026-48574",
+    "CVE-2026-48575",
+    "CVE-2026-48576",
+    "CVE-2026-48578",
+    "CVE-2026-48583",
+    "CVE-2026-49160",
+    "CVE-2026-50507",
+    "CVE-2026-50508",
+    "CVE-2026-8863"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/320195",
+    "https://support.microsoft.com/help/5094127"
+   ]
+  },
+  "324932": {
+   "name": "7-Zip < 26.03 Multiple Vulnerabilities",
+   "plugin_updated": "2026-11-20",
+   "cves": [
+    "CVE-2026-130067",
+    "CVE-2026-58052"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/324932",
+    "https://github.com/advisories/GHSA-fx33-p83c-vpr5",
+    "https://github.com/ip7z/7zip/releases/tag/26.03",
+    "https://www.7-zip.org/history.txt"
+   ]
+  },
+  "324970": {
+   "name": "RARLAB WinRAR < 7.23 Heap-Based Buffer Overflow (CVE-2026-14191)",
+   "plugin_updated": "2026-07-17",
+   "cves": [
+    "CVE-2026-14191"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/324970",
+    "https://www.rarlab.com/rarnew.htm"
+   ]
+  },
+  "326867": {
+   "name": "KB5099539: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (July 2026)",
+   "plugin_updated": "2026-09-25",
+   "cves": [
+    "CVE-2026-33842",
+    "CVE-2026-34328",
+    "CVE-2026-34346",
+    "CVE-2026-34348",
+    "CVE-2026-34349",
+    "CVE-2026-40378",
+    "CVE-2026-40400",
+    "CVE-2026-40422",
+    "CVE-2026-41087",
+    "CVE-2026-42900",
+    "CVE-2026-42975",
+    "CVE-2026-42982",
+    "CVE-2026-42990",
+    "CVE-2026-44806",
+    "CVE-2026-49164",
+    "CVE-2026-49165",
+    "CVE-2026-49167",
+    "CVE-2026-49168",
+    "CVE-2026-49170",
+    "CVE-2026-49171",
+    "CVE-2026-49172",
+    "CVE-2026-49174",
+    "CVE-2026-49175",
+    "CVE-2026-49176",
+    "CVE-2026-49177",
+    "CVE-2026-49178",
+    "CVE-2026-49180",
+    "CVE-2026-49183",
+    "CVE-2026-49184",
+    "CVE-2026-49783",
+    "CVE-2026-49784",
+    "CVE-2026-49787",
+    "CVE-2026-49788",
+    "CVE-2026-49789",
+    "CVE-2026-49790",
+    "CVE-2026-49791",
+    "CVE-2026-49792",
+    "CVE-2026-49793",
+    "CVE-2026-49794",
+    "CVE-2026-49795",
+    "CVE-2026-49796",
+    "CVE-2026-49797",
+    "CVE-2026-49798",
+    "CVE-2026-49799",
+    "CVE-2026-49800",
+    "CVE-2026-49801",
+    "CVE-2026-49803",
+    "CVE-2026-49804",
+    "CVE-2026-49805",
+    "CVE-2026-49807",
+    "CVE-2026-50293",
+    "CVE-2026-50294",
+    "CVE-2026-50296",
+    "CVE-2026-50297",
+    "CVE-2026-50298",
+    "CVE-2026-50299",
+    "CVE-2026-50300",
+    "CVE-2026-50302",
+    "CVE-2026-50303",
+    "CVE-2026-50306",
+    "CVE-2026-50307",
+    "CVE-2026-50308",
+    "CVE-2026-50309",
+    "CVE-2026-50310",
+    "CVE-2026-50311",
+    "CVE-2026-50312",
+    "CVE-2026-50313",
+    "CVE-2026-50316",
+    "CVE-2026-50318",
+    "CVE-2026-50321",
+    "CVE-2026-50325",
+    "CVE-2026-50326",
+    "CVE-2026-50329",
+    "CVE-2026-50330",
+    "CVE-2026-50331",
+    "CVE-2026-50332",
+    "CVE-2026-50333",
+    "CVE-2026-50334",
+    "CVE-2026-50335",
+    "CVE-2026-50337",
+    "CVE-2026-50339",
+    "CVE-2026-50341",
+    "CVE-2026-50343",
+    "CVE-2026-50344",
+    "CVE-2026-50346",
+    "CVE-2026-50347",
+    "CVE-2026-50348",
+    "CVE-2026-50350",
+    "CVE-2026-50351",
+    "CVE-2026-50352",
+    "CVE-2026-50354",
+    "CVE-2026-50356",
+    "CVE-2026-50357",
+    "CVE-2026-50358",
+    "CVE-2026-50359",
+    "CVE-2026-50360",
+    "CVE-2026-50362",
+    "CVE-2026-50363",
+    "CVE-2026-50364",
+    "CVE-2026-50365",
+    "CVE-2026-50366",
+    "CVE-2026-50367",
+    "CVE-2026-50369",
+    "CVE-2026-50371",
+    "CVE-2026-50372",
+    "CVE-2026-50373",
+    "CVE-2026-50374",
+    "CVE-2026-50375",
+    "CVE-2026-50376",
+    "CVE-2026-50377",
+    "CVE-2026-50378",
+    "CVE-2026-50380",
+    "CVE-2026-50381",
+    "CVE-2026-50382",
+    "CVE-2026-50383",
+    "CVE-2026-50384",
+    "CVE-2026-50386",
+    "CVE-2026-50387",
+    "CVE-2026-50388",
+    "CVE-2026-50389",
+    "CVE-2026-50390",
+    "CVE-2026-50391",
+    "CVE-2026-50394",
+    "CVE-2026-50397",
+    "CVE-2026-50399",
+    "CVE-2026-50400",
+    "CVE-2026-50401",
+    "CVE-2026-50402",
+    "CVE-2026-50405",
+    "CVE-2026-50406",
+    "CVE-2026-50407",
+    "CVE-2026-50409",
+    "CVE-2026-50410",
+    "CVE-2026-50411",
+    "CVE-2026-50412",
+    "CVE-2026-50415",
+    "CVE-2026-50417",
+    "CVE-2026-50419",
+    "CVE-2026-50421",
+    "CVE-2026-50422",
+    "CVE-2026-50423",
+    "CVE-2026-50425",
+    "CVE-2026-50427",
+    "CVE-2026-50429",
+    "CVE-2026-50430",
+    "CVE-2026-50431",
+    "CVE-2026-50432",
+    "CVE-2026-50433",
+    "CVE-2026-50434",
+    "CVE-2026-50435",
+    "CVE-2026-50437",
+    "CVE-2026-50439",
+    "CVE-2026-50441",
+    "CVE-2026-50442",
+    "CVE-2026-50445",
+    "CVE-2026-50447",
+    "CVE-2026-50448",
+    "CVE-2026-50449",
+    "CVE-2026-50450",
+    "CVE-2026-50451",
+    "CVE-2026-50452",
+    "CVE-2026-50453",
+    "CVE-2026-50455",
+    "CVE-2026-50456",
+    "CVE-2026-50457",
+    "CVE-2026-50459",
+    "CVE-2026-50460",
+    "CVE-2026-50461",
+    "CVE-2026-50462",
+    "CVE-2026-50463",
+    "CVE-2026-50469",
+    "CVE-2026-50470",
+    "CVE-2026-50471",
+    "CVE-2026-50473",
+    "CVE-2026-50474",
+    "CVE-2026-50475",
+    "CVE-2026-50476",
+    "CVE-2026-50477",
+    "CVE-2026-50478",
+    "CVE-2026-50479",
+    "CVE-2026-50482",
+    "CVE-2026-50484",
+    "CVE-2026-50485",
+    "CVE-2026-50486",
+    "CVE-2026-50489",
+    "CVE-2026-50490",
+    "CVE-2026-50491",
+    "CVE-2026-50492",
+    "CVE-2026-50493",
+    "CVE-2026-50494",
+    "CVE-2026-50495",
+    "CVE-2026-50496",
+    "CVE-2026-50497",
+    "CVE-2026-50498",
+    "CVE-2026-50499",
+    "CVE-2026-50500",
+    "CVE-2026-50502",
+    "CVE-2026-50504",
+    "CVE-2026-50505",
+    "CVE-2026-50509",
+    "CVE-2026-50647",
+    "CVE-2026-50655",
+    "CVE-2026-50661",
+    "CVE-2026-50666",
+    "CVE-2026-50667",
+    "CVE-2026-50668",
+    "CVE-2026-50669",
+    "CVE-2026-50670",
+    "CVE-2026-50672",
+    "CVE-2026-50673",
+    "CVE-2026-50680",
+    "CVE-2026-50681",
+    "CVE-2026-50682",
+    "CVE-2026-50686",
+    "CVE-2026-50688",
+    "CVE-2026-50689",
+    "CVE-2026-50690",
+    "CVE-2026-50692",
+    "CVE-2026-50694",
+    "CVE-2026-50695",
+    "CVE-2026-50696",
+    "CVE-2026-50697",
+    "CVE-2026-54107",
+    "CVE-2026-54109",
+    "CVE-2026-54112",
+    "CVE-2026-54114",
+    "CVE-2026-54115",
+    "CVE-2026-54119",
+    "CVE-2026-54122",
+    "CVE-2026-54124",
+    "CVE-2026-54125",
+    "CVE-2026-54126",
+    "CVE-2026-54128",
+    "CVE-2026-54129",
+    "CVE-2026-54132",
+    "CVE-2026-54982",
+    "CVE-2026-54983",
+    "CVE-2026-54986",
+    "CVE-2026-54987",
+    "CVE-2026-54989",
+    "CVE-2026-54992",
+    "CVE-2026-54993",
+    "CVE-2026-54995",
+    "CVE-2026-54997",
+    "CVE-2026-54999",
+    "CVE-2026-55003",
+    "CVE-2026-55004",
+    "CVE-2026-56168",
+    "CVE-2026-56173",
+    "CVE-2026-56175",
+    "CVE-2026-56176",
+    "CVE-2026-56182",
+    "CVE-2026-56184",
+    "CVE-2026-56186",
+    "CVE-2026-56188",
+    "CVE-2026-56189",
+    "CVE-2026-56190",
+    "CVE-2026-56194",
+    "CVE-2026-56643",
+    "CVE-2026-56644",
+    "CVE-2026-56647",
+    "CVE-2026-56648",
+    "CVE-2026-56649",
+    "CVE-2026-56650",
+    "CVE-2026-57083",
+    "CVE-2026-57084",
+    "CVE-2026-57085",
+    "CVE-2026-57087",
+    "CVE-2026-57089",
+    "CVE-2026-57090",
+    "CVE-2026-57091",
+    "CVE-2026-57092",
+    "CVE-2026-57093",
+    "CVE-2026-57094",
+    "CVE-2026-57095",
+    "CVE-2026-57096",
+    "CVE-2026-57097",
+    "CVE-2026-57976",
+    "CVE-2026-57979",
+    "CVE-2026-57982",
+    "CVE-2026-58526",
+    "CVE-2026-58528",
+    "CVE-2026-58530",
+    "CVE-2026-58531",
+    "CVE-2026-58532",
+    "CVE-2026-58533",
+    "CVE-2026-58534",
+    "CVE-2026-58535",
+    "CVE-2026-58536",
+    "CVE-2026-58538",
+    "CVE-2026-58539",
+    "CVE-2026-58540",
+    "CVE-2026-58541",
+    "CVE-2026-58545",
+    "CVE-2026-58546",
+    "CVE-2026-58547",
+    "CVE-2026-58594",
+    "CVE-2026-58601",
+    "CVE-2026-58608",
+    "CVE-2026-58609",
+    "CVE-2026-58610",
+    "CVE-2026-58613",
+    "CVE-2026-58614",
+    "CVE-2026-58619",
+    "CVE-2026-58626",
+    "CVE-2026-58628",
+    "CVE-2026-58629",
+    "CVE-2026-58632",
+    "CVE-2026-58635",
+    "CVE-2026-58637",
+    "CVE-2026-58638",
+    "CVE-2026-58640"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/326867",
+    "https://support.microsoft.com/help/5099539"
+   ]
+  },
+  "327608": {
+   "name": "7-Zip < 26.01 NTFS Heap Buffer Overflow (GHSL-2026-140)",
+   "plugin_updated": "2026-07-20",
+   "cves": [
+    "CVE-2026-48095"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/327608",
+    "https://securitylab.github.com/advisories/GHSL-2026-140_7-Zip/",
+    "https://sourceforge.net/p/sevenzip/discussion/45797/thread/555e132ba4"
+   ]
+  },
+  "329339": {
+   "name": "Security Updates for Microsoft .NET Framework (July 2026)",
+   "plugin_updated": "2026-08-05",
+   "cves": [
+    "CVE-2026-47302",
+    "CVE-2026-47304",
+    "CVE-2026-50304",
+    "CVE-2026-50324",
+    "CVE-2026-50355",
+    "CVE-2026-50368",
+    "CVE-2026-50411",
+    "CVE-2026-50525",
+    "CVE-2026-50527",
+    "CVE-2026-50646",
+    "CVE-2026-50647",
+    "CVE-2026-50648",
+    "CVE-2026-50649",
+    "CVE-2026-50650",
+    "CVE-2026-50652",
+    "CVE-2026-50653",
+    "CVE-2026-50659",
+    "CVE-2026-56158"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/329339",
+    "https://support.microsoft.com/help/5099535",
+    "https://support.microsoft.com/help/5100984",
+    "https://support.microsoft.com/help/5100985"
+   ]
+  },
+  "334619": {
+   "name": "KB5120249: Windows 10 version 21H2 / Windows 10 Version 22H2 Security Update (August 2026)",
+   "plugin_updated": "2026-09-23",
+   "cves": [
+    "CVE-2026-49179",
+    "CVE-2026-50472",
+    "CVE-2026-54113",
+    "CVE-2026-54984",
+    "CVE-2026-56174",
+    "CVE-2026-59122",
+    "CVE-2026-59125",
+    "CVE-2026-59126",
+    "CVE-2026-59127",
+    "CVE-2026-59128",
+    "CVE-2026-59130",
+    "CVE-2026-59131",
+    "CVE-2026-59132",
+    "CVE-2026-59134",
+    "CVE-2026-59135",
+    "CVE-2026-59136",
+    "CVE-2026-59137",
+    "CVE-2026-59138",
+    "CVE-2026-61345",
+    "CVE-2026-61346",
+    "CVE-2026-61347",
+    "CVE-2026-61348",
+    "CVE-2026-61349",
+    "CVE-2026-61350",
+    "CVE-2026-61352",
+    "CVE-2026-61353",
+    "CVE-2026-61355",
+    "CVE-2026-61356",
+    "CVE-2026-61358",
+    "CVE-2026-61360",
+    "CVE-2026-61363",
+    "CVE-2026-61364",
+    "CVE-2026-61365",
+    "CVE-2026-61366",
+    "CVE-2026-61367",
+    "CVE-2026-61368",
+    "CVE-2026-61918",
+    "CVE-2026-61921",
+    "CVE-2026-61923",
+    "CVE-2026-61924",
+    "CVE-2026-61925",
+    "CVE-2026-61926",
+    "CVE-2026-61928",
+    "CVE-2026-61930",
+    "CVE-2026-61932",
+    "CVE-2026-61936",
+    "CVE-2026-61937",
+    "CVE-2026-61939",
+    "CVE-2026-62690",
+    "CVE-2026-62692",
+    "CVE-2026-62696",
+    "CVE-2026-62698",
+    "CVE-2026-62699",
+    "CVE-2026-62700",
+    "CVE-2026-62701",
+    "CVE-2026-62702",
+    "CVE-2026-62703",
+    "CVE-2026-62707",
+    "CVE-2026-62709",
+    "CVE-2026-62710",
+    "CVE-2026-62711",
+    "CVE-2026-62712",
+    "CVE-2026-62713",
+    "CVE-2026-62717",
+    "CVE-2026-62719",
+    "CVE-2026-62721",
+    "CVE-2026-62723",
+    "CVE-2026-62724",
+    "CVE-2026-62725",
+    "CVE-2026-62726",
+    "CVE-2026-62728",
+    "CVE-2026-62729",
+    "CVE-2026-62730",
+    "CVE-2026-62732",
+    "CVE-2026-62733",
+    "CVE-2026-62734",
+    "CVE-2026-62735",
+    "CVE-2026-62738",
+    "CVE-2026-62739",
+    "CVE-2026-62740",
+    "CVE-2026-62741",
+    "CVE-2026-62743",
+    "CVE-2026-62746",
+    "CVE-2026-62747",
+    "CVE-2026-62748",
+    "CVE-2026-62750",
+    "CVE-2026-62751",
+    "CVE-2026-62752",
+    "CVE-2026-62753",
+    "CVE-2026-62754",
+    "CVE-2026-62755",
+    "CVE-2026-62757",
+    "CVE-2026-62758",
+    "CVE-2026-62768",
+    "CVE-2026-62769",
+    "CVE-2026-62770",
+    "CVE-2026-62771",
+    "CVE-2026-62773",
+    "CVE-2026-62774",
+    "CVE-2026-62777",
+    "CVE-2026-62781",
+    "CVE-2026-62782",
+    "CVE-2026-62783",
+    "CVE-2026-62784",
+    "CVE-2026-62785",
+    "CVE-2026-62786",
+    "CVE-2026-62790",
+    "CVE-2026-62792",
+    "CVE-2026-62793",
+    "CVE-2026-62795",
+    "CVE-2026-62796",
+    "CVE-2026-62797",
+    "CVE-2026-62800",
+    "CVE-2026-62816",
+    "CVE-2026-62817",
+    "CVE-2026-62819",
+    "CVE-2026-62822",
+    "CVE-2026-62832",
+    "CVE-2026-62876",
+    "CVE-2026-62877",
+    "CVE-2026-62880",
+    "CVE-2026-62881",
+    "CVE-2026-62883",
+    "CVE-2026-62885",
+    "CVE-2026-62887",
+    "CVE-2026-62888",
+    "CVE-2026-62889",
+    "CVE-2026-62890",
+    "CVE-2026-62892",
+    "CVE-2026-62894",
+    "CVE-2026-62908",
+    "CVE-2026-65662",
+    "CVE-2026-65671",
+    "CVE-2026-65678",
+    "CVE-2026-65773",
+    "CVE-2026-65774",
+    "CVE-2026-65775",
+    "CVE-2026-65784",
+    "CVE-2026-65786",
+    "CVE-2026-65787",
+    "CVE-2026-65790",
+    "CVE-2026-65794",
+    "CVE-2026-65795",
+    "CVE-2026-65797",
+    "CVE-2026-65798",
+    "CVE-2026-65799",
+    "CVE-2026-65814",
+    "CVE-2026-66799",
+    "CVE-2026-66804",
+    "CVE-2026-6726",
+    "CVE-2026-6727",
+    "CVE-2026-68820",
+    "CVE-2026-70304",
+    "CVE-2026-70307",
+    "CVE-2026-70330",
+    "CVE-2026-70344",
+    "CVE-2026-70345",
+    "CVE-2026-70346",
+    "CVE-2026-70347"
+   ],
+   "kev": [
+    {
+     "cve": "CVE-2026-68820",
+     "name": "Microsoft Windows Ancillary Function Driver for WinSock Use-After-Free Vulnerability",
+     "added": "2026-08-11",
+     "due": "2026-08-25"
+    }
+   ],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/334619",
+    "https://support.microsoft.com/help/5120249"
+   ]
+  },
+  "341336": {
+   "name": "Microsoft .NET Framework (August 2026)",
+   "plugin_updated": "2026-09-16",
+   "cves": [
+    "CVE-2026-62872",
+    "CVE-2026-62897",
+    "CVE-2026-65810",
+    "CVE-2026-70354"
+   ],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/341336",
+    "https://support.microsoft.com/help/5120695",
+    "https://support.microsoft.com/help/5120698",
+    "https://support.microsoft.com/help/5120699"
+   ]
+  },
+  "342130": {
+   "name": "Microsoft Windows Security App Detection",
+   "plugin_updated": "2026-12-15",
+   "cves": [],
+   "kev": [],
+   "links": [
+    "https://www.tenable.com/plugins/nessus/342130"
+   ]
+  }
+ }
+}

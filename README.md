@@ -17,6 +17,8 @@ A scan can return hundreds of findings. The raw list does not say which system m
 - Downloads scans through the Nessus REST API, host by host, so every finding keeps its asset.
 - Normalizes severity, CVSS, VPR, EPSS, CVE and CWE references, exploit data and remediation text.
 - Ranks findings with a simple, visible formula.
+- Shows a description, recommended remediation and references for every finding.
+- Marks findings with CVEs in the CISA Known Exploited Vulnerabilities (KEV) catalog and filters by them.
 - Combines a baseline scan with a credentialed Windows scan without counting Windows twice.
 - Exports CSV and a single-file dashboard with search, filters, sorting, pagination and finding details.
 - Removes private addresses from the data before anything is published.
@@ -34,7 +36,9 @@ flowchart LR
     D --> E[Private CSV and HTML]
     D --> F[sanitize.py<br>remove private values]
     F --> G[data/public_findings.csv]
-    G --> H[docs/index.html<br>GitHub Pages]
+    G --> J[enrichment.py<br>add guidance and references]
+    K[data/enrichment] --> J
+    J --> H[docs/index.html<br>GitHub Pages]
 ```
 
 | Module | Responsibility |
@@ -44,6 +48,7 @@ flowchart LR
 | `inventory.py` | Loads the private asset inventory |
 | `risk.py` | Calculates the priority score and sorts findings |
 | `sanitize.py` | Removes private values and blocks unsafe output |
+| `enrichment.py` | Adds plugin guidance, references and CISA KEV dates by plugin ID |
 | `report.py` | Renders the dashboard from Jinja2 templates |
 | `pipeline.py` | Runs the workflow and the command line |
 | `audit.py` | Checks every publishable file for private values |
@@ -62,7 +67,16 @@ Priority Score = Severity Score x Asset Criticality
 | Low | 1 | | | |
 | Informational | 0 | | | |
 
-A Critical finding on a high-criticality asset scores 4 x 3 = 12. When scores tie, findings are ordered by CVSS, then VPR, then EPSS. Those three values come from Nessus and do not change the score.
+A Critical finding on a high-criticality asset scores 4 x 3 = 12. When scores tie, findings are ordered by CVSS, then VPR, then EPSS. Those three values come from Nessus and do not change the score. Neither does the KEV label.
+
+## Guidance and known exploitation
+
+`data/public_findings.csv` holds the scan results. Descriptions, remediation and links are kept apart from it in `data/enrichment/`, keyed by Nessus plugin ID:
+
+- `plugin_guidance.json` holds the description and remediation for each plugin, worded for this project and based on the Tenable plugin record it names.
+- `plugin_references.json` holds CVEs, vendor links and KEV dates collected from Tenable and CISA, with the retrieval date.
+
+Text returned by the scan always takes precedence, and scores and severities are never changed. In the current dataset, 45 findings include at least one CVE from the KEV catalog.
 
 ## Lab results
 
@@ -129,6 +143,16 @@ This needs no Nessus access:
 python pipeline.py --rebuild-dashboard
 ```
 
+### Check or refresh the guidance data
+
+```powershell
+# Show how many findings have guidance and where it comes from
+python pipeline.py --check-enrichment
+
+# Collect CVEs, links and KEV dates again (needs internet access)
+python pipeline.py --refresh-enrichment
+```
+
 ### Use your own Nessus scans
 
 1. Copy `.env.example` to `.env` and add your Nessus API keys.
@@ -155,7 +179,7 @@ Raw scans are saved to `Scans/` and private reports to `Outputs/`. Git ignores b
 pytest -q
 ```
 
-The suite has 23 tests covering the Nessus client, parser, risk scoring and report generation. GitHub Actions runs them on every push, then checks that the published dashboard matches the public dataset and that no publishable file contains private values. To run that last check yourself:
+The suite has 31 tests covering the Nessus client, parser, risk scoring, guidance data and report generation. GitHub Actions runs them on every push, then checks that the published dashboard matches the public dataset and that no publishable file contains private values. To run that last check yourself:
 
 ```powershell
 python -m src.overwatch.audit
@@ -174,7 +198,8 @@ python -m src.overwatch.audit
 
 - The score uses severity and a manually assigned criticality only. It ignores exposure, business impact, compensating controls and finding age.
 - Findings come from Nessus as reported. Overwatch does not confirm exploitability, apply fixes or verify remediation.
-- Nessus supplied a description and remediation text for 20 of the 361 findings. The dashboard shows N/A for the rest.
+- Guidance and KEV labels are matched by plugin and CVE. A KEV label means the flaw has been exploited somewhere, not on these machines. Check the vendor advisory before applying a fix.
+- Plugins that are not in `data/enrichment/` keep only the text Nessus returns.
 - Assets missing from the inventory get criticality 1, which can understate their importance.
 - For Nessus on localhost, certificate checking is off by default because the scanner uses a self-signed certificate. For any other address it is on.
 - The lab machines are vulnerable on purpose. Only scan systems you are authorized to test.

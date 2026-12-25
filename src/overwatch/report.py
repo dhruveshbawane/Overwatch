@@ -5,6 +5,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+from .enrichment import apply_enrichment, reference_details
 from .sanitize import assert_public_safe, sanitize_findings
 
 
@@ -188,7 +189,7 @@ def generate_report(
     # ----------------------------------------------------------
 
     report_data = sanitize_findings(
-        _prepare_report_data(df),
+        _prepare_report_data(apply_enrichment(df)),
         public_aliases=public_aliases,
     )
 
@@ -243,26 +244,11 @@ def generate_report(
     )
 
     # ----------------------------------------------------------
-    # Top priority findings
+    # Complete finding dataset, with links and known-exploited CVEs
     #
-    # The DataFrame is already prioritized by the
-    # risk module, so the first 10 records are
-    # the highest-priority findings.
-    # ----------------------------------------------------------
-
-    top_df = report_data.head(10)
-
-    top_findings = (
-        top_df
-        .to_dict(
-            orient="records"
-        )
-    )
-
-    # ----------------------------------------------------------
-    # Complete finding dataset
-    #
-    # Used by the interactive Finding Explorer.
+    # Used by the interactive Finding Explorer. The findings are
+    # already prioritized by the risk module, so the first 10
+    # records are the highest-priority findings.
     # ----------------------------------------------------------
 
     all_findings = (
@@ -271,6 +257,9 @@ def generate_report(
             orient="records"
         )
     )
+
+    for finding in all_findings:
+        finding.update(reference_details(finding["Plugin ID"]))
 
     # ----------------------------------------------------------
     # Render HTML
@@ -285,7 +274,10 @@ def generate_report(
         ),
         severity_counts=severity_counts,
         asset_summary=asset_summary,
-        top_findings=top_findings,
+        top_findings=all_findings[:10],
+        known_exploited=sum(
+            bool(finding["KEV"]) for finding in all_findings
+        ),
         all_findings=all_findings,
         fonts=_load_fonts(template_dir / "fonts"),
         icons=_load_icons(template_dir / "icon"),

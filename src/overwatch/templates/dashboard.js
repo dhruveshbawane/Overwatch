@@ -30,12 +30,40 @@
         );
 
 
+    function markCurrentTheme() {
+
+        document
+            .querySelectorAll(
+                "[data-theme-choice]"
+            )
+            .forEach(
+                function (button) {
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(
+                            button.dataset.themeChoice ===
+                            (body.dataset.theme || "light")
+                        )
+                    );
+
+                }
+            );
+
+    }
+
+
+    markCurrentTheme();
+
+
     function applyTheme(
         theme
     ) {
 
         body.dataset.theme =
             theme;
+
+        markCurrentTheme();
 
 
         try {
@@ -194,6 +222,44 @@
         );
 
 
+    // Missing when no finding is on the CISA list.
+    const kevFilter =
+        document.getElementById(
+            "kevFilter"
+        );
+
+
+    const sortSelect =
+        document.getElementById(
+            "sortSelect"
+        );
+
+
+    const sortDirection =
+        document.getElementById(
+            "sortDirection"
+        );
+
+
+    let knownExploitedOnly =
+        false;
+
+
+    function setKnownExploitedOnly(
+        value
+    ) {
+
+        knownExploitedOnly =
+            value;
+
+        kevFilter?.setAttribute(
+            "aria-pressed",
+            String(value)
+        );
+
+    }
+
+
     let filteredFindings =
         [...findings];
 
@@ -243,8 +309,50 @@
                     sortDescending
                 );
 
+
+                const header =
+                    button.closest(
+                        "th"
+                    );
+
+
+                if (isActive) {
+
+                    header.setAttribute(
+                        "aria-sort",
+                        sortDescending
+                            ? "descending"
+                            : "ascending"
+                    );
+
+                } else {
+
+                    header.removeAttribute(
+                        "aria-sort"
+                    );
+
+                }
+
             }
         );
+
+
+    // Phones and tablets sort with this list instead of the header.
+    sortSelect.value =
+        sortKey;
+
+    sortDirection.textContent =
+        sortDescending
+            ? "\u2193"
+            : "\u2191";
+
+    sortDirection.setAttribute(
+        "aria-label",
+        sortDescending
+            ? "Sorted high to low. Switch to low to high."
+            : "Sorted low to high. Switch to high to low."
+    );
+
 }
 
 
@@ -348,6 +456,10 @@
         );
 
     }
+
+
+    const kevBadge =
+        '<span class="kev-badge" title="Known to be exploited in real attacks (CISA)">KEV</span>';
 
 
     // The two tables show scores in the same format, such as 10.0.
@@ -553,10 +665,16 @@
                     === severity;
 
 
+                const matchesExploited =
+                    !knownExploitedOnly ||
+                    finding["KEV"].length > 0;
+
+
                 return (
                     matchesSearch &&
                     matchesHost &&
-                    matchesSeverity
+                    matchesSeverity &&
+                    matchesExploited
                 );
 
             }
@@ -752,11 +870,10 @@
 
 
                     <td class="cell-name">
-
                         ${escapeHtml(
                             finding["Vulnerability"]
                         )}
-
+                        ${finding["KEV"].length ? kevBadge : ""}
                     </td>
 
 
@@ -809,7 +926,7 @@
                                 finding["Vulnerability"]
                             )}"
                         >
-                            View details
+                            <span class="long-label">View </span>details
                         </button>
 
                     </td>
@@ -857,7 +974,9 @@
             );
 
         resultStatus.textContent =
-            `Showing ${showingStart}\u2013${showingEnd} of ${filteredFindings.length} findings`;
+            filteredFindings.length
+                ? `Showing ${showingStart}\u2013${showingEnd} of ${filteredFindings.length} findings`
+                : "0 findings";
 
         pageStatus.textContent =
             `Page ${currentPage} of ${totalPages}`;
@@ -919,6 +1038,60 @@
 
                 }
             );
+
+
+    sortSelect.addEventListener(
+        "change",
+        function () {
+
+            sortKey =
+                this.value;
+
+            sortDescending =
+                true;
+
+            currentPage =
+                1;
+
+            updateSortIndicators();
+            renderTable();
+
+        }
+    );
+
+
+    sortDirection.addEventListener(
+        "click",
+        function () {
+
+            sortDescending =
+                !sortDescending;
+
+            currentPage =
+                1;
+
+            updateSortIndicators();
+            renderTable();
+
+        }
+    );
+
+
+    kevFilter?.addEventListener(
+        "click",
+        function () {
+
+            setKnownExploitedOnly(
+                !knownExploitedOnly
+            );
+
+            currentPage =
+                1;
+
+            renderTable();
+
+        }
+    );
 
 
     searchInput.addEventListener(
@@ -987,6 +1160,10 @@
         "click",
         function () {
 
+            setKnownExploitedOnly(
+                false
+            );
+
             searchInput.value =
                 "";
 
@@ -1027,6 +1204,21 @@
     );
 
 
+    // A new page starts at its first finding, not where the last one ended.
+    function showResultsStart() {
+
+        document
+            .getElementById(
+                "findingResults"
+            )
+            .scrollIntoView({
+                behavior: "instant",
+                block: "start"
+            });
+
+    }
+
+
     previousButton.addEventListener(
         "click",
         function () {
@@ -1038,6 +1230,7 @@
                 currentPage--;
 
                 renderTable();
+                showResultsStart();
 
             }
 
@@ -1067,6 +1260,7 @@
                 currentPage++;
 
                 renderTable();
+                showResultsStart();
 
             }
 
@@ -1106,31 +1300,278 @@
         null;
 
 
+    // Fields without a value are left out.
     function detailItem(
         label,
         value
     ) {
 
+        if (
+            displayValue(
+                value
+            ) === "N/A"
+        ) {
+            return "";
+        }
+
+
         return `
-
             <div class="detail-item">
-
-                <span class="detail-label">
-                    ${escapeHtml(
-                        label
-                    )}
-                </span>
-
-
-                <div class="detail-value">
-                    ${escapeHtml(
-                        value
-                    )}
-                </div>
-
+                <dt class="detail-label">${escapeHtml(label)}</dt>
+                <dd class="detail-value">${escapeHtml(value)}</dd>
             </div>
-
         `;
+
+    }
+
+
+    function detailBlock(
+        heading,
+        content
+    ) {
+
+        return `
+            <section class="detail-block">
+                <h3>${heading}</h3>
+                ${content}
+            </section>
+        `;
+
+    }
+
+
+    // Scan text separates paragraphs with a blank line.
+    function paragraphs(
+        text
+    ) {
+
+        return displayValue(
+            text
+        )
+        .split(
+            /\n\s*\n/
+        )
+        .map(
+            part =>
+                `<p>${escapeHtml(part)}</p>`
+        )
+        .join("");
+
+    }
+
+
+    function formatYesNo(
+        value
+    ) {
+
+        return {
+            true: "Yes",
+            false: "No"
+        }[
+            normalize(
+                value
+            )
+        ] || value;
+
+    }
+
+
+    function formatDate(
+        value
+    ) {
+
+        const date =
+            new Date(
+                `${String(value).replaceAll("/", "-")}T00:00:00Z`
+            );
+
+
+        return Number.isNaN(
+            date.getTime()
+        )
+            ? value
+            : date.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    timeZone: "UTC"
+                }
+            );
+
+    }
+
+
+    // Windows updates can cover hundreds of CVEs, so long lists fold up.
+    function cveList(
+        value
+    ) {
+
+        const cves =
+            displayValue(
+                value
+            )
+            .split(
+                /,\s*/
+            );
+
+        const visible =
+            4;
+
+
+        const show =
+            list =>
+                list
+                .map(
+                    cve =>
+                        `<span class="cve">${escapeHtml(cve)}</span>`
+                )
+                .join(", ");
+
+
+        if (
+            cves.length <= visible + 2
+        ) {
+            return show(
+                cves
+            );
+        }
+
+
+        return `
+            ${show(cves.slice(0, visible))}
+            <details class="cve-more">
+                <summary>Show ${cves.length - visible} more</summary>
+                ${show(cves.slice(visible))}
+            </details>
+        `;
+
+    }
+
+
+    function knownExploitedNote(
+        entries
+    ) {
+
+        if (!entries.length) {
+            return "";
+        }
+
+
+        return detailBlock(
+            "Known Exploitation",
+            `<div class="kev-note">
+                <p>
+                    Attackers have used ${entries.length === 1 ? "this flaw" : "these flaws"} in real
+                    incidents, according to the CISA Known Exploited Vulnerabilities catalog.
+                </p>
+                <ul>
+                    ${entries.map(entry => `
+                        <li>
+                            <strong>${escapeHtml(entry.cve)}</strong>
+                            ${escapeHtml(entry.name)}
+                            <span>Added ${escapeHtml(formatDate(entry.added))}</span>
+                        </li>
+                    `).join("")}
+                </ul>
+            </div>`
+        );
+
+    }
+
+
+    function referenceList(
+        finding
+    ) {
+
+        const links =
+            [
+                ...finding["References"]
+            ];
+
+
+        if (
+            finding["KEV"].length
+        ) {
+            links.push(
+                "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            );
+        }
+
+
+        if (!links.length) {
+            return "";
+        }
+
+
+        return detailBlock(
+            "References",
+            `<ul class="reference-list">
+                ${links.map(link => `
+                    <li>
+                        <a
+                            href="${escapeHtml(link)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >${escapeHtml(
+                            link.replace(
+                                /^https?:\/\/(www\.)?|\/$/g,
+                                ""
+                            )
+                        )}</a>
+                    </li>
+                `).join("")}
+            </ul>`
+        );
+
+    }
+
+
+    // The page behind the dialog stays still. Fixing the body in place
+    // also works on iOS, which ignores "overflow: hidden".
+    let lockedScroll =
+        0;
+
+
+    function lockPage() {
+
+        lockedScroll =
+            window.scrollY;
+
+        const scrollbar =
+            window.innerWidth -
+            document.documentElement.clientWidth;
+
+        body.style.top =
+            `-${lockedScroll}px`;
+
+        body.style.borderRight =
+            `${scrollbar}px solid transparent`;
+
+        body.classList.add(
+            "page-locked"
+        );
+
+    }
+
+
+    function unlockPage() {
+
+        body.classList.remove(
+            "page-locked"
+        );
+
+        body.style.top =
+            "";
+
+        body.style.borderRight =
+            "";
+
+        window.scrollTo({
+            top: lockedScroll,
+            behavior: "instant"
+        });
 
     }
 
@@ -1141,160 +1582,99 @@
 
         modalTitle.textContent =
             displayValue(
-                finding[
-                    "Vulnerability"
-                ]
+                finding["Vulnerability"]
             );
+
+
+        document.getElementById(
+            "modalBadges"
+        ).innerHTML = `
+            <span class="severity severity-${normalize(finding["Severity"])}">
+                ${escapeHtml(finding["Severity"])}
+            </span>
+            ${finding["KEV"].length ? kevBadge : ""}
+            <span class="priority-badge">
+                Priority <strong>${escapeHtml(finding["Priority Score"])}</strong> of 12
+            </span>
+        `;
+
+
+        const hasCves =
+            displayValue(
+                finding["CVEs"]
+            ) !== "N/A";
 
 
         modalBody.innerHTML = `
 
-            <div class="detail-grid">
+            <dl class="finding-identity">
+                <div>
+                    <dt>Affected asset</dt>
+                    <dd>
+                        ${escapeHtml(finding["Hostname"])}
+                        <span class="platform">${escapeHtml(finding["Platform"])}</span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Plugin ID</dt>
+                    <dd>${escapeHtml(finding["Plugin ID"])}</dd>
+                </div>
+                ${hasCves ? `
+                    <div class="identity-cve">
+                        <dt>CVE</dt>
+                        <dd>${cveList(finding["CVEs"])}</dd>
+                    </div>
+                ` : ""}
+            </dl>
 
-                ${detailItem(
-                    "Hostname",
-                    finding["Hostname"]
-                )}
+            ${detailBlock(
+                "Vulnerability Description",
+                paragraphs(finding["Description"])
+            )}
 
-                ${detailItem(
-                    "Platform",
-                    finding["Platform"]
-                )}
+            ${detailBlock(
+                "Recommended Remediation",
+                paragraphs(finding["Solution"])
+            )}
 
-                ${detailItem(
-                    "Plugin ID",
-                    finding["Plugin ID"]
-                )}
+            ${knownExploitedNote(finding["KEV"])}
 
-                ${detailItem(
-                    "Severity",
-                    finding["Severity"]
-                )}
+            ${detailBlock(
+                "Technical Details",
+                `<dl class="detail-grid">
+                    ${detailItem("CVSS", formatScore(finding["CVSS"]))}
+                    ${detailItem("CVSS Version", finding["CVSS Version"])}
+                    ${detailItem("VPR", formatScore(finding["VPR"]))}
+                    ${detailItem("EPSS", finding["EPSS"])}
+                    ${detailItem("Asset Criticality", finding["Asset Criticality"])}
+                    ${detailItem("Plugin Family", finding["Plugin Family"])}
+                    ${detailItem("Port", finding["Port"])}
+                    ${detailItem("Protocol", finding["Protocol"])}
+                    ${detailItem("CWE", finding["CWE"])}
+                    ${detailItem("Exploit Available", formatYesNo(finding["Exploit Available"]))}
+                    ${detailItem("Exploited By Malware", formatYesNo(finding["Exploited By Malware"]))}
+                    ${detailItem("Exploit Maturity", finding["Exploit Maturity"])}
+                    ${detailItem("CISA Due Date", formatDate(finding["CISA Known Exploited"]))}
+                </dl>`
+            )}
 
-                ${detailItem(
-                    "CVSS",
-                    formatScore(
-                        finding["CVSS"]
-                    )
-                )}
-
-                ${detailItem(
-                    "CVSS Version",
-                    finding["CVSS Version"]
-                )}
-
-                ${detailItem(
-                    "VPR",
-                    formatScore(
-                        finding["VPR"]
-                    )
-                )}
-
-                ${detailItem(
-                    "EPSS",
-                    finding["EPSS"]
-                )}
-
-                ${detailItem(
-                    "Asset Criticality",
-                    finding["Asset Criticality"]
-                )}
-
-                ${detailItem(
-                    "Priority Score",
-                    finding["Priority Score"]
-                )}
-
-                ${detailItem(
-                    "Plugin Family",
-                    finding["Plugin Family"]
-                )}
-
-                ${detailItem(
-                    "Port",
-                    finding["Port"]
-                )}
-
-                ${detailItem(
-                    "Protocol",
-                    finding["Protocol"]
-                )}
-
-                ${detailItem(
-                    "Exploit Available",
-                    finding[
-                        "Exploit Available"
-                    ]
-                )}
-
-                ${detailItem(
-                    "Exploited By Malware",
-                    finding[
-                        "Exploited By Malware"
-                    ]
-                )}
-
-                ${detailItem(
-                    "CISA Known Exploited",
-                    finding[
-                        "CISA Known Exploited"
-                    ]
-                )}
-
-                ${detailItem(
-                    "Exploit Maturity",
-                    finding[
-                        "Exploit Maturity"
-                    ]
-                )}
-
-                ${detailItem(
-                    "CVE",
-                    finding["CVEs"]
-                )}
-
-                ${detailItem(
-                    "CWE",
-                    finding["CWE"]
-                )}
-
-            </div>
-
-
-            <div class="detail-block">
-
-                <h3>
-                    Description
-                </h3>
-
-                <p>
-                    ${escapeHtml(
-                        finding[
-                            "Description"
-                        ]
-                    )}
-                </p>
-
-            </div>
-
-
-            <div class="detail-block">
-
-                <h3>
-                    Remediation
-                </h3>
-
-                <p>
-                    ${escapeHtml(
-                        finding[
-                            "Solution"
-                        ]
-                    )}
-                </p>
-
-            </div>
+            ${referenceList(finding)}
 
         `;
+
+
+        // Move keyboard focus into the dialog, and remember where it was.
+        focusBeforeModal =
+            document.activeElement;
+
+
+        if (
+            !detailsModal.classList.contains(
+                "open"
+            )
+        ) {
+            lockPage();
+        }
 
 
         detailsModal.classList.add(
@@ -1302,9 +1682,8 @@
         );
 
 
-        // Move keyboard focus into the dialog, and remember where it was.
-        focusBeforeModal =
-            document.activeElement;
+        modalBody.scrollTop =
+            0;
 
 
         closeModal.focus({
@@ -1321,15 +1700,16 @@
                 "open"
             )
         ) {
-
             return;
-
         }
 
 
         detailsModal.classList.remove(
             "open"
         );
+
+
+        unlockPage();
 
 
         focusBeforeModal?.focus({
@@ -1430,7 +1810,7 @@
             }
 
 
-            // Close is the dialog's only control, so Tab stays on it.
+            // Keep Tab inside the open dialog.
             if (
                 event.key === "Tab" &&
                 detailsModal.classList.contains(
@@ -1438,9 +1818,42 @@
                 )
             ) {
 
-                event.preventDefault();
+                const controls =
+                    [
+                        ...detailsModal.querySelectorAll(
+                            "button, a[href], summary"
+                        )
+                    ];
 
-                closeModal.focus();
+                const first =
+                    controls[0];
+
+                const last =
+                    controls[controls.length - 1];
+
+                const outside =
+                    !detailsModal.contains(
+                        document.activeElement
+                    );
+
+
+                if (
+                    event.shiftKey &&
+                    (outside || document.activeElement === first)
+                ) {
+
+                    event.preventDefault();
+                    last.focus();
+
+                } else if (
+                    !event.shiftKey &&
+                    (outside || document.activeElement === last)
+                ) {
+
+                    event.preventDefault();
+                    first.focus();
+
+                }
 
             }
 
@@ -1454,8 +1867,13 @@
 
     function navigateToExplorer(
         severityTarget = "",
-        hostTarget = ""
+        hostTarget = "",
+        exploitedOnly = false
     ) {
+
+        setKnownExploitedOnly(
+            exploitedOnly
+        );
 
         searchInput.value = "";
 
@@ -1546,6 +1964,105 @@
 
             }
         );
+
+
+    document
+        .getElementById(
+            "kevLink"
+        )
+        ?.addEventListener(
+            "click",
+            function () {
+
+                navigateToExplorer(
+                    "",
+                    "",
+                    true
+                );
+
+            }
+        );
+
+
+    // Phones and tablets first show half of the priority list.
+    document
+        .getElementById(
+            "showAllPriority"
+        )
+        .addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "top-priority"
+                    )
+                    .classList.add(
+                        "show-all"
+                    );
+
+            }
+        );
+
+
+    // Mark the section being read in the phone and tablet navigation.
+    const sectionLinks =
+        [
+            ...document.querySelectorAll(
+                ".section-nav a"
+            )
+        ];
+
+
+    function markCurrentSection() {
+
+        const passed =
+            sectionLinks.filter(
+                function (link) {
+
+                    return document
+                        .querySelector(
+                            link.hash
+                        )
+                        .getBoundingClientRect()
+                        .top < 120;
+
+                }
+            );
+
+        const current =
+            passed[passed.length - 1] ||
+            sectionLinks[0];
+
+
+        sectionLinks.forEach(
+            function (link) {
+
+                if (link === current) {
+                    link.setAttribute(
+                        "aria-current",
+                        "true"
+                    );
+                } else {
+                    link.removeAttribute(
+                        "aria-current"
+                    );
+                }
+
+            }
+        );
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        markCurrentSection,
+        { passive: true }
+    );
+
+
+    markCurrentSection();
 
 
     /* ==========================================================

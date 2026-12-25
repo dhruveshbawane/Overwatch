@@ -5,4 +5,5 @@
 
 # Generated files must be byte-identical on every platform.
 data/*.csv text eol=lf
+data/enrichment/*.json text eol=lf
 docs/index.html text eol=lf

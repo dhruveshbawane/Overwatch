@@ -130,11 +130,25 @@
     </header>
 
 
+    <!-- Section links, shown on phones and tablets -->
+
+    <nav class="section-nav" aria-label="Dashboard sections">
+
+        <a href="#overview">Overview</a>
+        <a href="#assets-scanned">Assets</a>
+        <a href="#top-priority">Priority</a>
+        <a href="#finding-explorer">Findings</a>
+
+    </nav>
+
+    <main>
+
+
     <!-- ==========================================================
          SUMMARY
     ========================================================== -->
 
-    <section class="summary">
+    <section class="summary" id="overview" aria-label="Findings by severity">
 
 
         <a
@@ -333,12 +347,12 @@
                         </td>
 
 
-                        <td>
+                        <td data-label="Findings">
                             {{ asset["Findings"] }}
                         </td>
 
 
-                        <td class="priority">
+                        <td class="priority" data-label="Criticality">
                             {{ asset["Asset Criticality"] }}
                         </td>
 
@@ -358,7 +372,10 @@
          TOP PRIORITY FINDINGS
     ========================================================== -->
 
-    <section class="section">
+    <section
+        class="section"
+        id="top-priority"
+    >
 
         <div class="section-header">
 
@@ -370,9 +387,24 @@
 
                 <p class="section-description">
                     Highest-ranked findings using Severity &times; Asset Criticality.
+
                 </p>
 
             </div>
+
+
+            {% if known_exploited %}
+
+            <button
+                class="kev-link"
+                id="kevLink"
+                type="button"
+            >
+                <span class="kev-badge">KEV</span>
+                {{ known_exploited }} known exploited findings
+            </button>
+
+            {% endif %}
 
         </div>
 
@@ -469,7 +501,13 @@
 
 
                         <td class="cell-name">
+
                             {{ finding["Vulnerability"] }}
+
+                            {% if finding["KEV"] %}
+                            <span class="kev-badge" title="Known to be exploited in real attacks (CISA)">KEV</span>
+                            {% endif %}
+
                         </td>
 
 
@@ -491,7 +529,7 @@
                                 data-finding-index="{{ loop.index0 }}"
                                 aria-label="View details: {{ finding["Vulnerability"] }}"
                             >
-                                View details
+                                <span class="long-label">View </span>details
                             </button>
 
                         </td>
@@ -505,6 +543,15 @@
             </table>
 
         </div>
+
+
+        <button
+            class="show-all-button"
+            id="showAllPriority"
+            type="button"
+        >
+            Show all {{ top_findings | length }}
+        </button>
 
     </section>
 
@@ -544,7 +591,7 @@
                 id="searchInput"
                 class="control"
                 type="search"
-                placeholder="Search..."
+                placeholder="Search name, CVE or host"
                 aria-label="Search findings"
             >
 
@@ -600,9 +647,53 @@
                 <button
                     id="resetButton"
                     class="reset-button"
+                    type="button"
                 >
                     Reset
                 </button>
+
+
+                {% if known_exploited %}
+
+                <button
+                    id="kevFilter"
+                    class="reset-button kev-filter"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Known exploited
+                </button>
+
+                {% endif %}
+
+
+                <div class="sort-control">
+
+                    <label for="sortSelect">
+                        Sort
+                    </label>
+
+                    <select
+                        id="sortSelect"
+                        class="control page-size-select"
+                        aria-label="Sort findings by"
+                    >
+                        <option value="Priority Score">Priority</option>
+                        <option value="Severity">Severity</option>
+                        <option value="CVSS">CVSS</option>
+                        <option value="VPR">VPR</option>
+                        <option value="EPSS">EPSS</option>
+                        <option value="Hostname">Hostname</option>
+                        <option value="Plugin ID">Plugin ID</option>
+                    </select>
+
+                    <button
+                        id="sortDirection"
+                        class="sort-direction"
+                        type="button"
+                    ></button>
+
+                </div>
 
 
                 <div class="page-size-control">
@@ -642,6 +733,19 @@
                 </div>
 
             </div>
+
+        </div>
+
+
+        <!-- Result count, also the place a new page starts from -->
+
+        <div class="finder-status" id="findingResults">
+
+            <span id="resultStatus" role="status">
+
+                Loading findings...
+
+            </span>
 
         </div>
 
@@ -767,17 +871,6 @@
         </div>
 
 
-        <!-- Results / page size -->
-
-        <div class="finder-status">
-
-            <span id="resultStatus">
-                Loading findings...
-            </span>
-
-        </div>
-
-
         <!-- Pagination -->
 
         <div class="pagination">
@@ -810,6 +903,9 @@
     </section>
 
 
+
+
+    </main>
     <!-- ==========================================================
          FOOTER
     ========================================================== -->
@@ -835,12 +931,18 @@
 
         <div class="modal-header">
 
-            <h2
-                class="modal-title"
-                id="modalTitle"
-            >
-                Finding Details
-            </h2>
+            <div class="modal-heading">
+
+                <h2
+                    class="modal-title"
+                    id="modalTitle"
+                >
+                    Finding Details
+                </h2>
+
+                <div class="modal-badges" id="modalBadges"></div>
+
+            </div>
 
 
             <button
@@ -857,6 +959,7 @@
         <div
             class="modal-body"
             id="modalBody"
+            tabindex="-1"
         >
         </div>
 

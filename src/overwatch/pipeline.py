@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+from .enrichment import refresh_references, summarize_enrichment
 from .inventory import PROJECT_ROOT, load_inventory
 from .nessus import NessusClient
 from .parser import parse_vulnerabilities
@@ -863,13 +864,41 @@ def run_pipeline(scan_name=None):
     )
 
 
-def rebuild_dashboard():
-    """Render docs/index.html from the committed public dataset."""
+def _load_public_findings():
+    """Load the committed public dataset."""
 
-    df = pd.read_csv(
+    return pd.read_csv(
         PUBLIC_DATA_PATH,
         dtype={"CVEs": str, "CWE": str, "Port": str},
     )
+
+
+def refresh_enrichment():
+    """Collect plugin references from Tenable and CISA again."""
+
+    try:
+        count = refresh_references(
+            _load_public_findings()["Plugin ID"].astype(str)
+        )
+    except requests.RequestException as error:
+        sys.exit(
+            "[!] Tenable or CISA request failed, nothing was changed: "
+            f"{type(error).__name__}"
+        )
+
+    print(f"[+] References collected for {count} plugins")
+
+
+def check_enrichment():
+    """Print where the text of the public findings comes from."""
+
+    print(json.dumps(summarize_enrichment(_load_public_findings()), indent=2))
+
+
+def rebuild_dashboard():
+    """Render docs/index.html from the committed public dataset."""
+
+    df = _load_public_findings()
 
     generate_report(df, DASHBOARD_PATH)
 
@@ -946,6 +975,21 @@ def parse_arguments():
         ),
     )
 
+    parser.add_argument(
+        "--refresh-enrichment",
+        action="store_true",
+        help=(
+            "Collect CVEs, links and CISA known-exploited dates for "
+            "the public findings again. Needs internet access."
+        ),
+    )
+
+    parser.add_argument(
+        "--check-enrichment",
+        action="store_true",
+        help="Show how many findings have guidance and its origin.",
+    )
+
     return parser.parse_args()
 
 
@@ -959,6 +1003,12 @@ def main():
             publish()
         elif args.rebuild_dashboard:
             rebuild_dashboard()
+
+        elif args.refresh_enrichment:
+            refresh_enrichment()
+
+        elif args.check_enrichment:
+            check_enrichment()
         else:
             run_pipeline(
                 scan_name=args.scan_name
